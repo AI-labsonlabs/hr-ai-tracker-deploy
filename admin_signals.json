@@ -4865,5 +4865,411 @@
     "date_event": "2026-08-18",
     "date_found": "2026-11-22",
     "summary": "Diageo's fiscal-2026 annual report said the company used AI to expand learning opportunities. More than 4,800 employees completed digital or AI training, and Diageo created a Supply Chain Digital Academy to build digital and data confidence and capability."
+  },
+  {
+    "company_name": "Providence",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "press release",
+    "source_urls": [
+      "https://newsroom.ibm.com/2026-10-07-providence-health-collaborates-with-ibm-using-ai-to-reduce-hiring-admin-time-without-replacing-a-single-system?asPDF=1"
+    ],
+    "date_event": "2026-10-07",
+    "date_found": "2026-11-29",
+    "summary": "Providence deployed RITA, an AI worker connected to Oracle HCM and Recruiting that orchestrates requisitions and internal transfers. Providence and IBM attributed 90% less hiring-manager administration, transfers starting 12 days sooner, 60% lower transfer costs, and up to 70% greater process accuracy to the deployment."
+  },
+  {
+    "company_name": "Nestlé MENA",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.hirevue.com/blog/hiring/how-nestle-and-hirevue-are-transforming-ta-with-ai-and-skills-based-hiring"
+    ],
+    "date_event": "2026-09-15",
+    "date_found": "2026-11-29",
+    "summary": "Nestlé MENA uses HireVue game and video assessments to score early-career applicants on validated skills, including more than 1,000 applicants for an Egyptian production role. Nestlé reported 90% trainee-to-full-time conversion and 65% female representation in the first NEST cohort, although these program-level results cannot be attributed solely to AI."
+  },
+  {
+    "company_name": "BMO",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "news article",
+    "source_urls": [
+      "https://diginomica.com/workday-rising-bmo-shares-its-blueprint-rolling-out-workday-self-service-agent-55000-people"
+    ],
+    "date_event": "2026-10-15",
+    "date_found": "2026-11-29",
+    "summary": "An October report described BMO's June 2026 rollout of the Workday Self-Service Agent to 55,000 employees. The agent answers HR questions and helps employees locate or complete tasks, while BMO redirects HR business partners toward talent and strategic work."
+  },
+  {
+    "company_name": "Intermountain Health",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "B",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://blog.workday.com/en-us/ai-innovation-meets-human-compassion.html"
+    ],
+    "date_event": "2026-11-23",
+    "date_found": "2026-11-29",
+    "summary": "Intermountain Health put Workday Self-Service, Payroll, and Developer agents into use. Workday's account said the Self-Service Agent attracted several thousand users within two or three weeks; Intermountain pairs adoption with business-value analysis, operational ownership, and human-in-the-loop controls."
+  },
+  {
+    "company_name": "Ochsner Health",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "B",
+    "source_type": "news article",
+    "source_urls": [
+      "https://diginomica.com/workday-rising-workday-customers-share-their-agentic-lessons-and-reveal-why-managing-pace-change"
+    ],
+    "date_event": "2026-11-23",
+    "date_found": "2026-11-29",
+    "summary": "Ochsner Health uses Workday and Sana agents for candidate engagement, employee and manager self-service, and case management. Executives said almost 5,000 employees had used its HR Self-Service Agent and also described a positive response to Paradox conversational recruiting."
+  },
+  {
+    "company_name": "CLEAResult",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "B",
+    "source_type": "news article",
+    "source_urls": [
+      "https://diginomica.com/workday-rising-workday-customers-share-their-agentic-lessons-and-reveal-why-managing-pace-change"
+    ],
+    "date_event": "2026-11-23",
+    "date_found": "2026-11-29",
+    "summary": "CLEAResult uses Workday's Deployment Agent for HR-platform configuration research and troubleshooting. A senior IT manager said it generated the required sequence for a complex calculated-field task and saved approximately 75% of her time; this was a task-level result rather than a controlled benchmark."
+  },
+  {
+    "company_name": "MacLean-Fogg",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://cloverleaf.me/blog/how-to-roll-out-ai-coaching/"
+    ],
+    "date_event": "2026-10-05",
+    "date_found": "2026-11-29",
+    "summary": "MacLean-Fogg expanded Cloverleaf AI coaching across mentoring, onboarding, leadership development, HR support, and recurring meetings. It established boundaries that coaching results were for development rather than employee rating or ranking and made participation generally voluntary."
+  },
+  {
+    "company_name": "Genesys",
+    "HR_domain": "Talent Development",
+    "signal_type": "B",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.techwolf.ai/customer-stories/genesys"
+    ],
+    "date_event": "2026-11-29",
+    "date_found": "2026-11-29",
+    "summary": "First observed by the run date, Genesys was using AI-inferred skills to generate editable, job-specific AI goals in Workday for approximately 7,000 employees. TechWolf said a 2,000-person pilot was assembled in under two weeks, about 80% of participants had skills in their career profiles, and more than 60% engaged with the pilot."
+  },
+  {
+    "company_name": "AMD",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://news.linkedin.com/2026/hiring-assistant-2"
+    ],
+    "date_event": "2026-09-29",
+    "date_found": "2026-11-29",
+    "summary": "LinkedIn identified AMD as a company using its agentic hiring solutions. No AMD-specific outcome metric was disclosed."
+  },
+  {
+    "company_name": "Cisco",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://news.linkedin.com/2026/hiring-assistant-2"
+    ],
+    "date_event": "2026-09-29",
+    "date_found": "2026-11-29",
+    "summary": "LinkedIn identified Cisco as a company using its agentic hiring solutions. No Cisco-specific outcome metric was disclosed."
+  },
+  {
+    "company_name": "Palo Alto Networks",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://news.linkedin.com/2026/hiring-assistant-2"
+    ],
+    "date_event": "2026-09-29",
+    "date_found": "2026-11-29",
+    "summary": "LinkedIn identified Palo Alto Networks as a company using its agentic hiring solutions. No company-specific outcome metric was disclosed."
+  },
+  {
+    "company_name": "Zillow",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://news.linkedin.com/2026/hiring-assistant-2"
+    ],
+    "date_event": "2026-09-29",
+    "date_found": "2026-11-29",
+    "summary": "LinkedIn identified Zillow as a company using its agentic hiring solutions. No Zillow-specific outcome metric was disclosed."
+  },
+  {
+    "company_name": "LinkedIn",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://news.linkedin.com/2026/hiring-assistant-2"
+    ],
+    "date_event": "2026-09-29",
+    "date_found": "2026-11-29",
+    "summary": "LinkedIn said more than 20,000 companies were using its agentic hiring solutions after their first year of general availability. It reported aggregate customer results including 83% fewer profiles reviewed to find qualified matches and 33% faster discovery of interview-quality applicants; these metrics cannot be assigned to individual customers."
+  },
+  {
+    "company_name": "Illumio",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://recruitersrecruitingrecruiters.com/jobs/director-global-talent-acquisition-operations-and-programs-sunnyvale-california-ts_879531199"
+    ],
+    "date_event": "2026-10-12",
+    "date_found": "2026-11-29",
+    "summary": "Illumio sought a director to own an AI-native Talent Acquisition Operating System, decide which activities to automate or retain as human-led, govern agent data boundaries and human review, measure impact, and determine when capabilities should be scaled, paused, modified, or retired."
+  },
+  {
+    "company_name": "Jabil",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://jobs.jabil.com/en/job/st-petersburg/senior-hris-manager-ai-and-emerging-technology/626/102300018576?utm_source=openai"
+    ],
+    "date_event": "2026-10-22",
+    "date_found": "2026-11-29",
+    "summary": "Jabil sought a Senior HRIS Manager for AI Strategy and Emerging Technology to execute an HR-AI roadmap covering recruiting, employee self-service, chatbots, workforce analytics, reporting, and decision support while coordinating with legal, privacy, cybersecurity, compliance, and audit teams."
+  },
+  {
+    "company_name": "ADT",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://recruitersrecruitingrecruiters.com/jobs/sr-specialist-talent-acquisition-technology-and-operations-job-id-3022431-irving-texas-ts_895653047?utm_source=openai"
+    ],
+    "date_event": "2026-10-21",
+    "date_found": "2026-11-29",
+    "summary": "ADT sought a talent-acquisition technology specialist to monitor AI agents for reliability, accuracy, adoption, risk, and value; troubleshoot deployed agents; support launches; and maintain governance controls and evidence with privacy, security, and compliance teams."
+  },
+  {
+    "company_name": "NetApp",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/talent-acquisition-ai-operations-specialist-at-netapp-4463701582"
+    ],
+    "date_event": "2026-11-29",
+    "date_found": "2026-11-29",
+    "summary": "First observed by the run date, NetApp sought an AI solutions developer embedded in Talent Acquisition to design, build, deploy, maintain, and troubleshoot agentic workflows for screening, scheduling, recruiter productivity, and reporting."
+  },
+  {
+    "company_name": "Workday",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "B",
+    "source_type": "press release",
+    "source_urls": [
+      "https://investor.workday.com/news-and-events/press-releases/news-details/2026/Workday-Announces-Fiscal-2027-Third-Quarter-Financial-Results/default.aspx"
+    ],
+    "date_event": "2026-11-24",
+    "date_found": "2026-11-29",
+    "summary": "Workday said more than 2,200 core customers had purchased at least one of its AI products, nearly 25% more than in the previous quarter, and named Google, SMS Holdings, and WPP among customers investing in those products."
+  },
+  {
+    "company_name": "Dayforce",
+    "HR_domain": "Talent Development",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.dayforce.com/who-we-are/newsroom/dayforce-introduces-agentic-talent-experiences-to-transform-how-organizations-hire-and-develop-talen"
+    ],
+    "date_event": "2026-10-27",
+    "date_found": "2026-11-29",
+    "summary": "Dayforce announced planned agentic talent experiences spanning recruiting, learning, and performance management. Most specifically described capabilities were scheduled for rollout during 2027, making this a product-pipeline signal rather than evidence of current customer deployment."
+  },
+  {
+    "company_name": "Autoliv",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.jobs.ca/autoliv/jobs/process-engineer-collingwood-on-bf12cd1eeeab?utm_source=openai"
+    ],
+    "date_event": "2026-07-22",
+    "date_found": "2026-11-29",
+    "summary": "Autoliv Canada disclosed that AI-enabled tools may support the screening, assessment and evaluation of job applications, while final hiring decisions remain with human reviewers."
+  },
+  {
+    "company_name": "Avis Budget Group",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://notify.careers/postings/5f48b62c-2e25-4d77-b8fe-ae7539ab3a9a?utm_source=openai",
+      "https://avisbudget.wd1.myworkdayjobs.com/abg_careers/job/ottawa-international-airport----1003-aiport-parkway-private/rental-sales-agent---part-time_r0190165"
+    ],
+    "date_event": "2026-11-08",
+    "date_found": "2026-11-29",
+    "summary": "Avis Budget Group disclosed that it uses AI-enabled recruitment tools to assist with screening and reviewing applications. The standardized disclosure appeared in an external copy and an employer-hosted Workday posting."
+  },
+  {
+    "company_name": "Elanco Animal Health",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://m.agcareers.com/elanco/americas-compensation-and-benefits-partner-job-1041723.cfm?utm_source=openai",
+      "https://elanco.wd5.myworkdayjobs.com/en-us/external_career/job/manager--site-l-d_r0026905"
+    ],
+    "date_event": "2026-09-04",
+    "date_found": "2026-11-29",
+    "summary": "Elanco disclosed that automated tools, including AI, may review applications against job-related criteria and transferable skills. Elanco states that the tools support structured evaluation but do not make hiring decisions and that a human reviewer participates in every decision."
+  },
+  {
+    "company_name": "FIS",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.fisglobal.com/us/en/c/people-office-jobs?from=10&s=1&utm_source=openai",
+      "https://careers.fisglobal.com/us/en/job/FIGLUSJR0310668EXTERNAL/Workforce-Architect-Analyst-Lead",
+      "https://www.fisglobal.com/privacy"
+    ],
+    "date_event": "2026-10-26",
+    "date_found": "2026-11-29",
+    "summary": "FIS sought Workforce Architects in its People Office to determine which work should be eliminated, simplified, automated, AI-augmented, agent-enabled or retained for human expertise, then translate those choices into roles, skills, learning, job architecture and workforce plans. The positions also design human-in-the-loop checkpoints, decision rights and evidence standards."
+  },
+  {
+    "company_name": "CHS",
+    "HR_domain": "Talent Development",
+    "signal_type": "F",
+    "source_type": "SEC filing",
+    "source_urls": [
+      "https://www.chsinc.com/wp-content/uploads/2026/11/10K-FY2026-Q4.pdf"
+    ],
+    "date_event": "2026-11-29",
+    "date_found": "2026-11-29",
+    "summary": "In its FY2026 Form 10-K, first observed for this run on November 29, CHS said employees had access to internal and external artificial-intelligence training alongside continuous-improvement, change-management and other professional-skills programs. It did not disclose participation or outcome metrics for the AI training."
+  },
+  {
+    "company_name": "Electronic Arts",
+    "HR_domain": "Talent Development",
+    "signal_type": "B",
+    "source_type": "SEC filing",
+    "source_urls": [
+      "https://financialfilings.com/filings/electronic-arts-inc/environmental-social-information/2026/74206406/",
+      "https://media.contentapi.ea.com/content/dam/eacom/common/ea-impact-report-2025.pdf"
+    ],
+    "date_event": "2026-09-16",
+    "date_found": "2026-11-29",
+    "summary": "Electronic Arts reported a 26.8% increase in employees engaging with AI training during FY2026. Its employee-focused AI Hub provides guidance, training and collaboration resources intended to help employees explore and apply AI responsibly."
+  },
+  {
+    "company_name": "AIG",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://aig.wd1.myworkdayjobs.com/aig/job/GA-Atlanta/XMLNAME-2027-Early-Careers--Analyst--Gen-AI-Data-Engineering---United-States--Atlanta--GA_JR2603744-1?utm_source=openai",
+      "https://aig.wd1.myworkdayjobs.com/en-US/aig/job/XMLNAME-2027-Early-Careers--Analyst--Gen-AI---Data-Science---United-States--Atlanta--GA_JR2603656-1"
+    ],
+    "date_event": "2026-09-18",
+    "date_found": "2026-11-29",
+    "summary": "AIG posted dedicated early-career generative-AI engineering and data-science positions to develop and operationalize cloud-native data solutions, generative-AI models and GPT-class or deep-learning applications."
+  },
+  {
+    "company_name": "Aptiv",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.themuse.com/jobs/aptiv/expert-machine-learning-engineer-72cf72?utm_source=openai",
+      "https://www.themuse.com/jobs/aptiv/ai-ml-data-engineer"
+    ],
+    "date_event": "2026-10-10",
+    "date_found": "2026-11-29",
+    "summary": "Aptiv advertised an Expert Machine Learning Engineer to set technical direction for production-oriented ML solutions involving perception, behavior understanding, prediction, automated planning, computer vision and multimodal sensor processing. It also advertised AI/ML data-engineering positions."
+  },
+  {
+    "company_name": "AutoZone",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.autozone.com/hcmUI/CandidateExperience/en/sites/CX_1/job/159681?mode=location&source=srm013&utm_source=openai"
+    ],
+    "date_event": "2026-10-29",
+    "date_found": "2026-11-29",
+    "summary": "AutoZone posted a Director of Merchandising Analytics, Assortment Optimization and Catalog to establish and lead a roadmap for AI-enabled decision support, advanced analytics, automation and self-service capabilities designed to reduce manual work and improve productivity."
+  },
+  {
+    "company_name": "Bath & Body Works",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://lbrands.taleo.net/careersection/bbw_in/jobdetail.ftl?job=058VH&lang=en&utm_source=openai"
+    ],
+    "date_event": "2026-09-08",
+    "date_found": "2026-11-29",
+    "summary": "Bath & Body Works posted a Senior Analyst, AI & Data Product Delivery to move AI, machine-learning and data-science products from experimentation into production. Responsibilities include model evaluation, deployment readiness, monitoring, drift management and responsible-AI, privacy, security and governance requirements."
+  },
+  {
+    "company_name": "BMW North America",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.internships.com/posting/ai-coe-intern-bmw-group-1126020058?utm_source=openai",
+      "https://roleweek.com/job/ai-coe-intern-bmw-columbus-374616f8/"
+    ],
+    "date_event": "2026-11-10",
+    "date_found": "2026-11-29",
+    "summary": "BMW North America advertised a spring 2027 AI Center of Excellence internship in Columbus, Ohio, supporting AI and deep-learning development, model training, feature engineering, data pipelines, retrieval-augmented generation and agentic-AI use cases for internal business users."
+  },
+  {
+    "company_name": "Centene",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://centene.wd5.myworkdayjobs.com/en-US/Centene_External/job/Senior-Agentic-AI-Engineer-Developer_1671567?utm_source=openai"
+    ],
+    "date_event": "2026-11-13",
+    "date_found": "2026-11-29",
+    "summary": "Centene posted a Senior Agentic AI Engineer/Developer to design, build, secure and operate governed agentic-AI capabilities. The role covers agent permissions, approved tools, human-approval points, auditability, rollback, emergency-stop behavior and monitoring of agent decisions and security events."
+  },
+  {
+    "company_name": "Danone",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.danone.com/id/en/jobs/ai-product-owner-ml-genai-for-operations-27578-en-us.html?utm_source=openai"
+    ],
+    "date_event": "2026-09-08",
+    "date_found": "2026-11-29",
+    "summary": "Danone posted an AI Product Owner for ML and GenAI in Operations to own AI products from use-case definition through model development, evaluation, deployment, user coaching and value tracking. The role also establishes responsible-AI practices and scales successful proofs of concept into production."
+  },
+  {
+    "company_name": "ExxonMobil",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://jobs.exxonmobil.com/go/View-all-openings/3012100/?location=bangalore&q=&sortColumn=sort_title&sortDirection=asc&utm_source=openai",
+      "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Advanced-Data-Scientist-KA-560066/1379967700/",
+      "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Citizen-Data-Science-Specialist-KA-560066/1443957900/"
+    ],
+    "date_event": "2026-11-28",
+    "date_found": "2026-11-29",
+    "summary": "ExxonMobil listed artificial-intelligence and advanced data-science openings in Bengaluru for end-to-end delivery of AI/ML solutions, including GenAI/NLP, computer vision, deployment and monitoring. A Citizen Data Science Specialist role also covers enterprise governance for low-code and AutoML analytics and workforce upskilling."
   }
 ]

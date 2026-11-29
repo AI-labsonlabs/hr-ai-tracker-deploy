@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-11-29",
+    "summary": "Providence is using an AI worker to orchestrate requisitions and internal transfers across existing systems, while BMO and Ochsner have deployed employee self-service agents at workforce scale. CLEAResult's use of an agent for...",
+    "trend_count": 9,
+    "addition_count": 33
+  },
+  {
     "date": "2026-11-22",
     "summary": "Providence's agent spans requisitions, approvals, internal transfers, marketing, and status updates, while Workable customers use coordinated sourcing and screening agents and LinkedIn reports broad adoption of talent-pool management...",
     "trend_count": 11,
