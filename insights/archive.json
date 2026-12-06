@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-06",
+    "summary": "Recent deployments perform multi-step work rather than only retrieving policy answers. Providence coordinates internal transfers across existing systems; The Universal Group creates, classifies, routes, and prepares responses for...",
+    "trend_count": 10,
+    "addition_count": 25
+  },
+  {
     "date": "2026-11-29",
     "summary": "Providence is using an AI worker to orchestrate requisitions and internal transfers across existing systems, while BMO and Ochsner have deployed employee self-service agents at workforce scale. CLEAResult's use of an agent for...",
     "trend_count": 9,

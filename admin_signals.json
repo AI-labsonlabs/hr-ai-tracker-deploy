@@ -5271,5 +5271,307 @@
     "date_event": "2026-11-28",
     "date_found": "2026-11-29",
     "summary": "ExxonMobil listed artificial-intelligence and advanced data-science openings in Bengaluru for end-to-end delivery of AI/ML solutions, including GenAI/NLP, computer vision, deployment and monitoring. A Citizen Data Science Specialist role also covers enterprise governance for low-code and AutoML analytics and workforce upskilling."
+  },
+  {
+    "company_name": "Providence",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "press release",
+    "source_urls": [
+      "https://newsroom.ibm.com/2026-10-07-providence-health-collaborates-with-ibm-using-ai-to-reduce-hiring-admin-time-without-replacing-a-single-system?asPDF=1#page=1"
+    ],
+    "date_event": "2026-10-07",
+    "date_found": "2026-12-06",
+    "summary": "Providence built RITA, an AI worker that coordinates internal-transfer and requisition tasks across its existing Oracle HCM and recruiting systems. IBM and Providence reported 90% less hiring-manager administrative effort, internal caregivers starting new roles 12 days sooner, 60% lower transfer costs, and process-accuracy improvements of up to 70%."
+  },
+  {
+    "company_name": "Spectrum",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.oracle.com/customers/spectrum/"
+    ],
+    "date_event": "2026-09-30",
+    "date_found": "2026-12-06",
+    "summary": "Spectrum formed a dedicated HR AI team and was releasing three to four AI Agent Studio enhancements per week. Uses disclosed by Oracle include an employee concierge for pay, benefits, and policies; manager coaching preparation; payroll and integration-knowledge agents; and generative assistance for writing and aligning goals, with legal and compliance involved in evaluating new capabilities."
+  },
+  {
+    "company_name": "The Universal Group",
+    "HR_domain": "Comp/Benefits",
+    "signal_type": "B",
+    "source_type": "case study",
+    "source_urls": [
+      "https://monday.com/elevate/done-awards-hall-of-fame-jen-brugge-peoples-pick/"
+    ],
+    "date_event": "2026-10-26",
+    "date_found": "2026-12-06",
+    "summary": "The Universal Group built AI agents that convert employee emails and voicemails into HR tickets, determine the appropriate brand or division, route cases under union and nonunion payroll rules, and prepare pay-breakdown responses. The case study said the system supported workflows around more than 500 payroll tickets over three months, including more than 100 pay-breakdown requests, and reduced work that could take four hours or most of a day to a focused morning review."
+  },
+  {
+    "company_name": "PERSOL Holdings",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "earnings call",
+    "source_urls": [
+      "https://www.persol-group.co.jp/en/ir/upload_file/m009-/FY2026Q2presentationE.pdf#page=11"
+    ],
+    "date_event": "2026-12-06",
+    "date_found": "2026-12-06",
+    "summary": "First observed for this intelligence run on December 6, PERSOL disclosed that it released a 24/7 Job Referral AI in October for job proposals, applications, and candidate inquiries outside normal business hours. PERSOL projected at least a 30% reduction in coordinator workload and up to a 10% increase in referrals; these were forecasts rather than measured outcomes."
+  },
+  {
+    "company_name": "Anew Health",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "news article",
+    "source_urls": [
+      "https://www.itpro.com/it-leadership/digital-transformation/this-technology-is-going-to-save-the-recruiters-so-much-time-how-anew-healths-hr-is-cutting-through-the-noise-with-workday-ai-agents"
+    ],
+    "date_event": "2026-11-30",
+    "date_found": "2026-12-06",
+    "summary": "Anew Health disclosed that it uses Workday's Recruiting Agent to assess resumes against job requirements and group candidates by apparent fit, while recruiters can inspect every group and provide feedback. A Candidate Experience Agent conducts candidate outreach and schedules interviews by text and email. The November disclosure described agents that went live in July 2025 and May 2026."
+  },
+  {
+    "company_name": "Workday",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://www.workday.com/en-us/perspectives/hr/the-peace-treaty.html?utm_source=openai"
+    ],
+    "date_event": "2026-11-06",
+    "date_found": "2026-12-06",
+    "summary": "Workday applied HiredScore, Paradox, and BrightHire to its own recruiting process. Workday reported 57% less recruiter resume-screening time, a 40% increase in recruiter capacity, scheduling reduced from days to hours, and 24,000 hours returned to recruiters for candidate engagement and advisory work. The event date reflects the recent case-study disclosure, not the original deployment date."
+  },
+  {
+    "company_name": "AMS",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.cornerstoneondemand.com/resources/customer/ams-journey-to-a-skills-driven-workforce/"
+    ],
+    "date_event": "2026-12-06",
+    "date_found": "2026-12-06",
+    "summary": "First observed for this intelligence run on December 6, AMS disclosed an October rollout of an AI-supported learning experience and internal talent marketplace. AI-generated content recommends learning pathways for identified skills gaps; approximately 75% of AMS's 8,000-person workforce was on the broader platform, with full enrollment targeted by year-end."
+  },
+  {
+    "company_name": "GE Aerospace",
+    "HR_domain": "Talent Development",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.geaerospace.com/global/en/job/GAOGAYGLOBALR5043071EXTERNALENGLOBAL/%7B%7BoneTrust%7D%7D?utm_source=openai"
+    ],
+    "date_event": "2026-11-30",
+    "date_found": "2026-12-06",
+    "summary": "GE Aerospace advertised a coordinated AI workforce-strategy function connecting the CHRO and Chief Data & AI Officer. The role cluster covered task-level work redesign, job heatmapping, redeployment pathways, skills inference, AI-fluency measurement, role-based learning, adoption, and value measurement; the latest posting date in the disclosed cluster was November 30."
+  },
+  {
+    "company_name": "Airbus",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://jobs.urbanodx.com/job/hr-ai-solutions-and-governance-specialist-at-airbus-6af56534fc7d34f21c71d0a4"
+    ],
+    "date_event": "2026-11-12",
+    "date_found": "2026-12-06",
+    "summary": "Airbus sought an HR AI Solutions and Governance Specialist to architect HR-agent workflows, implement model-governance frameworks, protect HR-data integrity, and coordinate with HR, Digital, Audit, and Legal. The posting indicates investment in a specialized HR-AI governance capability rather than incidental tool use."
+  },
+  {
+    "company_name": "Carrier",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://jobs.carrier.com/en/job/bukowno-warszawa/director-hr-technology-and-ai-solutions/29289/101269929520"
+    ],
+    "date_event": "2026-11-19",
+    "date_found": "2026-12-06",
+    "summary": "Carrier created a Director of HR Technology & AI Solutions role to lead a multiyear HR-AI transformation roadmap across Workday, Microsoft Copilot, ServiceNow, and emerging AI platforms. Responsibilities included AI agents, workforce product management, outcome measurement, and leadership of a growing solutions team."
+  },
+  {
+    "company_name": "LaunchDarkly",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.visasponsorshiphub.com/jobs/124279"
+    ],
+    "date_event": "2026-10-22",
+    "date_found": "2026-12-06",
+    "summary": "LaunchDarkly sought a People Programs, Systems & Analytics director responsible for a People-function AI strategy spanning use-case prioritization, governance, human oversight, data stewardship, adoption, employee support, reporting, and operational efficiency."
+  },
+  {
+    "company_name": "Verizon",
+    "HR_domain": "Talent Development",
+    "signal_type": "F",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.globenewswire.com/news-release/2026/09/23/3367513/0/en/verizon-announces-70m-investment-in-nationwide-ai-upskilling-initiative-with-verizon-ai-skills-for-america.html?utm_source=openai"
+    ],
+    "date_event": "2026-09-23",
+    "date_found": "2026-12-06",
+    "summary": "Verizon committed $70 million to AI-skills programs, including an existing $20 million Reskilling and Career Transition Fund for departing employees. The initiative combines training from AI and learning providers with local workforce-development support."
+  },
+  {
+    "company_name": "Workable",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://resources.workable.com/inside-hr/what-200000-ai-interviews-taught-us-about-candidate-experience/"
+    ],
+    "date_event": "2026-11-10",
+    "date_found": "2026-12-06",
+    "summary": "Workable analyzed nearly 200,000 candidates who progressed to conversations with its recruiting agent and reported that 0.1% requested a human handoff, while candidates selected for engagement were generally contacted within minutes. Workable cautioned that the low handoff rate does not establish that candidates prefer machines."
+  },
+  {
+    "company_name": "Dayforce",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.dayforce.com/who-we-are/newsroom/dayforce-to-acquire-ribbon-ai-inc-to-advance-agentic-recruiting?utm_source=openai"
+    ],
+    "date_event": "2026-10-23",
+    "date_found": "2026-12-06",
+    "summary": "Dayforce agreed to acquire Ribbon AI to add conversational voice and video interviewing, sourcing, talent rediscovery, outreach, and planned scheduling capabilities. Dayforce said Ribbon had hundreds of customers and had completed more than one million interviews."
+  },
+  {
+    "company_name": "Paychex",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.paychex.com/newsroom/news-releases/paychex-wise-hire-ai-recruiting?utm_source=openai"
+    ],
+    "date_event": "2026-09-23",
+    "date_found": "2026-12-06",
+    "summary": "Paychex introduced WISE Hire, an AI-native recruiting product for sourcing, candidate matching, workflow automation, and frontline hiring. Paychex claimed customers can hire qualified talent four times faster on average while employers retain hiring authority, but it did not identify the customers or disclose the measurement methodology."
+  },
+  {
+    "company_name": "HackerRank",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "product release notes",
+    "source_urls": [
+      "https://www.hackerrank.com/chakra?utm_source=openai",
+      "https://support.hackerrank.com/articles/9093711123-october-2026-release-notes?lang=en",
+      "https://candidatesupport.hackerrank.com/articles/3077231667-evaluation-in-chakra"
+    ],
+    "date_event": "2026-11-26",
+    "date_found": "2026-12-06",
+    "summary": "HackerRank expanded its Chakra autonomous interviewer to evaluate how candidates frame work for AI, steer an assistant, and judge AI output in addition to assessing technical work. HackerRank reported more than 500,000 interviews and an average candidate rating above 4.8 out of 5; its documentation says Chakra generates an evaluation report but does not make the hiring decision."
+  },
+  {
+    "company_name": "Constellation Brands",
+    "HR_domain": "Talent Development",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://cbrands.wd5.myworkdayjobs.com/en-US/CBI_External_Careers/job/Senior-Analyst--Organizational-Design---Talent-Transformation_R-41722-1?utm_source=openai"
+    ],
+    "date_event": "2026-11-24",
+    "date_found": "2026-12-06",
+    "summary": "Constellation Brands posted a Senior Analyst, Organizational Design & Talent Transformation role to redesign work, jobs, skills and organizational structures as AI and automation are introduced. The role determines which tasks remain human-led, receive AI support, are automated or move to another team; develops future-state roles; and trains HR and change practitioners to reuse the methodology."
+  },
+  {
+    "company_name": "Emerson Electric",
+    "HR_domain": "Talent Development",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://builtin.com/job/ai-adoption-organizational-effectiveness-partner/12073366?utm_source=openai"
+    ],
+    "date_event": "2026-11-04",
+    "date_found": "2026-12-06",
+    "summary": "Emerson posted an AI Adoption & Organizational Effectiveness Partner role responsible for enterprise AI adoption, workforce transformation and organization design. Duties include managing employee guidance through the existing Emerson Ignite AI Hub, analyzing adoption and learning-participation data, and coordinating change management and responsible-use communications with the AI center of excellence."
+  },
+  {
+    "company_name": "Fannie Mae",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://www.fanniemae.com/careers/interview-prep?utm_source=openai"
+    ],
+    "date_event": "2026-12-06",
+    "date_found": "2026-12-06",
+    "summary": "First observed on December 6, Fannie Mae's candidate guidance disclosed that the company uses Workday AI for skills identification and matching and other application-management purposes. Candidates can avoid skills matching by leaving the skills section blank. Fannie Mae states that AI is not used as, or as a substantial factor in, employment decisions; the deployment date was not stated."
+  },
+  {
+    "company_name": "Fox Corporation",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://diversityjobs.com/career/17635675/Contract-Senior-Technical-Recruiter-Emerging-Tech-Data-R50033155-New-York-New-York?utm_source=openai"
+    ],
+    "date_event": "2026-08-16",
+    "date_found": "2026-12-06",
+    "summary": "Fox Corporation sought a Contract Senior Technical Recruiter, Emerging Tech & Data to conduct full-cycle recruiting and build pipelines for specialized AI/ML, data-enablement, analytics-engineering and data-platform roles across the United States, United Kingdom and India."
+  },
+  {
+    "company_name": "Franklin Templeton",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://builtin.com/job/head-global-talent-acquisition/10507112?utm_source=openai"
+    ],
+    "date_event": "2026-08-31",
+    "date_found": "2026-12-06",
+    "summary": "A Franklin Templeton Head of Global Talent Acquisition posting disclosed that the company had recently implemented a talent-intelligence platform and expected the new leader to drive global adoption of AI and recruitment technologies. August 31 is the archived removal date of the listing, not the platform's deployment date."
+  },
+  {
+    "company_name": "Freddie Mac",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://tracker.mccoy.io/postings/freddiemac%3AFRMAUSJR17572EXTERNAL?utm_source=openai"
+    ],
+    "date_event": "2026-09-01",
+    "date_found": "2026-12-06",
+    "summary": "Freddie Mac posted an Information and AI Risk Governance Lead role that would serve as the primary risk and governance adviser for Human Resources and Legal AI activities, establishing dedicated oversight for AI used within HR."
+  },
+  {
+    "company_name": "GE Aerospace",
+    "HR_domain": "Talent Development",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.geaerospace.com/global/en/job/GAOGAYGLOBALR5043085EXTERNALENGLOBAL/Executive-Leader-AI-Work-Design-Architecture?utm_source=openai"
+    ],
+    "date_event": "2026-11-30",
+    "date_found": "2026-12-06",
+    "summary": "GE Aerospace advertised an Executive Leader, AI Work Design Architecture role within a dedicated AI workforce-strategy function connecting HR and the company's data and AI organization. The role covers AI-driven job and task heatmapping, organization design, talent redeployment and redesigning work around human and AI capabilities."
+  },
+  {
+    "company_name": "GE HealthCare",
+    "HR_domain": "People Analytics",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Remote/Head-of-Workforce-Strategy---Intelligence_R4049835-1?utm_source=openai"
+    ],
+    "date_event": "2026-11-23",
+    "date_found": "2026-12-06",
+    "summary": "GE HealthCare posted a Head of Workforce Strategy & Intelligence reporting to the Chief People Officer. The leader is to build a team spanning strategic workforce planning, people analytics, talent intelligence, work design and organization design and establish recurring reviews of how AI agents affect roles and the workforce as part of an HR operating-model redesign."
+  },
+  {
+    "company_name": "GXO Logistics",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "conference",
+    "source_urls": [
+      "https://stockanalysis.com/stocks/gxo/transcripts/710616-investor-day-2026/?utm_source=openai"
+    ],
+    "date_event": "2026-11-16",
+    "date_found": "2026-12-06",
+    "summary": "At its 2026 Investor Day, GXO said it was already using AI for forecasting and labor orchestration and identified agentic AI as part of its plan to automate or simplify hiring and onboarding. GXO associated a broader technology and simplification program with future margin improvement, but did not attribute a measured result specifically to the HR applications."
   }
 ]
