@@ -5573,5 +5573,320 @@
     "date_event": "2026-11-16",
     "date_found": "2026-12-06",
     "summary": "At its 2026 Investor Day, GXO said it was already using AI for forecasting and labor orchestration and identified agentic AI as part of its plan to automate or simplify hiring and onboarding. GXO associated a broader technology and simplification program with future margin improvement, but did not attribute a measured result specifically to the HR applications."
+  },
+  {
+    "company_name": "Adecco Group",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.adeccogroup.com/our-group/media/press-releases/adecco-group-salesforce-agentforce-40-countries?utm_source=openai"
+    ],
+    "date_event": "2026-09-15",
+    "date_found": "2026-12-13",
+    "summary": "Adecco announced that it would give 27,000 employees across more than 40 countries access to Salesforce Agentforce Coworker following UK and France pilots. Recruiters can launch pre-screening, recruiting, and onboarding agents; Adecco said recruitment agents were already deployed in ten countries representing 50% of group revenue."
+  },
+  {
+    "company_name": "LinkedIn",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "press release",
+    "source_urls": [
+      "https://news.linkedin.com/2026/hiring-assistant-2?mcid=7412864047022268418&utm_source=openai"
+    ],
+    "date_event": "2026-09-29",
+    "date_found": "2026-12-13",
+    "summary": "LinkedIn said more than 20,000 companies used its agentic hiring products during their first year of general availability. It also said recruiters were four times more likely to contact candidates sourced by Hiring Assistant than candidates found through traditional methods."
+  },
+  {
+    "company_name": "Randstad",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "earnings call",
+    "source_urls": [
+      "https://www.randstad.com/s3fs-media/rscom/public/2026-10/Q3_2026_Earnings_Call_Transcript.pdf#page=1"
+    ],
+    "date_event": "2026-10-21",
+    "date_found": "2026-12-13",
+    "summary": "Randstad said its Rani outreach and validation agent was live in seven of its ten largest markets and had supported 1.5 million meaningful AI conversations. The company reported that automated matching reduced average time-to-fill in Randstad Digital from 26 days to 12 days and that 6% more talent was working per internal FTE year over year."
+  },
+  {
+    "company_name": "ADP",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "earnings call",
+    "source_urls": [
+      "https://s205.q4cdn.com/887941133/files/content_files/Transcript-FY27-Q1.pdf#page=3"
+    ],
+    "date_event": "2026-10-28",
+    "date_found": "2026-12-13",
+    "summary": "ADP said its Recruiting AI Interviewer Agent had completed more than 4,400 interviews since early September and reduced interview-related time by 75%. More than half of the interviews occurred outside business hours, while recruiters retained candidate-evaluation responsibilities."
+  },
+  {
+    "company_name": "Workday",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://newsroom.workday.com/2026-10-13-Workday-Launches-Autopilot-Agents-That-Get-Real-Work-Done-Across-HR%2C-Finance%2C-and-IT?asPDF=1&es_id=f0f0bedac7&utm_source=openai#page=1"
+    ],
+    "date_event": "2026-10-13",
+    "date_found": "2026-12-13",
+    "summary": "Workday launched a Talent Acquisition Agent for early adopters that monitors requisitions, identifies possible candidates, explains qualifications and gaps, and drafts sourcing outreach. Recruiter approval remains required before outreach, and general availability was planned for 2027."
+  },
+  {
+    "company_name": "iCIMS",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "product release notes",
+    "source_urls": [
+      "https://www.icims.com/company/newsroom/fallrelease2026/?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai"
+    ],
+    "date_event": "2026-10-20",
+    "date_found": "2026-12-13",
+    "summary": "iCIMS announced an AI Hiring Agent that brings candidate review, feedback, and approvals into Microsoft Teams. Customer rollout began October 26, while recruiters and hiring managers retained decision authority."
+  },
+  {
+    "company_name": "Eightfold AI",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://eightfold.ai/company/press/press-releases/eightfold-ai-introduces-ai-recruiting-teammate-to-help-recruiting-teams-achieve-hiring-outcomes/?utm_source=openai"
+    ],
+    "date_event": "2026-11-12",
+    "date_found": "2026-12-13",
+    "summary": "Eightfold AI introduced Recruiting Teammate to coordinate intake, sourcing, scheduling, follow-up, and onboarding while leaving final hiring decisions with people. The product remained in preview and was moving into limited design-partner validation."
+  },
+  {
+    "company_name": "NatWest",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.jobijoba.co.uk/detail/92/536cb28368872f1fafa8150955c525e4?utm_source=openai"
+    ],
+    "date_event": "2026-09-28",
+    "date_found": "2026-12-13",
+    "summary": "NatWest advertised a People AI & Governance Digital Product Manager responsible for applying AI-governance, model-risk, and data-ethics requirements across People technology and maintaining control, audit, risk, adoption, and lifecycle-governance evidence."
+  },
+  {
+    "company_name": "Airbus",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://jobs.opennash.com/companies/airbus/jobs/b1915cb91d969dd85f39/?utm_source=openai"
+    ],
+    "date_event": "2026-10-19",
+    "date_found": "2026-12-13",
+    "summary": "Airbus advertised an HR AI Solutions and Governance Lead to build HR agents, integrate them with Workday and applicant-tracking systems, audit models for bias, protect employee data, and establish model monitoring, validation, and governance frameworks."
+  },
+  {
+    "company_name": "Mutual of Omaha",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.computerjobs.com/us/en/extjob/HR-AI-AUTOMATION-ENABLEMENT-SPECIALIST-in-Torrance-California-USA-830D944729E65D5926/?utm_source=openai"
+    ],
+    "date_event": "2026-11-10",
+    "date_found": "2026-12-13",
+    "summary": "Mutual of Omaha advertised an HR AI & Automation Enablement Specialist to evaluate approved HR AI capabilities, run controlled pilots, document testing, coordinate governance reviews, preserve human oversight, assess bias and privacy risks, and measure results before sustained deployment."
+  },
+  {
+    "company_name": "Gartner",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.hitecglobal.org/job/r8gq8r/director-people-data-platforms-%26-ai/irving/tx?utm_source=openai"
+    ],
+    "date_event": "2026-11-05",
+    "date_found": "2026-12-13",
+    "summary": "Gartner advertised a Director, People Data Platforms & AI to define and operate HR data, analytics, AI, reporting, workforce-planning, and governance platforms, including AI-powered employee experiences."
+  },
+  {
+    "company_name": "GE Aerospace",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.geaerospace.com/global/en/job/GAOGAYGLOBALR5043465EXTERNALENGLOBAL/Executive-Leader-AI-Workforce-Intelligence?utm_source=openai"
+    ],
+    "date_event": "2026-11-18",
+    "date_found": "2026-12-13",
+    "summary": "GE Aerospace advertised an Executive Leader, AI Workforce Intelligence to establish standards, validation methods, and confidence thresholds for workforce inferences; govern skills data; connect jobs, tasks, employees, skills, and AI projections; and build an HR agent architecture."
+  },
+  {
+    "company_name": "Deutsche Telekom",
+    "HR_domain": "Talent Development",
+    "signal_type": "F",
+    "source_type": "conference",
+    "source_urls": [
+      "https://corporate-media.telekom.com/adobe/assets/urn%3Aaaid%3Aaem%3Ade1e78a5-2ea8-443e-b68b-9772b63b1336/original/as/2_261005_1005_AI%20Investor%20Day_Part%20Birgit%20%2B%20Kartik.pdf?attachment=true&utm_source=openai#page=15"
+    ],
+    "date_event": "2026-10-05",
+    "date_found": "2026-12-13",
+    "summary": "Deutsche Telekom presented a workforce program intended to make all employees AI-ready, help teams redesign work, and prepare leaders. Planned measures included an AI coach for leaders, certificate access, team createathons, specialist support, and a joint AI Academy with T-Mobile US in 2027."
+  },
+  {
+    "company_name": "Pfizer",
+    "HR_domain": "Talent Development",
+    "signal_type": "F",
+    "source_type": "social media",
+    "source_urls": [
+      "https://www.youtube.com/watch?v=A3C0Sjp1tvw&utm_source=openai"
+    ],
+    "date_event": "2026-10-20",
+    "date_found": "2026-12-13",
+    "summary": "Pfizer described an AI certification program available to every eligible employee and highlighted trained employees applying AI and building tools or agents in R&D, manufacturing, and commercial work."
+  },
+  {
+    "company_name": "Boston Consulting Group",
+    "HR_domain": "Talent Development",
+    "signal_type": "F",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://www.bcg.com/publications/2026/bcg-ai-transformation-client-zero?utm_source=openai"
+    ],
+    "date_event": "2026-11-11",
+    "date_found": "2026-12-13",
+    "summary": "BCG said nearly all of its more than 33,000 employees had completed the first level of its AI Fluency Ladder and more than 20% had reached the highly technical fourth level. It also reported AI use by more than 90% of employees and habitual use by about 60% in early 2026."
+  },
+  {
+    "company_name": "Cencora",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.cencora.com/us/en/job/R2618835/Digital-Human-Resources-Intern?utm_source=openai"
+    ],
+    "date_event": "2026-11-02",
+    "date_found": "2026-12-13",
+    "summary": "Cencora advertised a Digital Human Resources role centered on an internal HR AI hackathon to identify AI-assisted improvements across recruiting, onboarding, employee relations, learning and development, and HR technology."
+  },
+  {
+    "company_name": "Anthropic",
+    "HR_domain": "People Analytics",
+    "signal_type": "I",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://assets.claude.com/72628f1863c53432195db83279252dfd2cb53158.pdf#page=3"
+    ],
+    "date_event": "2026-10-16",
+    "date_found": "2026-12-13",
+    "summary": "Anthropic reported that junior technical hires fell from 27% to 9% of technical hiring between early 2025 and May 2026 as agent use expanded. It also established a job-disruption early-warning system and prioritized internal redeployment, reporting a 50% year-over-year increase in monthly cross-department moves among employees with at least one year of tenure."
+  },
+  {
+    "company_name": "Kroger",
+    "HR_domain": "People Analytics",
+    "signal_type": "I",
+    "source_type": "news article",
+    "source_urls": [
+      "https://www.kktv.com/2026/10/13/kroger-lay-off-3000-employees-it-leans-into-artificial-intelligence/?utm_source=openai"
+    ],
+    "date_event": "2026-10-13",
+    "date_found": "2026-12-13",
+    "summary": "Kroger announced plans to eliminate 3,000 corporate positions over three years while expanding AI and reducing duplicated work and overhead, directly linking workforce restructuring with AI-enabled operating changes."
+  },
+  {
+    "company_name": "Barclays",
+    "HR_domain": "People Analytics",
+    "signal_type": "I",
+    "source_type": "news article",
+    "source_urls": [
+      "https://www.investing.com/news/economy-news/barclays-to-slash-5000-jobs-in-aipowered-costcutting-drive-4965189?trk=public_post_comment-text&utm_source=openai"
+    ],
+    "date_event": "2026-10-22",
+    "date_found": "2026-12-13",
+    "summary": "Barclays announced approximately 5,000 job cuts, or about 5% of its workforce, as part of organizational simplification and technology-change efficiencies driven by AI. The report said about 60% of the reductions were expected in support functions."
+  },
+  {
+    "company_name": "Workday",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://newsroom.workday.com/2026-11-24-Workday-Announces-Fiscal-2027-Third-Quarter-Financial-Results?utm_source=openai"
+    ],
+    "date_event": "2026-11-24",
+    "date_found": "2026-12-13",
+    "summary": "Workday reported that more than 2,200 core customers had purchased at least one Workday AI product, nearly 25% more than in the previous quarter, and named Google, SMS Holdings, and WPP among recent AI-product customers."
+  },
+  {
+    "company_name": "EchoStar (DISH Network)",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://notify.careers/postings/386683a6-523b-4996-9723-6a361e399b12?utm_source=openai"
+    ],
+    "date_event": "2026-12-04",
+    "date_found": "2026-12-13",
+    "summary": "EchoStar, whose brands include DISH, advertised a Technical Product Owner—ServiceNow role responsible for operating its HR Service Delivery platform and integrating Workday, Oracle, and other HR systems with an existing internal HR AI Assistant. The role covers employee self-service, case and knowledge management, workflow routing, releases, and platform metrics."
+  },
+  {
+    "company_name": "Gilead Sciences",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://gilead.wd1.myworkdayjobs.com/en-US/gileadcareers/job/Manager--IT-HR-Technology--Workday---AI_R0053982-1?utm_source=openai"
+    ],
+    "date_event": "2026-08-10",
+    "date_found": "2026-12-13",
+    "summary": "Gilead advertised a Manager, IT HR Technology, Workday & AI role to lead AI and generative-AI adoption across HR. Responsibilities include configuring AI agents and deploying Workday AI capabilities for employee self-service, workflow automation, virtual assistants, knowledge management, workforce insights, recruiting, learning, compensation, benefits, workforce planning, and employee relations."
+  },
+  {
+    "company_name": "Global Payments",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://tsys.wd1.myworkdayjobs.com/TSYS/job/ATLANTA-GEORGIA/AI-Lead---HR-Transformation_R0074031-1?utm_source=openai"
+    ],
+    "date_event": "2026-09-04",
+    "date_found": "2026-12-13",
+    "summary": "Global Payments advertised an AI Lead—HR Transformation to own its HR AI roadmap from concept through deployment and scale. The remit includes employee self-service, recruiting, workforce analytics, case management, copilots, chatbots, AI agents, workflow automation, governance, privacy and employment-law compliance, bias mitigation, adoption, training, and ROI measurement."
+  },
+  {
+    "company_name": "HCA Healthcare",
+    "HR_domain": "People Analytics",
+    "signal_type": "B",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://hcahealthcaretoday.com/2026/11/03/hca-healthcares-chief-ai-officer-what-responsible-ai-requires-in-healthcare/"
+    ],
+    "date_event": "2026-11-03",
+    "date_found": "2026-12-13",
+    "summary": "HCA reported that its machine-learning workforce scheduler, Timpani, was live at more than 125 hospitals and supported over 2,250 nursing and nursing-support departments. According to HCA, the platform anticipates staffing requirements and reduced schedule-building time from 8–15 hours to approximately 2–3 hours per scheduling cycle."
+  },
+  {
+    "company_name": "HCA Healthcare",
+    "HR_domain": "People Analytics",
+    "signal_type": "A",
+    "source_type": "news article",
+    "source_urls": [
+      "https://www.wired.com/story/ai-making-mess-of-nurses-schedules-they-say-its-a-safety-issue/?utm_source=openai",
+      "https://www.beckershospitalreview.com/quality/nursing/hca-nurses-raise-questions-over-ai-enabled-scheduling-tool/?origin=BHRE",
+      "https://www.nationalnursesunited.org/sites/default/files/2026-12/1126_HCA-Timpani_Report.pdf#page=1"
+    ],
+    "date_event": "2026-10-06",
+    "date_found": "2026-12-13",
+    "summary": "Reporting documented continued production use of HCA's Timpani scheduling system alongside employee-relations concerns. Nurses said the system sometimes disregarded shift preferences or produced problematic staffing mixes; HCA responded that preferences were honored 98% of the time, nursing leaders retained final authority, and scheduling work had fallen to as little as two hours. A December union report said deployment had expanded from 81 hospitals in 2025 to more than 130 in 2026."
+  },
+  {
+    "company_name": "Goldman Sachs",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "news article",
+    "source_urls": [
+      "https://bloomberg.com/news/articles/2026-12-11/goldman-eyes-junior-banker-hiring-cuts-as-ai-savings-take-hold?utm_source=openai",
+      "https://www.goldmansachs.com/insights/goldman-sachs-exchanges/how-ai-is-reshaping-the-workplace-at-goldman-sachs?utm_source=openai"
+    ],
+    "date_event": "2026-12-11",
+    "date_found": "2026-12-13",
+    "summary": "Bloomberg reported that Goldman executives were considering reducing annual junior investment-banking recruitment by at least 10%, potentially including lateral junior hires and future summer-intern positions, because AI was taking over more modeling and deal work. The reduction remained under consideration rather than implemented. An official Goldman discussion separately described AI tools, hiring, skills, training, and work redesign as a connected operating-model agenda."
   }
 ]
