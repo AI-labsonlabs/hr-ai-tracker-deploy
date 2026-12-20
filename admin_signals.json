@@ -5888,5 +5888,365 @@
     "date_event": "2026-12-11",
     "date_found": "2026-12-13",
     "summary": "Bloomberg reported that Goldman executives were considering reducing annual junior investment-banking recruitment by at least 10%, potentially including lateral junior hires and future summer-intern positions, because AI was taking over more modeling and deal work. The reduction remained under consideration rather than implemented. An official Goldman discussion separately described AI tools, hiring, skills, training, and work redesign as a connected operating-model agenda."
+  },
+  {
+    "company_name": "Microsoft",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://www.microsoft.com/insidetrack/blog/choosing-the-right-ai-experience-for-employee-productivity-and-support/"
+    ],
+    "date_event": "2026-10-01",
+    "date_found": "2026-12-20",
+    "summary": "Microsoft said it is using a dedicated Employee Self-Service Agent as a single entry point for HR, IT, facilities, and related requests. The agent relies on approved support sources and can open tickets or initiate workplace-service actions."
+  },
+  {
+    "company_name": "Microsoft",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "B",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://www.microsoft.com/insidetrack/blog/building-trust-in-ai-powered-support-at-microsoft-our-employee-self-service-agent-story/?trk=public_post_comment-text"
+    ],
+    "date_event": "2026-10-08",
+    "date_found": "2026-12-20",
+    "summary": "Microsoft said employee research led it to redesign its self-service agent around trust, context, clearer limitations, and live-agent escalation. The company reported a 30% reduction in IT support tickets and an increase from 27% to 50% in employees beginning support journeys with the agent."
+  },
+  {
+    "company_name": "Mimecast",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "press release",
+    "source_urls": [
+      "https://index.businessinsurance.com/businessinsurance/article/bizwire-2026-10-14-metaview-expands-workday-integration-to-bring-agentic-recruiting-to-the-fortune-500"
+    ],
+    "date_event": "2026-10-14",
+    "date_found": "2026-12-20",
+    "summary": "Mimecast disclosed that its talent-acquisition team uses Metaview with Workday Recruiting. It expanded from AI interview notes into sourcing and application-review agents, although no quantified outcome was provided."
+  },
+  {
+    "company_name": "Tim Dahle Auto Group",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.globenewswire.com/news-release/2026/10/22/3386674/0/en/paylocity-launches-ai-powered-recruiting-optimizer-to-accelerate-and-scale-recruiting-and-hiring-productivity.html"
+    ],
+    "date_event": "2026-10-22",
+    "date_found": "2026-12-20",
+    "summary": "Tim Dahle Auto Group said it uses Paylocity automation for candidate screening, interview scheduling, and follow-up. Its HR director estimated savings of five to eight recruiter hours per week while recruiters retain candidate-evaluation and hiring decisions."
+  },
+  {
+    "company_name": "WTW",
+    "HR_domain": "Comp/Benefits",
+    "signal_type": "A",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.microsoft.com/en/customers/story/27598-willis-towers-watson-microsoft-foundry"
+    ],
+    "date_event": "2026-11-05",
+    "date_found": "2026-12-20",
+    "summary": "WTW built a governed multi-agent platform that investigates benefits-administration exceptions, runs vendor-export workflows, validates results, and escalates cases. WTW expects tens of thousands of hours of savings on vendor exports, while people retain final eligibility and coverage decisions."
+  },
+  {
+    "company_name": "New York State Solar",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.loxo.co/customer-stories/new-york-state-solar"
+    ],
+    "date_event": "2026-11-06",
+    "date_found": "2026-12-20",
+    "summary": "An updated Loxo customer story said New York State Solar consolidated sourcing, outreach, and candidate management in an AI-native talent platform. It attributed 72% higher annual hiring, 93% higher entry-level sales hiring, and a reduction in application-to-hire time from as much as 16 days to six days to the transformation, without adding recruiters; the underlying initiative began in 2024."
+  },
+  {
+    "company_name": "Data Society",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://datasociety.com/hr-ai-agent-self-service-tradeoffs/"
+    ],
+    "date_event": "2026-11-09",
+    "date_found": "2026-12-20",
+    "summary": "Data Society built a Slack-based HR agent to answer routine benefits, policy, and learning questions. Its people leader also identified an operating trade-off: fewer informal HR interactions through which employee concerns might otherwise surface."
+  },
+  {
+    "company_name": "Carrier",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.microsoft.com/en/customers/story/27635-carrier-global-corporation-microsoft-365-copilot"
+    ],
+    "date_event": "2026-11-11",
+    "date_found": "2026-12-20",
+    "summary": "Carrier built its Here for You agent for more than 200 Global People Services advisors. The agent retrieves procedures, drafts structured replies, checks tone, and offers multilingual process guidance, but advisors review and adapt every output and remain accountable for employee interactions."
+  },
+  {
+    "company_name": "Koch",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.prnewswire.com/news-releases/koch-and-happyrobot-reimagining-hr-with-ai-agents-302945800.html?tc=eml_cleartime"
+    ],
+    "date_event": "2026-11-19",
+    "date_found": "2026-12-20",
+    "summary": "Koch and HappyRobot built a working recruiting prototype that conducts initial candidate-prescreening calls around the clock, verifies qualifications, and records information for recruiters. Koch characterized the system as a test rather than a full-scale deployment."
+  },
+  {
+    "company_name": "Microsoft",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "B",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://www.microsoft.com/insidetrack/blog/tuning-ai-agents-for-complex-hr-work-at-microsoft/"
+    ],
+    "date_event": "2026-12-03",
+    "date_found": "2026-12-20",
+    "summary": "Microsoft's HR organization said it tuned agents for complex workflows including onboarding and crisis response, with practitioners defining process paths, validation requirements, success rubrics, and escalation boundaries. In selected-task A/B testing, successful completion increased from 13% for a baseline general model to 87% for the tuned system."
+  },
+  {
+    "company_name": "Danaher",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://notify.careers/postings/2824871e-3613-4af6-9150-b9f7a185c1c2"
+    ],
+    "date_event": "2026-12-02",
+    "date_found": "2026-12-20",
+    "summary": "Danaher advertised an AI Product Manager role within a new AI & People Intelligence organization combining people analytics, data science, labor-market intelligence, and AI. The role covers prototyping, evaluation, deployment, monitoring, and retirement of HR AI products and agents."
+  },
+  {
+    "company_name": "Corning",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://corningjobs.corning.com/job/Corning-HR-Excellence%2C-Governance--AI-Enablement-Manager-NY-14831/1458402100/"
+    ],
+    "date_event": "2026-12-14",
+    "date_found": "2026-12-20",
+    "summary": "Corning advertised an HR Excellence, Governance & AI Enablement Manager to manage HR AI intake and prioritization, decide whether use cases should be piloted, scaled, paused, or retired, establish risk reviews, and measure adoption, capacity, financial value, service, and risk."
+  },
+  {
+    "company_name": "Colgate-Palmolive",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://jobs.colgate.com/job/New-York-Manaer-Senior-Manager%2C-Workforce-AI-%26-Governance-NY-10001/177990-en_US/"
+    ],
+    "date_event": "2026-12-17",
+    "date_found": "2026-12-20",
+    "summary": "Colgate-Palmolive advertised a senior HR role responsible for AI ethics and governance across recruiting, learning, performance, workforce analytics, employee experience, and operations. Responsibilities include bias mitigation, explainability, human oversight, vendor review, data controls, regulatory monitoring, and works-council coordination."
+  },
+  {
+    "company_name": "Adecco Group",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.adeccogroup.com/en/job/berlin/group-head-responsible-ai/37746/104638461920"
+    ],
+    "date_event": "2026-12-14",
+    "date_found": "2026-12-20",
+    "summary": "Adecco Group advertised a Group Head of Responsible AI to own group-wide strategy, mandatory policies, technical standards, lifecycle risk assessment, monitoring, and incident response across its global HR and talent-solutions business."
+  },
+  {
+    "company_name": "ServiceNow",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://careers.servicenow.com/jobs/jbr0003254/director-ai-native-emerging-talent-acquisition/"
+    ],
+    "date_event": "2026-11-25",
+    "date_found": "2026-12-20",
+    "summary": "ServiceNow advertised a Director of AI-Native & Emerging Talent Acquisition to lead recruiting for AI, machine learning, platform, and emerging-technology markets, develop specialized hiring playbooks, and transfer those practices into the broader talent-acquisition organization."
+  },
+  {
+    "company_name": "GE Vernova",
+    "HR_domain": "AI Hiring",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://gevernova.wd5.myworkdayjobs.com/vernova_externalsite/job/remote/lead-talent-acquisition-partner---ai--robotics--research-and-innovation_r5057974-2"
+    ],
+    "date_event": "2026-11-30",
+    "date_found": "2026-12-20",
+    "summary": "GE Vernova advertised a Lead Talent Acquisition Partner dedicated to AI, robotics, automation, and advanced research talent, including market mapping and recruitment of experienced engineers and PhD-level specialists."
+  },
+  {
+    "company_name": "Paychex",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.globenewswire.com/news-release/2026/09/23/3367408/0/en/paychex-introduces-agentic-ai-recruiting-capabilities-through-wise-hire.html-3"
+    ],
+    "date_event": "2026-09-23",
+    "date_found": "2026-12-20",
+    "summary": "Paychex announced agentic recruiting capabilities through Wise Hire for candidate sourcing, matching, and recruiting-workflow automation. The announcement establishes product availability, not demonstrated customer adoption or outcomes."
+  },
+  {
+    "company_name": "Workday",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://newsroom.workday.com/2026-10-13-Workday-Launches-Autopilot-Agents-That-Get-Real-Work-Done-Across-HR%2C-Finance%2C-and-IT?asPDF=1&es_id=f0f0bedac7#page=2"
+    ],
+    "date_event": "2026-10-13",
+    "date_found": "2026-12-20",
+    "summary": "Workday announced early access for its Talent Acquisition Agent, with agents handling activities such as scheduling, preparing interviewer context, and drafting feedback within customer-defined approval boundaries."
+  },
+  {
+    "company_name": "Paylocity",
+    "HR_domain": "Recruiting",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.globenewswire.com/news-release/2026/10/22/3386674/0/en/paylocity-launches-ai-powered-recruiting-optimizer-to-accelerate-and-scale-recruiting-and-hiring-productivity.html"
+    ],
+    "date_event": "2026-10-22",
+    "date_found": "2026-12-20",
+    "summary": "Paylocity announced AI-powered recruiting agents and optimization capabilities for screening, scheduling, follow-up, and recruiting productivity."
+  },
+  {
+    "company_name": "Dayforce",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "I",
+    "source_type": "press release",
+    "source_urls": [
+      "https://www.dayforce.com/who-we-are/newsroom/dayforce-introduces-agentic-innovations-to-simplify-work-from-schedule-to-pay"
+    ],
+    "date_event": "2026-10-27",
+    "date_found": "2026-12-20",
+    "summary": "Dayforce announced agentic capabilities for schedule coverage, time-to-pay exceptions, tax inquiries, and compliance monitoring. The announcement describes product capabilities rather than measured customer outcomes."
+  },
+  {
+    "company_name": "Zendesk",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "I",
+    "source_type": "product release notes",
+    "source_urls": [
+      "https://support.zendesk.com/hc/en-us/articles/11302848656922-Coming-soon-The-general-availability-of-employee-service-AI-agents"
+    ],
+    "date_event": "2026-11-03",
+    "date_found": "2026-12-20",
+    "summary": "Zendesk began general availability of employee-service AI agents for HR and other internal support functions. Availability does not by itself establish customer adoption or realized benefits."
+  },
+  {
+    "company_name": "HP Inc.",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://apply.hp.com/careers/job/42827301?domain=hp.com&hl=it&utm_source=openai"
+    ],
+    "date_event": "2026-07-06",
+    "date_found": "2026-12-20",
+    "summary": "In a July 6 job posting, HP Canada disclosed that its talent-acquisition process uses AI tools to support candidate screening, assessment, and selection. HP said the tools are intended to improve fairness and efficiency and that its recruitment team reviews all hiring decisions."
+  },
+  {
+    "company_name": "Giant Eagle",
+    "HR_domain": "Talent Development",
+    "signal_type": "B",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.phenom.com/blog/grocery-retailer-career-path-visibility-frontline-workers"
+    ],
+    "date_event": "2026-07-14",
+    "date_found": "2026-12-20",
+    "summary": "Giant Eagle deployed Phenom Talent Marketplace and Career Pathing as a personalized internal career site for store and warehouse employees. Phenom reported that the AI- and automation-enabled system recommends career moves, identifies skills gaps, and suggests learning and development opportunities. Six months into the initiative, Giant Eagle reported a 28% increase in internal-career-site visits, expanded targeted talent pipelines, and frontline workers moving into corporate and merchandising roles."
+  },
+  {
+    "company_name": "Halliburton",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "news article",
+    "source_urls": [
+      "https://www.ttnews.com/articles/fleets-ai-driver-coaching"
+    ],
+    "date_event": "2026-08-31",
+    "date_found": "2026-12-20",
+    "summary": "Halliburton's private fleet adopted AI-generated driver-coaching videos to provide personalized safety training at greater scale. Its North American land transportation manager told Transport Topics that the approach was producing additional training penetration and allowed the company to monitor driver viewing through a dashboard."
+  },
+  {
+    "company_name": "General Dynamics — GDIT",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://notify.careers/postings/8bc6b4ea-abf6-4662-a287-03102954125c?utm_source=openai"
+    ],
+    "date_event": "2026-12-18",
+    "date_found": "2026-12-20",
+    "summary": "A GDIT job posting disclosed that the General Dynamics business operates an AI-powered employee career tool that recommends career steps and learning opportunities. The tool is paired with an internal-mobility team."
+  },
+  {
+    "company_name": "General Dynamics — GDIT",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.linkedin.com/jobs/view/agentic-ai-engineer-at-general-dynamics-information-technology-4403454870?utm_source=openai"
+    ],
+    "date_event": "2026-12-20",
+    "date_found": "2026-12-20",
+    "summary": "First observed on the run date, a GDIT posting disclosed that the General Dynamics business uses advanced biometrics and AI for candidate identity verification and fraud prevention during virtual interviews. Candidates may be required to appear on camera, and GDIT may capture an image to verify identity."
+  },
+  {
+    "company_name": "Exelon",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "conference",
+    "source_urls": [
+      "https://www.fromdayone.com/stories/2026/10/12/power-moves-the-people-side-of-transformation"
+    ],
+    "date_event": "2026-10-12",
+    "date_found": "2026-12-20",
+    "summary": "Exelon executives described an employee HR chatbot that answers questions such as vacation-policy inquiries and reduces administrative work for HR. Exelon paused further development after finding that the initial system relied on outdated and insufficiently controlled policy data, then instituted data-governance work and prepared a persona-aware relaunch that would return information based on each employee's applicable policies and benefits."
+  },
+  {
+    "company_name": "Estée Lauder Companies",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "job post",
+    "source_urls": [
+      "https://jobs.opennash.com/companies/estee-lauder/jobs/54909f197db14eb1af52/"
+    ],
+    "date_event": "2026-10-27",
+    "date_found": "2026-12-20",
+    "summary": "An Estée Lauder job posting disclosed an established SAP SuccessFactors talent ecosystem integrated with Eightfold's AI talent-intelligence platform. The company sought a Technical Director responsible for platform stewardship, engineering governance, modernization, and lifecycle management of the HR technology stack, explicitly including Eightfold."
+  },
+  {
+    "company_name": "Ema",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.warden-ai.com/case-studies/how-ema-recruiter-earned-warden-assured-status-through-third-party-ai-bias-audits"
+    ],
+    "date_event": "2026-12-20",
+    "date_found": "2026-12-20",
+    "summary": "First observed on the run date, Warden AI said Ema had placed its AI Recruiter under independent monthly bias auditing and earned Warden Assured status in October 2026. The audits examine sex, race and ethnicity, intersectional, age, disability, religion, and sexual-orientation bias using disparate-impact and counterfactual methods. Ema committed to continued monthly audits and additional audits following major releases."
+  },
+  {
+    "company_name": "Exelon",
+    "HR_domain": "Talent Development",
+    "signal_type": "J",
+    "source_type": "job post",
+    "source_urls": [
+      "https://www.yoinka.com/jobs/7f150664-5e78-401f-b434-9a7c567b4079?utm_source=openai"
+    ],
+    "date_event": "2026-11-06",
+    "date_found": "2026-12-20",
+    "summary": "Exelon advertised a Leadership Development Manager—Learning Innovation & Impact role tasked with owning the talent team's AI and digital-innovation agenda and implementing Exelon's AI coach in leadership-development programs. The role also owns measurement covering participation, promotion, retention, mobility, behavioral change, and business outcomes."
   }
 ]
