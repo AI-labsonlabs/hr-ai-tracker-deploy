@@ -6248,5 +6248,29 @@
     "date_event": "2026-11-06",
     "date_found": "2026-12-20",
     "summary": "Exelon advertised a Leadership Development Manager—Learning Innovation & Impact role tasked with owning the talent team's AI and digital-innovation agenda and implementing Exelon's AI coach in leadership-development programs. The role also owns measurement covering participation, promotion, retention, mobility, behavioral change, and business outcomes."
+  },
+  {
+    "company_name": "Cox Communications",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "blog post",
+    "source_urls": [
+      "https://go.enterone.com/blog/enterone-and-cox-communications-win-excellence-awards-for-ai-driven-learning"
+    ],
+    "date_event": "2026-12-02",
+    "date_found": "2026-12-23",
+    "summary": "Cox Communications partnered with EnterOne to deploy an AI-enabled learning ecosystem that personalizes and scales employee learning and simplifies content creation and delivery. The initiative received a Brandon Hall Group HCM Excellence Award."
+  },
+  {
+    "company_name": "Danone",
+    "HR_domain": "People Analytics",
+    "signal_type": "A",
+    "source_type": "conference",
+    "source_urls": [
+      "https://events.sijthoffmedia.nl/peopleanalytics2026/session/4563230/hoe-publieke-data-richting-geeft-aan-de-evp-van-danone"
+    ],
+    "date_event": "2026-11-17",
+    "date_found": "2026-12-23",
+    "summary": "Danone disclosed using AI-driven analysis of public data to assess employee and candidate experience alongside surveys and engagement research, with the resulting outside-in insights informing its employee value proposition."
   }
 ]
