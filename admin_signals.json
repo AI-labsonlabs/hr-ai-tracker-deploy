@@ -6272,5 +6272,29 @@
     "date_event": "2026-11-17",
     "date_found": "2026-12-23",
     "summary": "Danone disclosed using AI-driven analysis of public data to assess employee and candidate experience alongside surveys and engagement research, with the resulting outside-in insights informing its employee value proposition."
+  },
+  {
+    "company_name": "Databricks",
+    "HR_domain": "People Analytics",
+    "signal_type": "A",
+    "source_type": "podcast",
+    "source_urls": [
+      "https://wrkdefined.com/podcast/were-only-human/episode/how-ai-turns-hr-teams-into-builders"
+    ],
+    "date_event": "2026-12-07",
+    "date_found": "2026-12-24",
+    "summary": "Built a governed self-service people-data platform for HR analytics and employee-built AI tools in approximately nine months. People leadership reported 95% weekly usage across the HR function and said 55% of the function had built an application, dashboard, or analysis."
+  },
+  {
+    "company_name": "Deutsche Telekom",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "conference",
+    "source_urls": [
+      "https://corporate-media.telekom.com/adobe/assets/urn%3Aaaid%3Aaem%3A5f06dc2a-d1c8-491d-a4ad-c2ae675f9310/original/as/DT%20AI%20Investor%20Day%20-%20Transcript.pdf#page=1"
+    ],
+    "date_event": "2026-10-05",
+    "date_found": "2026-12-24",
+    "summary": "At its AI Investor Day, the CHRO said HR had added technically experienced leaders and a growing internal group building AI products, including an employee-onboarding application."
   }
 ]
