@@ -202,10 +202,53 @@ td:last-child .barCount i{background:#16806e}
 .requestForm button:disabled{opacity:.65}
 .requestLinks{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 footer .between{flex-wrap:wrap;gap:12px}
+
+/* Keep controls recognizable at rest, at keyboard focus and in high contrast. */
+.srOnly,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:8px;z-index:99;background:white;color:var(--ink);padding:10px}
+.requestForm :is(input,select,textarea),select,.searchbox{border:1px solid #737389}
+.requestForm :is(input,select,textarea):user-invalid,.requestForm [aria-invalid="true"]{border:2px solid #a22125}
+:is(button,a,select,textarea,summary,input):focus-visible,.searchbox:focus-within{outline:3px solid #5337bb;outline-offset:3px}
+.searchbox input:focus-visible{outline:0}
+main>*[tabindex]:focus-visible,h1[tabindex]:focus-visible{outline:3px solid #5337bb;outline-offset:3px}
+summary{cursor:pointer}
+#searchBtn{display:flex;width:auto;gap:5px;padding:0 9px;font-size:.96rem;font-weight:650;align-items:center;border-radius:8px}
+.mast>.wrap{flex-wrap:wrap}
+.discovery{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
+.discovery p{margin:0;flex:1 1 325px;color:var(--ink)}
+.discovery button{min-height:40px}
+.discovery .outline{display:inline-flex;gap:8px;align-items:center}
+.filtersToggle{display:none}
+.filterGroup{display:contents}
+.browseAfter{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:24px 0}
+.browseAfter .crosslink{margin:0}
+.pickers label{min-width:0;font-weight:650;font-size:.93rem}
+.pickers select{display:block;min-width:0;max-width:100%;margin-top:4px;font-weight:400;font-size:1rem}
+.sharedTasks{margin-top:18px;padding:15px 18px;color:var(--ink);background:var(--light);border-radius:10px;overflow-wrap:anywhere}
+.compare details summary{padding:14px 0;color:var(--purple);font-weight:650}
+.compare .card{min-width:0;overflow-wrap:anywhere}
+@media(min-width:1021px) and (max-width:1180px){nav{gap:14px}.mast .save span{display:none}.brand{font-size:1.25rem}}
+@media(max-width:740px){
+ .discovery{padding:14px 0;gap:8px 14px}
+ .discovery p{font-size:.95rem;flex-basis:100%}
+ .discovery .outline{font-size:.92rem;padding:8px 10px}
+ .top{padding:20px 0 14px}.top h1{font-size:2rem;margin:6px 0 10px}.top p{font-size:1rem;line-height:1.45}
+ .tools .searchbox input,.tools select,.searchbox input{font-size:1rem}
+ .filtersToggle{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 12px}
+ .filtersToggle[aria-expanded="false"]+.filterGroup{display:none}
+ .filterGroup{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;order:3;flex-basis:100%}
+ .tools .filterGroup select{width:100%;min-height:44px;min-width:0}
+ .tools .link{min-height:40px;padding:0 10px}
+ .compare.pickers{gap:12px;margin:14px 0}
+ .switcher button{font-size:.89rem;padding:9px}
+ .headtools .save,#searchBtn{min-height:44px}
+}
+@media(max-width:380px){.mast .brand{font-size:1.1rem}.brand svg{margin-right:4px}#searchBtn{padding:0 4px;font-size:.9rem}.save{gap:3px}}
+@media(forced-colors:active){:focus-visible,.searchbox:focus-within{outline:3px solid Highlight}.searchbox,select,.requestForm :is(input,select,textarea){border-color:CanvasText}}
 </style></head>
-<body><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
+<body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
-<main class="wrap main"></main><footer><div class="wrap between"><span class="meta">HR AI Tracker &nbsp; · &nbsp; Public evidence &nbsp; · &nbsp; December 2026</span><div class="requestLinks"><button data-go="method" class="link">How we review evidence</button><a href="https://ai-labsonlabs.github.io/hr-ai-tracker-deploy/dashboard.html" target="_blank" rel="noopener noreferrer" class="link">Dashboard and admin</a></div></div></footer>
+<main class="wrap main"></main><footer><div class="wrap between"><span class="meta">HR AI Tracker &nbsp; · &nbsp; Public evidence &nbsp; · &nbsp; December 2026</span><div class="requestLinks"><button data-go="method" class="link">How we review evidence</button><span class="meta">The dashboard counts individual signals. Several signals can support one reviewed case.</span><a href="https://ai-labsonlabs.github.io/hr-ai-tracker-deploy/dashboard.html" target="_blank" rel="noopener noreferrer" class="link">Signals dashboard and admin</a></div></div></footer>
 <dialog aria-labelledby="dt"><div class="between dialogbar"><span id="dt" class="eyebrow"></span><button class="icon" data-act="close" id="close" aria-label="Close"></button></div><div class="inside"></div></dialog>
 <template id="art"><svg viewBox="0 0 600 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two abstract profiles face a sound wave and a transcript">
 <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
@@ -573,7 +616,7 @@ function coverage(b){
   const rows=period(b), prev=B[B.indexOf(b)+1];
   if(!prev||!rows.length)return '';
   const categories=[['use',rows.filter(live).length,'Confirmed AI use'],['named',rows.filter(c=>directory.evidenceKind(c)==='named').length,labels.named],['platform',rows.filter(c=>directory.evidenceKind(c)==='platform').length,labels.platform],['pilot',rows.filter(c=>c.stage==='pilot').length,'Pilot'+(rows.filter(c=>c.stage==='pilot').length===1?'':'s')]];
-  return '<section class="coverageNews"><div class="coverageIntro"><div class="eyebrow">Research update · '+when(through(b))+'</div><h2>'+numberOf(rows.length,'case')+' reviewed since '+when(prev.date)+'</h2><p>These dates show when we reviewed the evidence. Deployments may be older.</p></div>'+
+  return '<section class="coverageNews"><div class="coverageIntro"><div class="eyebrow">Latest review window · '+when(through(b))+'</div><h2>'+numberOf(rows.length,'case')+' reviewed since '+when(prev.date)+'</h2><p>The full collection includes '+C.length+' reviewed cases. These dates show when we reviewed the evidence. Deployments may be older.</p></div>'+
     '<div class="mix"><div aria-hidden="true" class="mixBar">'+categories.map(([k,n])=>'<i class="mix-'+k+'" style="flex:'+n+'"></i>').join('')+'</div>'+
     '<div class="mixLinks">'+categories.filter(([,n])=>n).map(([k,n,label])=>'<button data-review="'+b.id+'" data-kind="'+k+'"><i class="mix-'+k+'"></i><b>'+n+'</b> '+H(label)+'</button>').join('')+'</div>'+
     '<button data-review="'+b.id+'" class="link">Browse all '+rows.length+' cases in this update</button></div></section>';
@@ -599,9 +642,11 @@ function briefPage(b){
     (B.length>1?'<h2>More briefs</h2>'+issueList(b):'')+'</aside></div>'+coverage(b);
 }
 function home(){
-  return '<section class="hero dispatch"><div>'+dateline(current)+'<h1>'+H(current.title)+'</h1><p>'+H(current.summary)+'</p><div class="actions">'+readButton(current)+'<button data-go="archive" class="link">Browse briefs</button></div></div>'+workflowPanel(current)+'</section>'+
+  return '<div class="discovery"><p>Explore public evidence of how <strong>'+names.length+' employers</strong> use AI and software in HR.</p>'+
+    '<button class="outline" data-act="search">'+icon('search',18)+'Search research</button><button class="link" data-go="cases">All '+C.length+' cases →</button><button class="link" data-go="companies">Employer directory →</button></div>'+
+    '<section class="hero dispatch"><div>'+dateline(current)+'<h1>'+H(current.title)+'</h1><p>'+H(current.summary)+'</p><div class="actions">'+readButton(current)+'<button data-go="archive" class="link">Browse briefs</button></div></div>'+workflowPanel(current)+'</section>'+
     coverage(current)+
-'<div class="homegrid"><section><div class="between sectiontitle"><h2>Explore the evidence</h2><div class="links"><button class="link" data-go="tasks">Compare tools by task</button><button class="link" data-go="cases">All cases</button></div></div>'+searchBox('homeSearch','Search employers, technologies or HR tasks')+'<div class="links bar" id="quick">'+['Featured','Recruiting','HR Service Delivery','Talent Development'].map((t,i)=>'<button class="chip '+(!i?'on':'')+'" data-quick="'+t+'">'+(i===2?'Employee support':i===3?'Learning':t)+'</button>').join('')+'</div><div id="front"></div></section><aside class="side"><h2>Field notes</h2><p class="small">How HR teams use specific tools.</p>'+stories.map((s,i)=>'<button class="news" data-story="'+i+'">'+thumb(i)+'<span><span class="eyebrow">'+s.topic+'</span><strong>'+s.title+'</strong></span></button>').join('')+'<div class="legend"><h3>Who’s building HR AI?</h3><p class="small ten">Three job descriptions reveal what employers want their teams to build next.</p><button class="link ten" data-go="jobs">Explore hiring demand</button></div></aside></div>'+
+'<div class="homegrid"><section><div class="between sectiontitle"><h2>Explore the evidence</h2><div class="links"><button class="link" data-go="tasks">Compare tools by task</button><button class="link" data-go="cases">All cases</button></div></div>'+searchBox('homeSearch','Search employers, technologies or HR tasks')+'<div class="links bar" id="quick">'+['Featured','Recruiting','HR Service Delivery','Talent Development'].map((t,i)=>'<button class="chip '+(!i?'on':'')+'" data-quick="'+t+'">'+(i===2?'Employee support':i===3?'Learning':t)+'</button>').join('')+'</div><div class="srOnly" id="frontStatus" role="status" aria-atomic="true"></div><div id="front"></div></section><aside class="side"><h2>Field notes</h2><p class="small">How HR teams use specific tools.</p>'+stories.map((s,i)=>'<button class="news" data-story="'+i+'">'+thumb(i)+'<span><span class="eyebrow">'+s.topic+'</span><strong>'+s.title+'</strong></span></button>').join('')+'<div class="legend"><h3>Who’s building HR AI?</h3><p class="small ten">Three job descriptions reveal what employers want their teams to build next.</p><button class="link ten" data-go="jobs">Explore hiring demand</button></div></aside></div>'+
 '<div class="eyebrow space">Full research collection</div><div class="strip">'+[['company',names.length,'Employers reviewed','companies'],['pulse',C.filter(live).length,'Documented AI workflows','live'],['box',directory.keys.length,'Directory entries','tech'],['book',C.length,'Cases reviewed','cases']].map(([ic,n,label,go])=>'<button data-go="'+go+'" class="stat"><i class="symbol">'+icon(ic,26)+'</i><b>'+n+'</b><span>'+label+'</span></button>').join('')+'</div>'}
 function thumb(i){return '<svg class="thumb" aria-hidden="true" viewBox="0 0 76 78"><rect width="76" height="78" rx="9" fill="'+['#ffd1b4','#c1b5fb','#c4eadd'][i]+'"/>'+['<circle cx="29" cy="31" r="19" fill="#ee6139"/><path d="M16 61Q19 32 44 32Q65 32 66 61Z" fill="#231f41"/><circle cx="43" cy="31" r="9" fill="#fff5e3"/>','<path d="M13 16h50v34H38L22 63V50h-9Z" fill="#4938ab"/><path d="M25 27h27m-27 10h18" stroke="#fff" stroke-width="4"/><circle cx="56" cy="53" r="11" fill="#ff7342"/>','<path d="M16 53L32 21l29 34M13 42l47-18" stroke="#24223c" stroke-width="3" fill="none"/><circle cx="16" cy="53" r="10" fill="#117565"/><circle cx="32" cy="21" r="10" fill="#26233f"/><circle cx="60" cy="54" r="9" fill="#fa703e"/>'][i]+'</svg>'}
 const stories=[
@@ -649,13 +694,22 @@ function pendingMatches(q){
     hits.slice(0,4).map(n=>'<button class="chip" data-company="'+H(n)+'">'+H(displayName(n))+'</button>').join('')+
     (hits.length>4?'<button data-act="allEmployers" class="link">Search employers</button>':'')+'</div>';
 }
-function front(){let q=norm($('#homeSearch').value);let rows=!q&&quick==='Featured'?current.sections.map(s=>byId(s.case)):C.filter(c=>(quick==='Featured'||quick===c.domain)&&hay(c).includes(q));const profiles=quick==='Featured'?profileMatches(q)+pendingMatches(q):'';$('#front').innerHTML=profiles+rows.slice(0,5).map(entry).join('')+(rows.length>5?'<button class="link space" data-act="moreCases">See all '+rows.length+' matches</button>':'')+(!rows.length&&!profiles?'<div class="empty"><p>No reviewed case matches. Try the full directory for tools still under research.</p><button data-act="fullTech" class="link">Search the directory</button></div>':'')}
+function front(){let q=norm($('#homeSearch').value);let rows=!q&&quick==='Featured'?current.sections.map(s=>byId(s.case)):C.filter(c=>(quick==='Featured'||quick===c.domain)&&hay(c).includes(q));const profiles=quick==='Featured'?profileMatches(q)+pendingMatches(q):'';if($('#front').hasChildNodes())announce('frontStatus',(!q&&quick==='Featured')?'Showing featured cases.':(profiles?'Employer matches available. ':'')+numberOf(rows.length,'matching case')+'.');
+$('#front').innerHTML=profiles+rows.slice(0,5).map(entry).join('')+(rows.length>5?'<button class="link space" data-act="moreCases">See all '+rows.length+' matches</button>':'')+(!rows.length&&!profiles?'<div class="empty"><p>No reviewed case matches. Try the full directory for tools still under research.</p><button data-act="fullTech" class="link">Search the directory</button></div>':'')}
 function searchBox(id,placeholder){return '<label class="searchbox">'+icon('search',19)+'<input id="'+id+'" type="search" aria-label="'+placeholder+'" placeholder="'+placeholder+'"></label>'}
 function select(id,all,values,selected=''){return '<select id="'+id+'" aria-label="'+all+'">'+(all.startsWith('Employer ') ?'':'<option value="">'+all+'</option>')+values.map(v=>{let [k,t]=Array.isArray(v)?v:[v,v];return '<option value="'+H(k)+'" '+(selected===k?'selected':'')+'>'+H(id.startsWith('peer')?displayName(t):t)+'</option>'}).join('')+'</select>'}
 function pageIntro(k,title,subtitle){return '<div class="top"><div class="eyebrow">'+k+'</div><h1>'+title+'</h1><p>'+subtitle+'</p></div>'}
 let updateIssue;
 const intro={cases:['AI adoption','What AI does in HR','Choose “Confirmed AI use” to see what people did with AI at work. You can also explore pilots, named AI tools with no clear task, and software where AI use remains unclear.'],companies:['Employers','Explore employer profiles','We track '+Object.keys(R).length+' names, grouped into '+tracked.length+' employers. '+names.length+' have reviewed cases. A missing case means we have yet to verify an example here. It tells us nothing about whether the employer uses AI.'],tech:['Technology directory','Who uses which tools?','Search for a vendor to compare its tools, or look up a product to see how employers use it. Counts reflect the cases we’ve reviewed and can’t tell us market share.'],saved:['Reading list','Saved cases','Bookmarks stay in this browser. Open a case to revisit its sources.'],jobs:['Hiring demand','Who’s building HR AI?','These three past job postings show what employers wanted people to build or manage. Hiring for a role does not prove a tool went live, so we keep these examples out of adoption counts.']};
-function browse(){let filters=page==='tech'?select('area','All categories',unique(Object.values(T).map(t=>t.area)))+select('industry','All industries',unique(C.map(c=>c.industry)))+select('linked','All entries',[['yes','With employers'],['no','Awaiting evidence']]):page==='jobs'?'':select('industry','All industries',unique(page==='companies'?Object.values(R):C.map(c=>c.industry)))+select('domain','All HR tasks',unique(C.map(c=>c.domain)))+select('status','All evidence',[['use','Confirmed AI use'],['named',labels.named],['platform',labels.platform],['pilot','Pilot'],...(page==='companies'?[['pending','No reviewed case yet']]:[])]);return (page==='updates'?pageIntro('Research update','Cases reviewed through '+when(through(updateIssue)),windowNote(updateIssue))+'<div class="links"><button class="link" data-issue="'+updateIssue.id+'">Read this brief</button><button class="link" data-go="cases">Browse the entire collection</button></div>':pageIntro(...intro[page]))+(page==='tech'?'<div class="switcher"><button data-level="tools" aria-pressed="true">All technologies</button><button data-level="vendors" aria-pressed="false">Vendor overviews</button><input type="hidden" id="level" value="tools"></div><button class="link crosslink" data-go="tasks">Compare tools by task →</button><button class="link crosslink" data-go="industries">Compare industries →</button>':'')+'<div class="tools">'+searchBox('q',page==='tech'?'Find a vendor or product':page==='jobs'?'Find a role or employer':'Search cases or employers')+filters+'<button data-act="clear" class="link">Reset</button></div><div class="between requestLinks"><div id="count" class="count meta" role="status"></div>'+(page==='companies'?requestButton('company'):page==='tech'?requestButton('tech'):'')+'</div><div id="vendor"></div><div id="results"></div><div id="more"></div>'}
+function browse(){
+  const filters=page==='tech'?select('area','All categories',unique(Object.values(T).map(t=>t.area)))+select('industry','All industries',unique(C.map(c=>c.industry)))+select('linked','All entries',[['yes','With employers'],['no','Awaiting evidence']]):page==='jobs'?'':select('industry','All industries',unique(page==='companies'?Object.values(R):C.map(c=>c.industry)))+select('domain','All HR tasks',unique(C.map(c=>c.domain)))+select('status','All evidence',[['use','Confirmed AI use'],['named',labels.named],['platform',labels.platform],['pilot','Pilot'],...(page==='companies'?[['pending','No reviewed case yet']]:[])]);
+  const toggle=filters?'<button id="filtersToggle" class="outline filtersToggle" data-act="filters" aria-expanded="false" aria-controls="filterGroup">Filters (0)</button><div id="filterGroup" class="filterGroup">'+filters+'</div>':'';
+  const shortcuts=page==='tech'?'<button class="link crosslink" data-go="tasks">Compare tools by task →</button><button class="link crosslink" data-go="industries">Compare industries →</button>':'';
+  const request=page==='companies'?requestButton('company'):page==='tech'?requestButton('tech'):'';
+  return (page==='updates'?pageIntro('Research update','Cases reviewed through '+when(through(updateIssue)),windowNote(updateIssue))+'<div class="links"><button class="link" data-issue="'+updateIssue.id+'">Read this brief</button><button class="link" data-go="cases">Browse the entire collection</button></div>':pageIntro(...intro[page]))+(page==='tech'?'<div class="switcher"><button data-level="tools" aria-pressed="true">All technologies</button><button data-level="vendors" aria-pressed="false">Vendor overviews</button><input type="hidden" id="level" value="tools"></div>':'')+
+  '<div class="tools">'+searchBox('q',page==='tech'?'Find a vendor or product':page==='jobs'?'Find a role or employer':'Search cases or employers')+toggle+'<button data-act="clear" class="link">Reset</button></div>'+
+  '<div class="count meta" id="count" role="status"></div><div id="vendor"></div><div id="results"></div><div id="more"></div>'+
+  '<div class="srOnly" role="status" id="pageStatus"></div><div class="browseAfter">'+request+shortcuts+'</div>'}
 const getval=id=>$('#'+id)?.value||'';
 let limit=18;
 function list(){let q=norm(getval('q')),i=getval('industry'),d=getval('domain'),s=getval('status'),area=getval('area'),linked=getval('linked'),rows,render,unit;
@@ -686,14 +740,19 @@ if(page==='tech'){
 }
 else if(page==='companies'){rows=employerRows(hits,q,i,d,s);unit='employers';render=n=>{let a=hits.filter(c=>c.company===n);
 if(!a.length)return '<button class="card" data-company="'+H(n)+'"><div class="row">'+nameplate(n)+'<div><h3>'+H(displayName(n))+'</h3><div class="meta">'+H(R[n])+'</div></div></div><p>No reviewed case yet</p><span class="link">View research status</span></button>';
-return '<button class="card" data-company="'+H(n)+'"><div class="row">'+nameplate(n)+'<div><h3>'+H(displayName(n))+'</h3><div class="meta">'+H(a[0].industry)+'</div></div></div><p>'+H(a.map(c=>c.title).join(' · '))+'</p>'+evidenceSummary(a)+'<span class="link">View profile</span></button>'}}
+return '<button class="card" data-company="'+H(n)+'"><div class="row">'+nameplate(n)+'<div><h3>'+H(displayName(n))+'</h3><div class="meta">'+H(a[0].industry)+'</div></div></div><p>'+H(a[0].title)+(a.length>1?' · '+(a.length-1)+' more':'')+'</p>'+evidenceSummary(a)+'<span class="link">View profile</span></button>'}}
 else if(page==='jobs'){rows=J.filter(j=>norm(Object.values(j).join(' ')).includes(q));unit='postings';render=j=>'<article class="card job"><div class="eyebrow">'+H(j.area)+'</div><h3>'+H(j.title)+'</h3><b>'+H(j.company)+'</b><p>'+H(j.mandate)+'</p><div class="meta">Recorded '+when(j.date)+'</div>'+source(j.source,'View posting on '+j.publisher)+'</article>'}
 else{rows=hits.sort((a,b)=>a.company.localeCompare(b.company));unit='cases';render=entry}
 const singular={cases:'case',employers:'employer',entries:'entry',postings:'posting'};
 $('#count').textContent=rows.length+' '+(rows.length===1?singular[unit]:unit)+' · '+(page==='companies'?rows.filter(n=>names.includes(n)).length+' with reviewed cases':page==='updates'?'Filtered research update':page==='jobs'?'Selected examples':page==='tech'&&(i||area||linked)?'Filtered directory':page==='saved'&&!persistent?'This session only':'Reviewed through '+when(reviewThrough));
 if(page==='tech'){
   const uniqueEmployers=new Set(rows.flatMap(k=>directory.get(k,i).employers));
-  $('#count').textContent=$('#vendor').innerHTML?'':rows.length+(getval('level')==='vendors'?(rows.length===1?' overview':' overviews'):(rows.length===1?' entry':' entries'))+' · '+numberOf(uniqueEmployers.size,'distinct employer')+(i?' in '+i:'')+(i?' · This filter includes all reviewed examples.':'')+(rows.length>1&&uniqueEmployers.size?' · Employers can appear on several cards.':'');
+  $('#count').textContent=$('#vendor').innerHTML?rows.length+(rows.length===1?' related entry':' related entries'):rows.length+(getval('level')==='vendors'?(rows.length===1?' overview':' overviews'):(rows.length===1?' entry':' entries'))+' · '+numberOf(uniqueEmployers.size,'distinct employer')+(i?' in '+i:'')+(i?' · This filter includes all reviewed examples.':'')+(rows.length>1&&uniqueEmployers.size?' · Employers can appear on several cards.':'');
+}
+const filterButton=$('#filtersToggle');
+if(filterButton){
+  const count=Array.from($('#filterGroup').querySelectorAll('select')).filter(el=>el.value&&!el.disabled).length;
+  filterButton.textContent='Filters ('+count+') '+(filterButton.getAttribute('aria-expanded')==='true'?'−':'+');
 }
 $('#results').className=rows.length&&['companies','tech','jobs'].includes(page)?'grid':'';
 $('#results').innerHTML=rows.length?rows.slice(0,limit).map(render).join(''):'<div class="empty">'+(page==='saved'&&!saved.size?'<h3>No saved cases yet</h3><p>Use the bookmark on any case to keep it here.</p><button class="primary" data-go="cases">Browse cases</button>':'<h3>No matches</h3><p>Clear the filters or try another keyword.</p><button class="link" data-act="clear">Clear filters</button>')+'</div>';
@@ -767,7 +826,12 @@ function showTask(key,first='',second=''){
   route('tasks',params.toString());
 }
 const compareTabs=()=>'<div class="switcher"><button data-go="compare" aria-pressed="'+(page==='compare')+'">Employers</button><button data-go="industries" aria-pressed="'+(page==='industries')+'">Industries</button><button data-go="tasks" aria-pressed="'+(page==='tasks')+'">Tools by task</button></div>';
-function compare(){return pageIntro('Employer comparison','Compare the work behind the tools','Compare the tasks public sources describe. An employer that shares more detail can have more documented workflows even if both use AI equally often.')+compareTabs()+'<div class="compare">'+[0,1].map(i=>'<section class="card">'+select('peer'+i,'Employer '+(i+1),names,peers[i])+'<div id="comp'+i+'"></div></section>').join('')+'</div>'}
+function compare(){
+  return pageIntro('Employer comparison','Compare the work behind the tools','Compare tasks described in public sources. A longer list can reflect more public reporting.')+compareTabs()+
+    '<div class="compare pickers">'+[0,1].map(i=>'<label>Employer '+(i+1)+select('peer'+i,'Employer '+(i+1),names,peers[i])+'</label>').join('')+'</div>'+
+    '<div id="sharedTasks" class="sharedTasks" role="status" aria-atomic="true"></div>'+
+    '<div class="compare">'+[0,1].map(i=>'<section class="card" id="comp'+i+'"></section>').join('')+'</div>';
+}
 let industryResult;
 const sectors=unique(C.filter(c=>!c.provisional).map(c=>c.industry));
 const selectedSectors=['Financial Services','Healthcare'];
@@ -837,10 +901,26 @@ function reach(name){
   return '<section class="reach" aria-label="Documented AI use"><strong>'+heading+'</strong>'+scope+expansion+other+
     '<div class="boundary">'+(used.length?'Sources describe use at the time reported.':'The reviewed sources leave wider use unknown.')+'</div></section>';
 }
-function compareBody(){peers.forEach((n,i)=>{let a=C.filter(c=>c.company===n);$('#comp'+i).innerHTML='<button class="link ten" data-company="'+H(n)+'">View employer profile</button><div class="meta space">'+H(a[0].industry)+(a.every(c=>c.provisional)?' · Outside industry totals':a.some(c=>c.provisional)?' · Some cases excluded from industry totals':'')+'</div>'+reach(n)+a.map(evidence).join('');Array.from($('#peer'+i).options).forEach(o=>o.disabled=o.value===peers[1-i])})}
+function compareBody(){
+  const cases=peers.map(n=>C.filter(c=>c.company===n));
+  const tasks=cases.map(a=>unique(a.filter(live).map(c=>c.task).filter(Boolean)));
+  const shared=tasks[0].filter(t=>tasks[1].includes(t));
+  const differences=tasks.map((a,i)=>{
+    const other=a.filter(t=>!shared.includes(t));
+    return other.length?'<div><strong>'+H(displayName(peers[i]))+' only</strong> · '+H(other.join(', '))+'</div>':'';
+  });
+  $('#sharedTasks').innerHTML='<strong>Confirmed AI tasks in both profiles</strong> · '+
+    (shared.length?H(shared.join(', ')):'None documented')+differences.join('');
+  peers.forEach((n,i)=>{
+    const a=cases[i],name=H(displayName(n));
+    $('#comp'+i).innerHTML='<h2>'+name+'</h2><button class="link ten" data-company="'+H(n)+'">View employer profile<span class="srOnly"> for '+name+'</span></button><div class="meta space">'+H(a[0].industry)+(a.every(c=>c.provisional)?' · Outside industry totals':a.some(c=>c.provisional)?' · Some cases excluded from industry totals':'')+'</div>'+reach(n)+
+      '<details'+(window.matchMedia('(min-width:741px)').matches?' open':'')+'><summary>Review '+numberOf(a.length,'case')+'<span class="srOnly"> for '+name+'</span></summary>'+a.map(evidence).join('')+'</details>';
+    Array.from($('#peer'+i).options).forEach(o=>o.disabled=o.value===peers[1-i]);
+  });
+}
 function method(){return '<div class="wraptext">'+pageIntro('Methodology','What the evidence can tell us','The employer directory includes the December 22 public list and additional employers identified through customer research. These additions remain outside industry comparisons until they meet the same evidence requirements. We group related names and keep records without reviewed cases out of comparisons. We start with one employer and one HR task. Several reports about one rollout still count as one case.')+'<div class="stack"><h3>What counts as adoption?</h3><p>“AI in use” means the source describes employees or candidates using a working AI feature. “AI use expanded” means the employer rolled the tool out more widely. A pilot stays separate until a source confirms rollout. “AI tool named, task unclear” means a source identifies the employer and an AI product or product family without describing the work people did with it. “AI use unclear” means the evidence only establishes a software relationship. Neither category counts toward confirmed AI use.</p><h3>What does an employer comparison measure?</h3><p>We count each documented AI workflow once and group the workflows by HR area. Recording an interview and conducting one are two workflows in recruiting. Rolling a workflow out more widely updates that case. Extra articles and supporting tools add no workflows. We show pilots and software with unclear AI use separately. A company with no confirmed rollout may still be using AI privately.</p><h3>How do we count employers?</h3><p>Robinhood uses Moveworks and ServiceNow HRSD in one support process. It appears under each product and counts once in the ServiceNow overview. Vendor prefixes help you find related tools. An older source may use a previous brand name. Now Assist works across several ServiceNow products. We track its HR application under the same name, and flag HR use only when the source describes it. HRSD alone tells us nothing about Now Assist use. Vendor overviews group products by brand. We label tools developed solely for an employer’s own staff as internal tools. A product’s presence in an AI workflow does not prove it supplied the AI.</p><h3>How do we count editions?</h3><p>We group names for the same tool when people use it for the same job. An employer counts once on that card. If a source names Microsoft 365 Copilot, we show the edition. If it says only Microsoft Copilot, we leave the edition open. Copilot Studio has a separate card because teams use it to build agents.</p><h3>How do we compare tools?</h3><p>We select cases where people use a tool for the same specific job. For example, employees at two companies may ask an assistant about benefits. We compare the assistants and show the systems behind them in the case details. Custom assistants appear under the employer’s own name. Using a builder to create an agent earns the builder no automatic AI credit. Each employer counts once per tool for the selected task. These comparisons include examples outside industry totals.</p><h3>How do the AI counts work?</h3><p>“Employers reviewed” includes every named employer with a case. “AI used in the task” counts employers with a working AI example. “AI linked to this tool” requires evidence that the tool performed the AI task. In a vendor overview, we count an employer under “AI tied to a listed product” when we can name which listed product supplied the AI. For example, a chat window can carry an employee’s question while a separate assistant answers it. These groups overlap. Trials do not count as live AI.</p><h3>Which employers enter industry totals?</h3><p>We look for at least five distinct source pages and five qualifying signals across three publishers and two HR domains in the employer’s broader record. We also exclude provisional employers. We count a regional operation and its parent as one employer. An example from a regional operation must qualify independently before it enters industry totals. An example may cover a single team or country. We describe that scope in the case. An employer can appear in the directory even if it falls short of the industry threshold. Industry filters still let you browse those examples.</p><h3>What can a job description prove?</h3><p>A posting that describes maintaining a working tool can support a technology finding. A role responsible for building an agent goes in hiring demand. Asking for familiarity with AI alone earns no credit in either view.</p><h3>Why no market share or company ranking?</h3><p>This tracker draws on '+C.length+' cases at '+names.length+' employers selected from a larger research set. Review coverage varies by company and industry. Vendor accounts may describe selected successes. Industry filters help locate examples. A blank result means we have no reviewed evidence here.</p><p>Two employers may use the same software and only one may discuss it publicly. We need a defined group of employers, a time period and consistent research coverage before we can compare adoption rates across industries.</p><h3>How current is the evidence?</h3><p>The source snapshot is dated '+when(date)+'. We reviewed cases through '+when(reviewThrough)+'. These are review dates. A source may describe an earlier deployment, and continued use needs confirmation. We keep a year or month when the source gives no exact day. The date of a user count tells you when someone reported it. A rollout figure tells you how many people had access. Opening a source takes you to the original publisher.</p><h3>When does a weekly brief appear?</h3><p>Each issue needs a new finding or a different practical question. We keep the previous brief in place when the evidence repeats. Each research update counts cases reviewed after the prior issue through the date shown. If a brief revisits earlier evidence, the latest available update keeps its original date. The same employer can have several cases. A review date tells you when we checked a source. The underlying rollout may be older.</p></div></div>'}
 let trail=[];
-function openPanel(label,html,record=true){if(record&&modal.open)trail.push([$('#dt').textContent,inside.innerHTML,modal.scrollTop,getval('allq')]);$('#dt').textContent=label;inside.innerHTML=html;$('#back').hidden=!trail.length;if(!modal.open){modal.showModal();document.body.classList.add('noscroll')}modal.scrollTop=0;$('#close').focus({preventScroll:true})}
+function openPanel(label,html,record=true){if(record&&modal.open)trail.push([$('#dt').textContent,inside.innerHTML,modal.scrollTop,getval('allq')]);$('#dt').textContent=label;inside.innerHTML=html;$('#back').hidden=!trail.length;if(!modal.open){previousControl=actionControl||document.activeElement;modal.showModal();document.body.classList.add('noscroll')}modal.scrollTop=0;$('#close').focus({preventScroll:true})}
 // The private preview and builds outside the production path never send requests.
 function requestClient(release, location, send) {
   const live = release && location.origin === 'https://ai-labsonlabs.github.io' &&
@@ -969,16 +1049,25 @@ function profilePage(n){
 }
 
 function story(i){let a=stories[i];openPanel(a.topic+' · Field note','<h2>'+a.title+'</h2><p class="intro">'+a.text+'</p><div class="legend">'+a.take+'</div>'+entry(byId(a.id))+byId(a.id).sources.map(url=>source(url)).join(''))}
-function globalSearch(){openPanel('Search all research',searchBox('allq','Find an employer, product or role')+'<div id="suggest"></div><div class="requestLinks space">'+requestButton('company')+requestButton('tech')+'</div>');$('#allq').focus();suggest()}
-function suggest(){let q=norm(getval('allq'));if(!q){$('#suggest').innerHTML='<h3 class="space">Try a search</h3><div class="links">'+['SoFi','ServiceNow','interview','Workday','skills'].map(v=>'<button class="chip" data-suggest="'+v+'">'+v+'</button>').join('')+'</div>';return}
+function announce(id,message){
+  const region=$('#'+id);
+  if(!region)return;
+  clearTimeout(region.pending);
+  region.pending=setTimeout(()=>{if(region.isConnected)region.textContent=message},300);
+}
+function globalSearch(){openPanel('Search all research',searchBox('allq','Find an employer, product or role')+'<div id="searchStatus" role="status" aria-live="polite" aria-atomic="true" class="srOnly"></div><div id="suggest"></div><div class="requestLinks space">'+requestButton('company')+requestButton('tech')+'</div>');$('#allq').focus();suggest()}
+function suggest(){let q=norm(getval('allq'));if(!q){if($('#suggest').hasChildNodes())announce('searchStatus','Search cleared. Suggested searches available.');$('#suggest').innerHTML='<h3 class="space">Try a search</h3><div class="links">'+['SoFi','ServiceNow','interview','Workday','skills'].map(v=>'<button class="chip" data-suggest="'+v+'">'+v+'</button>').join('')+'</div>';return}
 let a=C.filter(c=>hay(c).includes(q)),b=directory.keys.filter(k=>matchTech(k,q)),j=J.filter(x=>norm(Object.values(x).join(' ')).includes(q));
 const guides=Object.entries(G).map(([key,g])=>{
   const t=taskOptions(key).find(t=>t.custom?norm(taskLabel(t)).includes(q):matchTech(t.id,q));
   return [key,g,t];
 }).filter(([,g,t])=>t||norm(g.title).includes(q));
-$('#suggest').innerHTML=profileMatches(q)+pendingMatches(q)+(guides.length?'<h3 class="space">Compare tools by task</h3><div class="links">'+guides.map(([key,g,t])=>'<button class="chip" data-guide="'+key+'" data-anchor="'+H(t?.id||'')+'">'+H(g.title)+'</button>').join('')+'</div>':'')+(a.length?'<h3 class="space">Cases ('+a.length+')</h3>'+a.slice(0,4).map(entry).join('')+(a.length>4?'<button class="link ten" data-act="moreCases">All matching cases</button>':''):'')+(b.length?'<h3 class="space">Technologies ('+b.length+')</h3><div class="links">'+b.slice(0,10).map(k=>'<button class="chip" data-tech="'+k+'">'+H(techName(k))+'</button>').join('')+'</div><button class="link ten" data-act="fullTech">Search the directory</button>':'')+(j.length?'<h3 class="space">Hiring</h3>'+j.map(x=>'<button class="link full ten" data-job="'+H(x.company)+'">'+H(x.company+' · '+x.title)+'</button>').join(''):'')||'<p class="space">No results. Try an employer or tool name.</p>'}
+const profiles=profileMatches(q)+pendingMatches(q);
+const groups=[profiles?'Employer matches available':'',guides.length?numberOf(guides.length,'task guide'):'',a.length?numberOf(a.length,'case'):'',b.length?b.length+' technology matches':'',j.length?numberOf(j.length,'job'):''].filter(Boolean);
+announce('searchStatus',groups.length?groups.join('. ')+'.':'No results. Try an employer or tool name.');
+$('#suggest').innerHTML=profiles+(guides.length?'<h3 class="space">Compare tools by task</h3><div class="links">'+guides.map(([key,g,t])=>'<button class="chip" data-guide="'+key+'" data-anchor="'+H(t?.id||'')+'">'+H(g.title)+'</button>').join('')+'</div>':'')+(a.length?'<h3 class="space">Cases ('+a.length+')</h3>'+a.slice(0,4).map(entry).join('')+(a.length>4?'<button class="link ten" data-act="moreCases">All matching cases</button>':''):'')+(b.length?'<h3 class="space">Technologies ('+b.length+')</h3><div class="links">'+b.slice(0,10).map(k=>'<button class="chip" data-tech="'+k+'">'+H(techName(k))+'</button>').join('')+'</div><button class="link ten" data-act="fullTech">Search the directory</button>':'')+(j.length?'<h3 class="space">Hiring</h3>'+j.map(x=>'<button class="link full ten" data-job="'+H(x.company)+'">'+H(x.company+' · '+x.title)+'</button>').join(''):'')||'<p class="space">No results. Try an employer or tool name.</p>'}
 let page='home',peers=['SoFi','Toast'];
-function go(p,query='',domain=''){
+function go(p,query='',domain='',returnToList=false){
   const params=new URLSearchParams(query);
   const issue=issueById(params.get('issue'));
   if(p==='updates')updateIssue=lastReview(issue);
@@ -988,12 +1077,64 @@ function go(p,query='',domain=''){
 main.innerHTML=profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs','Each issue follows a question through employer examples and the original sources. Dates refer to publication on this site.')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():browse();
 if(page==='updates'){$('#status').value=['use','pilot','platform','named'].includes(params.get('kind'))?params.get('kind'):'';list()}
 else if(page==='home')front();else if(page==='industries')drawIndustries();else if(page==='compare')compareBody();else if(!profile&&!reading&&page!=='method'&&page!=='tasks'){$('#q').value=query;if(p==='live')$('#status').value='use';if(domain&&$('#domain'))$('#domain').value=domain;list()}
-document.title=(profile?(Object.hasOwn(R,employer)?displayName(U[employer]||employer):'Employer profile'):page==='brief'?issue.title:page==='archive'?'Weekly briefs':page==='updates'?'Research update':page==='industries'?'Industry comparison':page==='tasks'?'Tools by task':nav[page]||page)+' | HR AI Tracker';window.scrollTo(0,0)}
-function route(p,q='',d=''){go(p,q,d);let hash=(['tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?'?tool='+encodeURIComponent(q):'')+'#'+page;if(location.search+location.hash!==hash){try{history.pushState({p,q,d},'',location.pathname+hash)}catch{}}}
+document.title=(profile?(Object.hasOwn(R,employer)?displayName(U[employer]||employer):'Employer profile'):page==='brief'?issue.title:page==='archive'?'Weekly briefs':page==='updates'?'Research update':page==='industries'?'Industry comparison':page==='tasks'?'Tools by task':nav[page]||page)+' | HR AI Tracker';window.scrollTo(0,0);
+  main.firstElementChild.id ||= 'contentStart';
+  const start=main.firstElementChild;
+  $('.skip').href='#'+start.id;
+  if(profile && returnToList){
+    const link=main.querySelector('[data-go="companies"]');
+    if(link){link.removeAttribute('data-go');link.dataset.act='returnList';link.textContent='Back to results'}
+  }
+}
+// Store transient list state on this history entry only. Never include request forms.
+const browseFields=['q','industry','domain','status','area','linked','level','homeSearch'];
+let previousControl,actionControl;
+function rememberPage(){
+  const el=modal.open?previousControl:(actionControl||document.activeElement);
+  const fields=Object.fromEntries(browseFields.filter(k=>$('#'+k)).map(k=>[k,getval(k)]));
+  const focus=Array.from(main.querySelectorAll('button,input,select,a,summary')).indexOf(el);
+  const view={fields,focus,y:window.scrollY,limit,quick,peers:[$('#peer0')?.value,$('#peer1')?.value],
+    expanded:$('#filtersToggle')?.getAttribute('aria-expanded')==='true',
+    details:Array.from(main.querySelectorAll('details'),el=>el.open)};
+  try{history.replaceState({p:page,q:startSearch(),...history.state,view},'')}catch{}
+}
+function focusTitle(){
+  const title=main.querySelector('h1')||main.firstElementChild;
+  title.tabIndex=-1;
+  title.focus({preventScroll:true});
+}
+function restorePage(state){
+  const view=state?.view;
+  if(view?.peers?.every(n=>names.includes(n)))peers=view.peers;
+  go(state?.p||initial(),state?.q??startSearch(),state?.d,state?.returnToList);
+  if(!view){focusTitle();return}
+  limit=view.limit;
+  for(const [key,value] of Object.entries(view.fields))if(browseFields.includes(key)&&$('#'+key))$('#'+key).value=value;
+  if($('#filtersToggle'))$('#filtersToggle').setAttribute('aria-expanded',view.expanded);
+  if($('#results')){
+    main.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===getval('level')));
+    list();
+  }
+  if(page==='home'){
+    quick=view.quick;
+    main.querySelectorAll('[data-quick]').forEach(b=>b.classList.toggle('on',b.dataset.quick===quick));
+    front();
+  }
+  main.querySelectorAll('details').forEach((el,i)=>el.open=!!view.details[i]);
+  const el=main.querySelectorAll('button,input,select,a,summary')[view.focus];
+  if(el?.getClientRects().length)el.focus({preventScroll:true});else focusTitle();
+  window.scrollTo(0,view.y);
+}
+function route(p,q='',d=''){const returnToList=page==='companies'&&p==='profile';rememberPage();go(p,q,d,returnToList);focusTitle();let hash=(['tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?'?tool='+encodeURIComponent(q):'')+'#'+page;try{
+  if(location.search+location.hash!==hash)history.pushState({p,q,d,returnToList},'',location.pathname+hash);
+  else history.replaceState({p,q,d,returnToList},'',location.pathname+hash);
+}catch{}}
 function startSearch(){return ['brief','updates','tasks','profile'].includes(initial())?location.search.slice(1):new URLSearchParams(location.search).get('tool')||''}
 function initial(){let k=location.hash.slice(1);return [...Object.keys(nav),'saved','method','industries','tasks','brief','archive','updates','profile'].includes(k)?k:'home'}
-window.addEventListener('popstate',ev=>go(ev.state?.p||initial(),ev.state?.q??(['tasks','tech','brief','updates','profile'].includes(initial())?startSearch():''),ev.state?.d));
-$('#searchBtn').innerHTML=icon('search',22);$('#close').innerHTML=icon('close');$('#dt').insertAdjacentHTML('beforebegin','<button class="link" hidden id="back" data-act="back">Back</button>');savedHeader();
+window.addEventListener('popstate',ev=>restorePage(ev.state));
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+$('.skip').addEventListener('click',e=>{e.preventDefault();const start=main.firstElementChild;start.tabIndex=-1;start.focus();start.scrollIntoView()});
+$('#searchBtn').innerHTML=icon('search',19)+'Search';$('#close').innerHTML=icon('close');$('#dt').insertAdjacentHTML('beforebegin','<button class="link" hidden id="back" data-act="back">Back</button>');savedHeader();
 modal.addEventListener('close',()=>{document.body.classList.remove('noscroll');trail=[];inside.innerHTML=''});
 modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 document.addEventListener('input',e=>{if(e.target.id==='allq')suggest();if(e.target.id==='homeSearch')front();if(e.target.id==='q'){limit=18;list();if(page==='tech'){let q=e.target.value;try{history.replaceState({p:'tech',q},'',location.pathname+(q?'?tool='+encodeURIComponent(q):'')+'#tech')}catch{}}}});
@@ -1028,7 +1169,7 @@ document.addEventListener('change',e=>{
     try{history.replaceState({p:'updates',q},'',location.pathname+'?'+q+'#updates')}catch{}
   }
   if(e.target.matches('.tools select')){if(page==='tech'&&e.target.id==='industry'&&!e.target.value)$('#linked').value='';limit=18;list()}if(e.target.id.startsWith('peer')){peers[+e.target.id.slice(-1)]=e.target.value;compareBody()}});
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let x=b.dataset;
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;actionControl=b;queueMicrotask(()=>actionControl=null);let x=b.dataset;
 if(x.request)requestPanel(x.request,x.item);
 else if(x.flow!==undefined){
   document.querySelectorAll('[data-flow]').forEach(t=>t.setAttribute('aria-pressed',t===b));
@@ -1046,11 +1187,27 @@ else if(x.go)route(x.go);else if(x.save)save(x.save);else if(x.case)casePanel(by
     start.scrollIntoView({block:'start'});
   }
   else tech(x.tech,x.scope,x.mode);
-}else if(x.story!==undefined)story(+x.story);else if(x.suggest){$('#allq').value=x.suggest;suggest()}
+}else if(x.story!==undefined)story(+x.story);else if(x.suggest){$('#allq').value=x.suggest;$('#allq').focus();suggest()}
 else if(x.job)route('jobs',x.job);else if(x.pair){let [a,b]=x.pair.split('|');peers=[a,b||(a==='SoFi'?'Toast':'SoFi')];route('compare')}
 else if(x.quick){quick=x.quick;document.querySelectorAll('[data-quick]').forEach(t=>t.classList.toggle('on',t===b));front()}
 else switch(x.act){case 'family':route('tech',x.term);break;case 'search':globalSearch();break;case 'close':modal.close();break;case 'back':{let [title,html,y,term]=trail.pop();openPanel(title,html,false);if($('#allq'))$('#allq').value=term;filterExamples();modal.scrollTop=y;inside.querySelectorAll('[data-save]').forEach(t=>t.outerHTML=bookmark(t.dataset.save));break}
-case 'clear':route(page,page==='updates'?'issue='+updateIssue.id:'');break;case 'more':limit+=18;list();break;case 'moreCases':route('cases',modal.open?getval('allq'):getval('homeSearch'),modal.open||quick==='Featured'?'':quick);break;case 'allEmployers':route('companies',modal.open?getval('allq'):getval('homeSearch'));break;case 'fullTech':route('tech',modal.open?getval('allq'):getval('homeSearch'));break}});
+case 'clear':route(page,page==='updates'?'issue='+updateIssue.id:'');break;case 'returnList':history.back();break;
+case 'filters':{
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open);
+  b.textContent=b.textContent.slice(0,-1)+(open?'−':'+');
+  break;
+}
+case 'more':{
+  const from=$('#results').children.length;
+  limit+=18;list();
+  const items=$('#results').children,first=items[from];
+  const target=first?.matches('button')?first:first?.querySelector('button,a[href]');
+  if(target){target.focus({preventScroll:true});first.scrollIntoView({block:'start'})}
+  announce('pageStatus',numberOf(items.length-from,'result')+' added. '+items.length+' shown.');
+  break;
+}
+case 'moreCases':route('cases',modal.open?getval('allq'):getval('homeSearch'),modal.open||quick==='Featured'?'':quick);break;case 'allEmployers':route('companies',modal.open?getval('allq'):getval('homeSearch'));break;case 'fullTech':route('tech',modal.open?getval('allq'):getval('homeSearch'));break}});
 go(initial(),['tasks','tech','brief','updates','profile'].includes(initial())?startSearch():'');
 })();
 </script></body></html>

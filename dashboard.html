@@ -4011,10 +4011,47 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
   .tech-detail-overlay { left: 0 !important; }
 }
 </style>
+<style>
+:root[data-theme="light"] { --color-text-muted:#545d70; }
+:root[data-theme="dark"] { --color-text-muted:#c1ccdd; }
+.dash-skip { position:fixed; left:12px; top:-120px; z-index:999; padding:12px; background:white; color:#173784; }
+.dash-skip:focus { top:10px; }
+.signal-note { display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap; margin-bottom:16px; font-size:13px; line-height:1.5; color:var(--color-text-muted); }
+.signal-note a { color:var(--color-primary); text-decoration:underline; font-weight:600; }
+.signal-note span { flex:1 1 330px; }
+.detail-link,.tech-sort,button.bar-row-clickable,button.company-search-result { text-align:inherit; cursor:pointer; }
+button.company-search-result,button.bar-row-clickable { width:100%; text-align:left; }
+.detail-link,.tech-sort { min-height:28px; }
+.tech-sort,td>.detail-link:not(.company-name),button.bar-row-clickable { color:inherit; font:inherit; }
+button.bar-row-clickable .bar-track, button.bar-row-clickable .bar-fill { display:block; }
+#techDetailOverlay { padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px)); }
+#techDetailBackBtn,.profile-back { min-height:36px; }
+.detail-link:hover,.detail-link:focus-visible { text-decoration:underline; }
+.tech-sort { width:100%; white-space:nowrap; text-transform:inherit; letter-spacing:inherit; }
+#techTable th:nth-child(5) { text-align:right; }
+#techTable th .sort-arrow { opacity:1; }
+#techTable th.sorted .sort-arrow { color:inherit; }
+.category-label { display:none; margin-bottom:6px; font-weight:600; font-size:14px; }
+#techCategorySelect,.company-search-input,.company-search-request-form input { border:1px solid #78859b; }
+dialog.mobile-search-sheet { margin:0; padding:0; border:0; width:100%; height:100dvh; max-width:none; max-height:none; color:inherit; }
+dialog.mobile-search-sheet::backdrop { background:transparent; }
+:focus-visible { outline:3px solid var(--color-primary) !important; outline-offset:2px; scroll-margin-block:64px; }
+.sidebar :focus-visible,.nav-item:focus-visible { outline-color:white !important; }
+button.company-search-result:focus-visible { outline-offset:-3px; }
+@media(max-width:768px) {
+  .category-label { display:block; }
+  #techCategorySelect,.mobile-search-slot input { min-height:44px; font-size:16px; }
+  #industryChart .ind-filter-bar { pointer-events:auto !important; cursor:pointer !important; }
+  .tech-mcard-name,.mobile-card-name { min-height:36px; text-align:left; }
+}
+@media(prefers-reduced-motion:reduce) { .profile-overlay {animation:none} }
+@media(forced-colors:active) { :focus-visible {outline-color:Highlight !important} }
+</style>
 </head>
 <body>
 <div class="stb-tooltip" id="stbTooltip"></div>
 <div class="bench-popover" id="benchPopover"></div>
+<a class="dash-skip" href="#mainContent">Skip to dashboard content</a>
 <div class="dashboard">
   <!-- SIDEBAR -->
   <nav class="sidebar" id="sidebar" aria-label="Main navigation">
@@ -4055,7 +4092,7 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
         <span>Admin</span>
       </li>
     </ul>
-    <div class="sidebar-footer" style="padding:8px 12px;border-top:1px solid #374151;font-size:10px;color:#6b7280;flex-shrink:0;" id="sidebarLastUpdated">
+    <div class="sidebar-footer" style="padding:8px 12px;border-top:1px solid #374151;font-size:10px;color:#abb5c6;flex-shrink:0;" id="sidebarLastUpdated">
       Loading...
     </div>
   </nav>
@@ -4064,12 +4101,12 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
   <!-- MOBILE UNIFIED SEARCH SHEET -->
-  <div class="mobile-search-sheet" id="mobileSearchSheet" role="dialog" aria-modal="true" aria-label="Search">
+  <dialog class="mobile-search-sheet" id="mobileSearchSheet" role="dialog" aria-modal="true" aria-label="Search">
     <div class="mobile-search-sheet-panel">
       <div class="mobile-search-sheet-head">
-        <div class="mobile-search-tabs" role="tablist">
-          <button type="button" class="mobile-search-tab active" data-mobile-search="companies" role="tab" aria-selected="true">Companies</button>
-          <button type="button" class="mobile-search-tab" data-mobile-search="tech" role="tab" aria-selected="false">Tech</button>
+        <div class="mobile-search-tabs" role="group" aria-label="Search in">
+          <button type="button" class="mobile-search-tab active" data-mobile-search="companies" aria-pressed="true">Companies</button>
+          <button type="button" class="mobile-search-tab" data-mobile-search="tech" aria-pressed="false">Tech</button>
         </div>
         <button type="button" class="mobile-search-close" id="mobileSearchClose" aria-label="Close search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -4077,7 +4114,7 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
       </div>
       <div class="mobile-search-slot" id="mobileSearchSlot"></div>
     </div>
-  </div>
+  </dialog>
 
   <!-- HEADER -->
   <header class="header">
@@ -4088,7 +4125,7 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
       <h1 class="header-title">HR AI Adoption Tracker</h1>
     </div>
     <div class="header-meta">
-      <button type="button" class="mobile-search-btn" id="mobileSearchBtn" aria-label="Open search">
+      <button type="button" class="mobile-search-btn" id="mobileSearchBtn" aria-haspopup="dialog" aria-controls="mobileSearchSheet" aria-label="Open search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
       <div class="company-search-wrap" id="companySearchWrap">
@@ -4110,7 +4147,10 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
   </header>
 
   <!-- MAIN CONTENT -->
-  <main class="main" id="mainContent">
+  <main class="main" id="mainContent" tabindex="-1">
+    <div class="signal-note"><a href="./index.html">Back to reviewed cases</a>
+      <span>This dashboard counts individual signals, including job postings and announcements. Several signals can support one case. The two collections cover different groups of employers.</span>
+    </div>
 
     <!-- OVERVIEW TAB -->
     <section class="tab-panel active" id="tab-overview">
@@ -4219,6 +4259,7 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
       <!-- Category Filter Pills (desktop) -->
       <div id="techCategoryFilters" class="tech-pill-row" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--space-4);"></div>
       <!-- Category Filter Dropdown (mobile) -->
+      <label for="techCategorySelect" class="category-label">Technology category</label>
       <select id="techCategorySelect" class="tech-mobile-select" onchange="filterTechCategory(this.value)"></select>
 
       <!-- Tech Table -->
@@ -5047,10 +5088,11 @@ if (overlay) {
     tabs.forEach(t => {
       const on = t.dataset.mobileSearch === mode;
       t.classList.toggle('active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     // Focus the input after the panel becomes visible.
     setTimeout(() => {
+      if (!sheet.open || mode !== activeMode) return;
       const inp = inputs[mode];
       if (inp) {
         try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
@@ -5061,9 +5103,12 @@ if (overlay) {
   function openSheet(mode) {
     placeInSlot(mode || activeMode);
     sheet.classList.add('open');
+    sheet.showModal();
     document.body.classList.add('mobile-search-open');
   }
   function closeSheet() {
+    if (!sheet.open) return;
+    sheet.close();
     sheet.classList.remove('open');
     document.body.classList.remove('mobile-search-open');
     // Close any open dropdowns and return both wraps to the header.
@@ -5073,10 +5118,23 @@ if (overlay) {
       const dd = wraps[k].querySelector('.company-search-dropdown');
       if (dd) dd.classList.remove('open');
       const inp = inputs[k];
-      if (inp) { inp.value = ''; inp.blur(); }
+      if (inp) { inp.value = ''; inp.dispatchEvent(new Event('input')); inp.blur(); }
     });
+    btn.focus({preventScroll:true});
   }
 
+  sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
+  sheet.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const stops = Array.from(sheet.querySelectorAll('input,button,a[href],textarea,select'))
+      .filter(el => !el.disabled && el.getClientRects().length);
+    const first = stops[0], last = stops[stops.length-1];
+    if (e.shiftKey && e.target === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && e.target === last) { e.preventDefault(); first.focus(); }
+  });
+  matchMedia('(max-width: 768px)').addEventListener('change', e => {
+    if (!e.matches && sheet.open) { closeSheet(); inputs[activeMode].focus(); }
+  });
   btn.addEventListener('click', () => openSheet(activeMode));
   closeBtn.addEventListener('click', closeSheet);
   // Click backdrop (outside panel) closes the sheet.
@@ -5113,6 +5171,8 @@ function switchTab(tabId) {
   });
   panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
   profileOverlay.classList.remove('active');
+  document.getElementById('mainContent').inert = false;
+  detailTrigger = null;
   // Dismiss the tech detail overlay if it's open — otherwise it floats on top
   // and visually blocks the newly active tab, making the menu feel unresponsive.
   var techDetailOv = document.getElementById('techDetailOverlay');
@@ -5613,9 +5673,41 @@ function cascadeFilters(config) {
 }
 
 
+// Details cover the main pane, while the header and section navigation stay usable.
+let detailTrigger = null, pressedDetail = null;
+document.addEventListener('click', e => {
+  const row = e.target.closest('tr[onclick],.mobile-card,.tech-mcard');
+  pressedDetail = row?.querySelector('.detail-link') || e.target.closest('button,a[href]');
+  queueMicrotask(() => { pressedDetail = null; });
+}, true);
+function focusDetail(button) {
+  const main = document.getElementById('mainContent');
+  if (!main.inert) {
+    detailTrigger = pressedDetail && main.contains(pressedDetail) ? pressedDetail : document.activeElement;
+  }
+  main.inert = true;
+  button.focus({preventScroll:true});
+}
+function returnToDashboard() {
+  const main = document.getElementById('mainContent');
+  main.inert = false;
+  if (detailTrigger?.isConnected && detailTrigger !== document.body && detailTrigger.getClientRects().length)
+    detailTrigger.focus({preventScroll:true});
+  else main.focus({preventScroll:true});
+  detailTrigger = null;
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented || document.getElementById('mobileSearchSheet').open) return;
+  if (document.getElementById('techDetailOverlay').contains(e.target)) window.closeTechDetail();
+  else if (profileOverlay.contains(e.target)) closeProfile();
+});
 function openProfile(companyName) {
   const detail = D.company_details[companyName];
   if (!detail) return;
+  if (document.getElementById('techDetailOverlay').style.display === 'block') {
+    document.getElementById('techDetailOverlay').style.display = 'none';
+    window.techDetailOrigin = null;
+  }
   window.currentProfileCompany = companyName;
   const co = detail.company;
   const md = detail.maturity_details || {};
@@ -5680,7 +5772,7 @@ function openProfile(companyName) {
     var markers = '';
     if (avgVal > 0) markers += '<div class="ind-marker ind-avg" style="left:' + Math.min(avgVal, 99) + '%" title="' + industryName + ' avg: ' + fmt(avgVal, 0) + '"></div>';
     if (maxVal > 0) markers += '<div class="ind-marker ind-max" style="left:' + Math.min(maxVal, 99) + '%;pointer-events:auto;cursor:default;" data-bench-tip="' + industryName + ' max: ' + fmt(maxVal, 0) + '" data-bench-co="' + esc(maxCoName) + '"></div>';
-    domainBarsHTML += '<div class="bar-row bar-row-clickable profile-domain-bar" data-domain="' + d + '" title="' + tip.replace(/"/g, '&quot;') + '"><div class="bar-label">' + d + '</div><div class="bar-track">' + markers + '<div class="bar-fill" style="width:' + val + '%;background:var(--color-blue-500);"></div></div><div class="bar-value">' + fmt(val, 0) + '</div></div>';
+    domainBarsHTML += '<button type="button" aria-pressed="false" class="bar-row bar-row-clickable profile-domain-bar" data-domain="' + d + '" title="' + tip.replace(/"/g, '&quot;') + '"><span class="bar-label">' + d + '</span><span class="bar-track">' + markers + '<span class="bar-fill" style="width:' + val + '%;background:var(--color-blue-500);"></span></span><span class="bar-value">' + fmt(val, 0) + '</span></button>';
   }
   // Legend for industry benchmarks
   domainBarsHTML += '<div class="bar-row" style="padding-top:2px;"><div class="bar-label"></div><div style="display:flex;gap:var(--space-4);font-size:var(--text-xs);color:var(--color-text);align-items:center;">' +
@@ -5853,7 +5945,7 @@ function openProfile(companyName) {
       (be.qualifying_signals || 0) + '/5 signals \u00b7 ' + (be.publisher_domains || 0) + '/3 publisher domains \u00b7 ' + (be.hr_domains || 0) + '/2 HR categories.</div></div>'
     : '';
 
-  const html = '<div class="profile-back" onclick="closeProfile()" role="button" tabindex="0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</div>' +
+  const html = '<button type="button" class="profile-back" onclick="closeProfile()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>' +
     '<div class="profile-header"><span class="profile-company-name">' + co.company_name + '</span>' +
     '<div class="profile-tags-row">' +
     '<span class="badge badge-blue">' + (co.industry || '') + '</span>' +
@@ -5924,12 +6016,13 @@ function openProfile(companyName) {
       });
       return h + '</div></div>';
     })() +
-    '<div class="section-block"><h2 class="section-title">Signals <span id="profileSignalCount" style="font-weight:400;font-size:var(--text-xs);color:var(--color-text-muted);">(' + detail.total_signals + ' total)</span> <span id="profileFilterLabel" style="display:none;font-weight:400;font-size:var(--text-xs);color:var(--color-primary);cursor:pointer;"></span></h2><div id="profileSignalsList">' + signalsHTML + '</div></div>';
+    '<div class="section-block"><h2 class="section-title">Signals <span id="profileSignalCount" style="font-weight:400;font-size:var(--text-xs);color:var(--color-text-muted);">(' + detail.total_signals + ' total)</span> <button type="button" id="profileFilterLabel" style="display:none;font-weight:400;font-size:var(--text-xs);color:var(--color-primary);cursor:pointer;"></button></h2><div id="profileSignalsList">' + signalsHTML + '</div></div>';
 
   document.getElementById('profileContent').innerHTML = html;
   profileOverlay.dataset.company = companyName;
   profileOverlay.classList.add('active');
   profileOverlay.scrollTop = 0;
+  focusDetail(profileOverlay.querySelector('.profile-back'));
 
   // Link the Maturity/Momentum details disclosures so they open/close together.
   // Uses a guard flag to avoid an infinite toggle loop when we sync the sibling.
@@ -5967,15 +6060,16 @@ function openProfile(companyName) {
       // Toggle same domain off
       if (activeDomainFilter === domain) {
         activeDomainFilter = null;
-        document.querySelectorAll('#profileDomainChart .profile-domain-bar').forEach(function(b) { b.classList.remove('bar-row-active'); });
+        document.querySelectorAll('#profileDomainChart .profile-domain-bar').forEach(function(b) { b.classList.remove('bar-row-active'); b.setAttribute('aria-pressed','false'); });
         signalItems.forEach(function(el) { el.style.display = ''; });
         filterLabel.style.display = 'none';
         document.getElementById('profileSignalCount').textContent = '(' + signalItems.length + ' total)';
         return;
       }
       activeDomainFilter = domain;
-      document.querySelectorAll('#profileDomainChart .profile-domain-bar').forEach(function(b) { b.classList.remove('bar-row-active'); });
+      document.querySelectorAll('#profileDomainChart .profile-domain-bar').forEach(function(b) { b.classList.remove('bar-row-active'); b.setAttribute('aria-pressed','false'); });
       this.classList.add('bar-row-active');
+      this.setAttribute('aria-pressed','true');
       var visibleCount = 0;
       signalItems.forEach(function(el) {
         if (domainMatches(el.getAttribute('data-domain'), domain)) { el.style.display = ''; visibleCount++; }
@@ -5985,7 +6079,7 @@ function openProfile(companyName) {
       filterLabel.style.display = 'inline';
       filterLabel.onclick = function() {
         activeDomainFilter = null;
-        document.querySelectorAll('#profileDomainChart .profile-domain-bar').forEach(function(b) { b.classList.remove('bar-row-active'); });
+        document.querySelectorAll('#profileDomainChart .profile-domain-bar').forEach(function(b) { b.classList.remove('bar-row-active'); b.setAttribute('aria-pressed','false'); });
         signalItems.forEach(function(el) { el.style.display = ''; });
         filterLabel.style.display = 'none';
         document.getElementById('profileSignalCount').textContent = '(' + signalItems.length + ' total)';
@@ -5997,7 +6091,9 @@ function openProfile(companyName) {
 window.openProfile = openProfile;
 
 function closeProfile() {
+  if (!profileOverlay.classList.contains('active')) return;
   profileOverlay.classList.remove('active');
+  returnToDashboard();
   window.currentProfileCompany = null;
 }
 window.closeProfile = closeProfile;
@@ -6134,7 +6230,7 @@ window.closeProfile = closeProfile;
     function renderResults(query) {
       currentQuery = query;
       var trimmed = query.trim();
-      if (trimmed.length < 1) { closeDropdown(); return; }
+      if (trimmed.length < 1) { currentResults = []; closeDropdown(); return; }
       currentResults = rankResults(trimmed, index);
       activeIdx = currentResults.length > 0 ? 0 : -1;
 
@@ -6143,10 +6239,10 @@ window.closeProfile = closeProfile;
         currentResults.forEach(function(c, i) {
           var meta = escapeHtml(c.industry);
           var score = c.maturity != null ? '<span class="csr-score">' + c.maturity.toFixed(1) + '</span>' : '';
-          html += '<div class="company-search-result' + (i === activeIdx ? ' active' : '') + '" data-idx="' + i + '">' +
+          html += '<button type="button" class="company-search-result' + (i === activeIdx ? ' active' : '') + '" data-idx="' + i + '">' +
                     '<span class="company-search-result-name">' + escapeHtml(c.name) + '</span>' +
                     '<span class="company-search-result-meta">' + meta + (score ? ' · ' + score : '') + '</span>' +
-                  '</div>';
+                  '</button>';
         });
       } else {
         html += '<div class="company-search-empty">' +
@@ -6182,9 +6278,11 @@ window.closeProfile = closeProfile;
     }
 
     function openCompany(name) {
+      const mobile = document.getElementById('mobileSearchSheet').open;
+      if (mobile) document.getElementById('mobileSearchClose').click();
       input.value = '';
       closeDropdown();
-      input.blur();
+      if (!mobile) input.focus({preventScroll:true});
       if (typeof window.openProfile === 'function') {
         window.openProfile(name);
       }
@@ -6248,7 +6346,7 @@ window.closeProfile = closeProfile;
     input.addEventListener('input', function() {
       var v = input.value;
       if (debounceT) clearTimeout(debounceT);
-      debounceT = setTimeout(function() { renderResults(v); }, 80);
+      debounceT = setTimeout(function() { if (input.value === v) renderResults(v); }, 80);
     });
     input.addEventListener('focus', function() {
       if (input.value.trim().length >= 1) renderResults(input.value);
@@ -6386,7 +6484,7 @@ window.closeProfile = closeProfile;
     function renderResults(query) {
       currentQuery = query;
       var trimmed = query.trim();
-      if (trimmed.length < 1) { closeDropdown(); return; }
+      if (trimmed.length < 1) { currentResults = []; closeDropdown(); return; }
       currentResults = rankResults(trimmed, index);
       activeIdx = currentResults.length > 0 ? 0 : -1;
 
@@ -6395,10 +6493,10 @@ window.closeProfile = closeProfile;
         currentResults.forEach(function(t, i) {
           var meta = escapeHtml(t.vendor || t.category || '');
           var coCount = t.companyCount > 0 ? '<span class="csr-score">' + t.companyCount + '</span>' : '';
-          html += '<div class="company-search-result' + (i === activeIdx ? ' active' : '') + '" data-idx="' + i + '">' +
+          html += '<button type="button" class="company-search-result' + (i === activeIdx ? ' active' : '') + '" data-idx="' + i + '">' +
                     '<span class="company-search-result-name">' + escapeHtml(t.name) + '</span>' +
                     '<span class="company-search-result-meta">' + meta + (coCount ? ' \u00b7 ' + coCount : '') + '</span>' +
-                  '</div>';
+                  '</button>';
         });
       } else {
         html += '<div class="company-search-empty">' +
@@ -6434,9 +6532,11 @@ window.closeProfile = closeProfile;
     }
 
     function openTech(name) {
+      const mobile = document.getElementById('mobileSearchSheet').open;
+      if (mobile) document.getElementById('mobileSearchClose').click();
       input.value = '';
       closeDropdown();
-      input.blur();
+      if (!mobile) input.focus({preventScroll:true});
       if (typeof window.openTechDetail === 'function') {
         window.openTechDetail(name);
       }
@@ -6498,7 +6598,7 @@ window.closeProfile = closeProfile;
     input.addEventListener('input', function() {
       var v = input.value;
       if (debounceT) clearTimeout(debounceT);
-      debounceT = setTimeout(function() { renderResults(v); }, 80);
+      debounceT = setTimeout(function() { if (input.value === v) renderResults(v); }, 80);
     });
     input.addEventListener('focus', function() {
       if (input.value.trim().length >= 1) renderResults(input.value);
@@ -6606,7 +6706,7 @@ function renderOverview() {
     var meta = 'Median ' + fmt(st.median) + ' &middot; ' + st.leaders + ' leader' + (st.leaders === 1 ? '' : 's');
     var titleAttr = meta.replace(/&middot;/g, '·').replace(/&nbsp;/g, ' ');
     var rankAttr = (typeof rank === 'number') ? ' data-ind-rank="' + rank + '"' : '';
-    return '<div class="bar-row bar-row-clickable ind-filter-bar"' + rankAttr + ' data-industry="' + name.replace(/"/g, '&quot;') + '" onclick="filterByIndustryBar(this)" title="' + titleAttr + '"><div class="bar-label"><span class="ind-name">' + name + '</span><span class="ind-meta">' + meta + '</span></div><div class="bar-track"><div class="bar-fill" style="width:' + (st.mean / maxInd * 100) + '%;background:var(--color-blue-500);"></div></div><div class="bar-value">' + fmt(st.mean) + '</div></div>';
+    return '<button type="button" aria-pressed="false" class="bar-row bar-row-clickable ind-filter-bar"' + rankAttr + ' data-industry="' + name.replace(/"/g, '&quot;') + '" onclick="filterByIndustryBar(this)" title="' + titleAttr + '"><span class="bar-label"><span class="ind-name">' + name + '</span><span class="ind-meta">' + meta + '</span></span><span class="bar-track"><span class="bar-fill" style="width:' + (st.mean / maxInd * 100) + '%;background:var(--color-blue-500);"></span></span><span class="bar-value">' + fmt(st.mean) + '</span></button>';
   }
   let chartHtml = topIndustries.map(([name, st], i) => indBarHtml(name, st, i + 1)).join('');
   if (restIndustries.length > 0) {
@@ -7148,6 +7248,7 @@ function syncIndustryUI() {
   document.querySelectorAll('.ind-filter-bar').forEach(function(bar) {
     var ind = bar.getAttribute('data-industry');
     bar.classList.toggle('ind-bar-active', activeSet.has(ind));
+    bar.setAttribute('aria-pressed', activeSet.has(ind));
   });
   // Sync mobile dropdown (show first selected or blank)
   var sel = document.getElementById('mobileIndustryFilter');
@@ -7166,11 +7267,6 @@ window.applyMobileIndustryFilter = function() {
 };
 
 window.filterByIndustryBar = function(el) {
-  // On mobile, the industry chart is a visual-only podium — clicking a tile
-  // should not filter the table below.
-  if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
-    return;
-  }
   var ind = el.getAttribute('data-industry');
   // Toggle this industry on/off (supports multi-select)
   if (ovState.filters.industry.has(ind)) {
@@ -7219,7 +7315,7 @@ function renderOverviewTable() {
       cardsHTML += '<div class="mobile-card" onclick="openProfile(\'' + esc(c.name) + '\')">' +
         '<div class="mobile-card-header">' +
         '<span class="mobile-card-rank">' + (rank ? '#' + rank : '\u2014') + '</span>' +
-        '<span class="mobile-card-name">' + c.name + (c.benchmark_eligible === false ? ' <span class="badge badge-yellow">Provisional</span>' : '') + '</span>' +
+        '<button type="button" class="detail-link mobile-card-name">' + c.name + (c.benchmark_eligible === false ? ' <span class="badge badge-yellow">Provisional</span>' : '') + '</button>' +
         '</div>' +
         '<div class="mobile-card-meta">' + c.industry + (c.sub_industry ? ' · ' + c.sub_industry : '') + '</div>' +
         '<div class="mobile-card-metrics">' +
@@ -7251,7 +7347,7 @@ function renderOverviewTable() {
     function buildRow(c, rank) {
       return '<tr onclick="openProfile(\'' + esc(c.name) + '\')">' +
         '<td class="mono">' + (rank || '\u2014') + '</td>' +
-        '<td class="company-name">' + c.name + (c.benchmark_eligible === false ? ' <span class="badge badge-yellow">Provisional</span>' : '') + '</td>' +
+        '<td class="company-name"><button type="button" class="detail-link">' + c.name + (c.benchmark_eligible === false ? ' <span class="badge badge-yellow">Provisional</span>' : '') + '</button></td>' +
         '<td>' + c.industry + '</td>' +
         '<td style="text-transform:capitalize;">' + (c.sub_industry || '\u2014') + '</td>' +
         '<td class="mono ' + maturityClass(c.maturity) + '">' + fmt(c.maturity) + '</td>' +
@@ -7604,7 +7700,7 @@ function renderHeatmap() {
 
   document.querySelector('#heatmapTable tbody').innerHTML = filtered.map(function(entry) {
     return '<tr onclick="openProfile(\'' + esc(entry.name) + '\')">' +
-      '<td class="company-cell">' + entry.name + '</td>' +
+      '<td class="company-cell"><button type="button" class="detail-link">' + entry.name + '</button></td>' +
       '<td style="font-size:var(--text-xs);">' + entry.industry + '</td>' +
       '<td style="font-size:var(--text-xs);text-transform:capitalize;">' + (entry.sub_industry || '\u2014') + '</td>' +
       HEAT_DOMAINS.map(function(d) {
@@ -7680,7 +7776,7 @@ function renderMovers() {
       cardsHTML += '<div class="mobile-card" onclick="openProfile(\'' + esc(m.name) + '\')">' +
         '<div class="mobile-card-header">' +
         '<span class="mobile-card-rank">#' + (i+1) + '</span>' +
-        '<span class="mobile-card-name">' + m.name + '</span>' +
+        '<button type="button" class="detail-link mobile-card-name">' + m.name + '</button>' +
         '</div>' +
         '<div class="mobile-card-meta">' + m.industry + (m.sub_industry ? ' · ' + m.sub_industry : '') + '</div>' +
         '<div class="mobile-card-metrics">' +
@@ -7710,7 +7806,7 @@ function renderMovers() {
     document.querySelector('#moversTable tbody').innerHTML = filtered.map(function(m, i) {
       return '<tr onclick="openProfile(\'' + esc(m.name) + '\')">' +
         '<td class="mono">' + (i+1) + '</td>' +
-        '<td class="company-name">' + m.name + '</td>' +
+        '<td class="company-name"><button type="button" class="detail-link">' + m.name + '</button></td>' +
         '<td style="font-size:var(--text-xs);">' + m.industry + '</td>' +
         '<td style="font-size:var(--text-xs);text-transform:capitalize;">' + (m.sub_industry || '\u2014') + '</td>' +
         '<td class="mono ' + maturityClass(m.maturity) + '">' + fmt(m.maturity) + '</td>' +
@@ -7771,7 +7867,7 @@ function renderGovernance() {
       cardsHTML += '<div class="mobile-card" onclick="openProfile(\'' + esc(g.name) + '\')">' +
         '<div class="mobile-card-header">' +
         '<span class="mobile-card-rank">#' + (i+1) + '</span>' +
-        '<span class="mobile-card-name">' + g.name + '</span>' +
+        '<button type="button" class="detail-link mobile-card-name">' + g.name + '</button>' +
         '</div>' +
         '<div class="mobile-card-meta">' + g.industry + (g.sub_industry ? ' · ' + g.sub_industry : '') + '</div>' +
         '<div class="mobile-card-metrics">' +
@@ -7800,7 +7896,7 @@ function renderGovernance() {
     document.querySelector('#governanceTable tbody').innerHTML = filtered.map(function(g, i) {
       return '<tr onclick="openProfile(\'' + esc(g.name) + '\')">' +
         '<td class="mono">' + (i+1) + '</td>' +
-        '<td class="company-name">' + g.name + '</td>' +
+        '<td class="company-name"><button type="button" class="detail-link">' + g.name + '</button></td>' +
         '<td style="font-size:var(--text-xs);">' + g.industry + '</td>' +
         '<td style="font-size:var(--text-xs);text-transform:capitalize;">' + (g.sub_industry || '\u2014') + '</td>' +
         '<td><div style="display:flex;align-items:center;gap:var(--space-2);"><div style="width:60px;height:8px;background:var(--color-surface-offset);border-radius:var(--radius-full);overflow:hidden;"><div style="height:100%;width:' + g.governance_score + '%;background:var(--color-blue-500);border-radius:var(--radius-full);"></div></div><span class="mono" style="font-weight:600;">' + fmt(g.governance_score, 0) + '</span></div></td>' +
@@ -8450,7 +8546,7 @@ function renderSignalCards(signals) {
     
     html += '<div class="signal-feed-card">' +
       '<div class="signal-feed-card-header">' +
-      '<span class="signal-feed-company" onclick="openProfile(\'' + esc(s.company_name) + '\')">' + s.company_name + '</span>' +
+      '<button type="button" class="detail-link signal-feed-company" onclick="openProfile(\'' + esc(s.company_name) + '\')">' + s.company_name + '</button>' +
       '<span class="signal-feed-date">' + s.date + '</span>' +
       '</div>' +
       '<div class="signal-feed-card-header">' +
@@ -8511,7 +8607,7 @@ initPeerComparison();
     if (co && isSameCompany) {
       coHTML = '<span style="font-weight:600;font-size:var(--text-sm);color:var(--color-text);">' + co + '</span>';
     } else if (co) {
-      coHTML = '<a class="bench-company-link" onclick="document.getElementById(\'benchPopover\').classList.remove(\'visible\');openProfile(\'' + co.replace(/'/g, "\\'") + '\')">' + co + ' ' + arrowIcon + '</a>';
+      coHTML = '<button type="button" class="bench-company-link" onclick="document.getElementById(\'benchPopover\').classList.remove(\'visible\');openProfile(\'' + co.replace(/'/g, "\\'") + '\')">' + co + ' ' + arrowIcon + '</button>';
     }
     pop.innerHTML = '<div class="bench-score">' + text + '</div>' + coHTML;
     var rect = el.getBoundingClientRect();
@@ -10213,7 +10309,10 @@ initAdmin();
       sortedCats.forEach(function(cat) {
         html += '<button class="tech-cat-pill' + (activeCatFilter === cat ? ' active' : '') + '" onclick="filterTechCategory(\'' + cat.replace(/'/g, "\\'") + '\')">' + cat + ' (' + categories[cat] + ')</button>';
       });
+      const refocus = catFilterEl.contains(document.activeElement);
       catFilterEl.innerHTML = html;
+      catFilterEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
+      if (refocus) catFilterEl.querySelector('.active').focus({preventScroll:true});
     }
     var selectEl = document.getElementById('techCategorySelect');
     if (selectEl) {
@@ -10235,12 +10334,15 @@ initAdmin();
 
   if (techThead) {
     techThead.innerHTML =
-      '<th style="cursor:pointer;" onclick="sortTechTable(\'name\')">Technology <span class="sort-arrow">▲</span></th>' +
-      '<th style="cursor:pointer;" onclick="sortTechTable(\'vendor\')">Vendor <span class="sort-arrow">▲</span></th>' +
-      '<th style="cursor:pointer;" onclick="sortTechTable(\'category\')">Category <span class="sort-arrow">▲</span></th>' +
-      '<th style="cursor:pointer;" onclick="sortTechTable(\'primary_domain\')">HR Domain <span class="sort-arrow">▲</span></th>' +
-      '<th style="cursor:pointer;text-align:right;" onclick="sortTechTable(\'company_count\')">Companies <span class="sort-arrow">▲</span></th>' +
+      ['name','vendor','category','primary_domain','company_count'].map(function(key,i) {
+        const label = ['Technology','Vendor','Category','HR Domain','Companies'][i];
+        return '<th scope="col" data-sort-key="' + key + '"><button type="button" class="tech-sort">' +
+          label + ' <span aria-hidden="true" class="sort-arrow"></span></button></th>';
+      }).join('') +
       '<th style="text-align:right;">Industries</th>';
+    techThead.querySelectorAll('[data-sort-key]').forEach(function(th) {
+      th.querySelector('button').onclick = () => window.sortTechTable(th.dataset.sortKey);
+    });
   }
 
   function renderTechTable() {
@@ -10261,7 +10363,7 @@ initAdmin();
     filtered.forEach(function(t) {
       var indCount = Object.keys(t.industries || {}).length;
       html += '<tr style="cursor:pointer;" onclick="openTechDetail(\'' + t.name.replace(/'/g, "\\'") + '\')">' +
-        '<td><span class="company-name">' + t.name + '</span></td>' +
+        '<td><button type="button" class="detail-link company-name">' + t.name + '</button></td>' +
         '<td>' + (t.vendor || '—') + '</td>' +
         '<td><span style="font-size:var(--text-xs);background:var(--color-surface-2);padding:2px 6px;border-radius:4px;">' + (t.category || '—') + '</span></td>' +
         '<td>' + (t.primary_domain || '—') + '</td>' +
@@ -10284,7 +10386,7 @@ initAdmin();
         var barW = Math.round((t.company_count || 0) / maxCo * 100);
         mhtml += '<div class="tech-mcard" onclick="openTechDetail(\'' + t.name.replace(/'/g, "\\'") + '\')">' +
           '<div class="tech-mcard-header">' +
-          '<span class="tech-mcard-name">' + t.name + '</span>' +
+          '<button type="button" class="detail-link tech-mcard-name">' + t.name + '</button>' +
           '<span class="tech-mcard-cat">' + (t.category || '') + '</span>' +
           '</div>' +
           '<div class="tech-mcard-stats">' +
@@ -10300,8 +10402,12 @@ initAdmin();
 
     // Update sort arrows
     if (techThead) {
-      techThead.querySelectorAll('th').forEach(function(th) {
-        th.classList.remove('sorted');
+      techThead.querySelectorAll('[data-sort-key]').forEach(function(th) {
+        const selected = th.dataset.sortKey === techSortCol;
+        th.classList.toggle('sorted', selected);
+        if (selected) th.setAttribute('aria-sort', techSortAsc ? 'ascending' : 'descending');
+        else th.removeAttribute('aria-sort');
+        th.querySelector('.sort-arrow').textContent = selected ? (techSortAsc ? '▲' : '▼') : '↕';
       });
     }
   }
@@ -10354,6 +10460,10 @@ initAdmin();
     var content = document.getElementById('techDetailContent');
     if (!overlay || !content) return;
 
+    if (profileOverlay.classList.contains('active')) {
+      profileOverlay.classList.remove('active');
+      window.currentProfileCompany = null;
+    }
     // Build detail HTML
     var html = '';
     html += '<div style="margin-bottom:var(--space-5);">';
@@ -10437,7 +10547,7 @@ initAdmin();
       companies.forEach(function(c) {
         var statusColor = c.status === 'Deployed' ? '#10b981' : c.status === 'Piloting' ? '#f59e0b' : '#6b7280';
         html += '<tr>' +
-          '<td><span class="company-name" style="cursor:pointer;" onclick="closeTechDetail();openProfile(\'' + c.name.replace(/'/g, "\\'") + '\')">' + c.name + '</span></td>' +
+          '<td><button type="button" class="detail-link company-name" style="cursor:pointer;" onclick="closeTechDetail();openProfile(\'' + c.name.replace(/'/g, "\\'") + '\')">' + c.name + '</button></td>' +
           '<td>' + (c.industry || '') + '</td>' +
           '<td><span style="color:' + statusColor + ';font-weight:500;">' + c.status + '</span></td>' +
           '<td style="text-align:right;font-family:var(--font-mono);">' + c.signal_count + '</td>' +
@@ -10451,11 +10561,13 @@ initAdmin();
     content.innerHTML = html;
     overlay.style.display = 'block';
     overlay.scrollTop = 0;
+    focusDetail(document.getElementById('techDetailBackBtn'));
   };
 
   window.closeTechDetail = function() {
     var overlay = document.getElementById('techDetailOverlay');
     if (overlay) overlay.style.display = 'none';
+    returnToDashboard();
     // If we came from a company profile, reopen it
     var origin = window.techDetailOrigin;
     if (origin && origin.type === 'company' && origin.name && typeof window.openProfile === 'function') {
