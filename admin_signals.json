@@ -6296,5 +6296,29 @@
     "date_event": "2026-10-05",
     "date_found": "2026-12-24",
     "summary": "At its AI Investor Day, the CHRO said HR had added technically experienced leaders and a growing internal group building AI products, including an employee-onboarding application."
+  },
+  {
+    "company_name": "Diageo",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "SEC filing",
+    "source_urls": [
+      "https://www.diageo.com/~/media/Files/D/Diageo-V2/Diageo-Corp/investors/results-reports-and-events/annual-reports/2026/annual-report-2026.pdf?utm_source=openai#page=38"
+    ],
+    "date_event": "2026-08-18",
+    "date_found": "2026-12-25",
+    "summary": "Diageo reported using AI to expand organizational learning. More than 4,800 employees completed digital or AI training, and the company established a Supply Chain Digital Academy to build digital and data capabilities globally."
+  },
+  {
+    "company_name": "Diageo",
+    "HR_domain": "People Analytics",
+    "signal_type": "A",
+    "source_type": "SEC filing",
+    "source_urls": [
+      "https://www.diageo.com/~/media/Files/D/Diageo-V2/Diageo-Corp/investors/results-reports-and-events/annual-reports/2026/annual-report-2026.pdf?utm_source=openai#page=38"
+    ],
+    "date_event": "2026-08-18",
+    "date_found": "2026-12-25",
+    "summary": "Diageo disclosed using AI-enabled focus-group feedback sessions as part of its global employee-listening program and operating-framework redesign."
   }
 ]
