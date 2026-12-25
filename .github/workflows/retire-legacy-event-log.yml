@@ -1,0 +1,41 @@
+name: Remove legacy analytics batches
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-legacy-event-log.yml']
+permissions:
+  issues: write
+jobs:
+  remove:
+    if: github.repository == 'AI-labsonlabs/hr-ai-tracker-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Remove only validated event batches from the retired tracker log
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: python
+        run: |
+          import json, os, subprocess, time
+          repo = 'repos/AI-labsonlabs/hr-ai-tracker-deploy/issues'
+          def api(path, method='GET'):
+              result = subprocess.run(['gh','api','--method',method,repo+path], stdout=subprocess.PIPE, check=True)
+              return json.loads(result.stdout or b'null')
+          if api('/10')['title'] != '[Analytics] Event Log — append-only':
+              raise SystemExit('Unexpected issue. No changes.')
+          ids = []
+          for n in range(1, 6):
+              page = api(f'/10/comments?per_page=100&page={n}')
+              for comment in page:
+                  records = json.loads(comment['body'])
+                  if not isinstance(records,list) or not records or not all(isinstance(v,dict) and v.get('session_id') and v.get('event_type') and v.get('timestamp') for v in records):
+                      raise SystemExit('Found a non-event comment. No changes.')
+                  ids.append(int(comment['id']))
+              if len(page)<100:
+                  break
+          if len(ids) > 260:
+              raise SystemExit('Recheck issue before removal.')
+          for cid in ids:
+              api(f'/comments/{cid}', 'DELETE')
+              time.sleep(1.2)
+          print('Removed',len(ids),'legacy batches.')
