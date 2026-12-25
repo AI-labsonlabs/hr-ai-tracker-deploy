@@ -3173,18 +3173,11 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
   letter-spacing: 0.02em;
 }
 .mobile-tab-item.active {
-  color: #2563eb;
+  color: #93c5fd;
+  box-shadow: inset 0 3px currentColor;
 }
 
 /* --- More Menu Sheet --- */
-.mobile-more-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.4);
-  z-index: 998;
-}
-.mobile-more-overlay.open { display: block; }
 .mobile-more-sheet {
   display: none;
   position: fixed;
@@ -3199,7 +3192,10 @@ body.admin-mode .admin-edit-signal-btn { display: inline-flex; }
   box-shadow: 0 -8px 32px rgba(0,0,0,0.2);
   animation: slideUpSheet 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.mobile-more-sheet.open { display: block; }
+.mobile-more-sheet[open] {
+  display:block; margin:auto 0 0; width:100%; max-width:100%; max-height:100dvh; color:inherit; border:0;
+}
+.mobile-more-sheet::backdrop {background:rgba(0,0,0,.4)}
 @keyframes slideUpSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .mobile-more-header {
   display: flex;
@@ -4039,12 +4035,27 @@ dialog.mobile-search-sheet::backdrop { background:transparent; }
 .sidebar :focus-visible,.nav-item:focus-visible { outline-color:white !important; }
 button.company-search-result:focus-visible { outline-offset:-3px; }
 @media(max-width:768px) {
-  .category-label { display:block; }
+  .mobile-search-tab { min-height:36px; }
   #techCategorySelect,.mobile-search-slot input { min-height:44px; font-size:16px; }
   #industryChart .ind-filter-bar { pointer-events:auto !important; cursor:pointer !important; }
   .tech-mcard-name,.mobile-card-name { min-height:36px; text-align:left; }
 }
-@media(prefers-reduced-motion:reduce) { .profile-overlay {animation:none} }
+@media(max-width:640px) {
+  .category-label { display:block; }
+  .tech-mobile-cards { max-height:none; }
+  #techKpiRow { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .tech-mcard-header { gap:8px; overflow-wrap:anywhere; }
+  .tech-mcard-cat { max-width:48%; }
+}
+@media(max-width:360px) {
+  .header-meta-status { display:none; }
+  .header > div:first-child { min-width:0; }
+  .header-title { white-space:normal; }
+}
+[data-theme="dark"] :is(.mobile-search-tab.active,.tech-cat-pill.active) { color:#0f1117; }
+.mobile-tab-item:focus-visible { outline-color:white !important; outline-offset:-3px; }
+#techDetailOverlay .tech-detail-stat-label { color:var(--color-text-muted); }
+@media(prefers-reduced-motion:reduce) { .profile-overlay,.mobile-more-sheet,.tab-panel.active {animation:none} }
 @media(forced-colors:active) { :focus-visible {outline-color:Highlight !important} }
 </style>
 </head>
@@ -4063,7 +4074,7 @@ button.company-search-result:focus-visible { outline-offset:-3px; }
       <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;line-height:1.3;color:#e5e7eb;">HR AI<br>Tracker</span>
     </div>
     <ul style="list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:2px;flex:1;">
-      <li class="nav-item active" data-tab="overview" role="button" tabindex="0" style="display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:2px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;color:#fff;background:#2563eb;">
+      <li class="nav-item active" data-tab="overview" aria-current="page" role="button" tabindex="0" style="display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:2px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;color:#fff;background:#2563eb;">
         <svg style="width:16px;height:16px;flex-shrink:0;display:inline-block;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         <span>Overview</span>
       </li>
@@ -4791,7 +4802,7 @@ button.company-search-result:focus-visible { outline-offset:-3px; }
 
   <!-- MOBILE BOTTOM TAB BAR -->
   <nav class="mobile-tab-bar" id="mobileTabBar" aria-label="Mobile navigation">
-    <button class="mobile-tab-item active" data-mobile-tab="overview" onclick="switchTabMobile('overview')">
+    <button class="mobile-tab-item active" data-mobile-tab="overview" aria-current="page" onclick="switchTabMobile('overview')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       <span>Overview</span>
     </button>
@@ -4803,15 +4814,14 @@ button.company-search-result:focus-visible { outline-offset:-3px; }
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
       <span>HR AI Tech</span>
     </button>
-    <button class="mobile-tab-item" data-mobile-tab="more" onclick="toggleMoreMenu()">
+    <button class="mobile-tab-item" data-mobile-tab="more" aria-haspopup="dialog" aria-controls="mobileMoreSheet" onclick="toggleMoreMenu()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
       <span>More</span>
     </button>
   </nav>
 
   <!-- MOBILE MORE MENU OVERLAY -->
-  <div class="mobile-more-overlay" id="mobileMoreOverlay" onclick="closeMoreMenu()"></div>
-  <div class="mobile-more-sheet" id="mobileMoreSheet">
+  <dialog class="mobile-more-sheet" id="mobileMoreSheet" aria-label="More navigation">
     <div class="mobile-more-header">
       <span>More</span>
       <button onclick="closeMoreMenu()" aria-label="Close" style="background:none;border:none;color:var(--color-text);font-size:20px;cursor:pointer;padding:4px 8px;">✕</button>
@@ -4829,7 +4839,7 @@ button.company-search-result:focus-visible { outline-offset:-3px; }
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       <span>Admin</span>
     </button>
-  </div>
+  </dialog>
 </div>
 
 <!-- FLAG MODAL -->
@@ -4934,29 +4944,30 @@ function isMobile() { return window.innerWidth <= 768; }
 // Bottom tab bar — switch tabs
 window.switchTabMobile = function(tabId) {
   switchTab(tabId);
-  // Update bottom tab bar active state
-  document.querySelectorAll('.mobile-tab-item').forEach(function(t) {
-    var isMore = t.dataset.mobileTab === 'more';
-    var isActive = t.dataset.mobileTab === tabId;
-    // For methodology/admin/peer, highlight "more" (tech now has its own tab)
-    if ((tabId === 'methodology' || tabId === 'admin' || tabId === 'peer') && isMore) isActive = true;
-    t.classList.toggle('active', isActive);
-  });
 };
 
-// More menu
+// Use the browser's modal focus handling even when the menu is opened by keyboard.
+const moreMenu = document.getElementById('mobileMoreSheet');
+const moreTrigger = document.querySelector('[data-mobile-tab="more"]');
 window.toggleMoreMenu = function() {
-  var overlay = document.getElementById('mobileMoreOverlay');
-  var sheet = document.getElementById('mobileMoreSheet');
-  var isOpen = sheet.classList.contains('open');
-  overlay.classList.toggle('open', !isOpen);
-  sheet.classList.toggle('open', !isOpen);
+  if (moreMenu.open) return window.closeMoreMenu();
+  moreMenu.showModal();
 };
-
 window.closeMoreMenu = function() {
-  document.getElementById('mobileMoreOverlay').classList.remove('open');
-  document.getElementById('mobileMoreSheet').classList.remove('open');
+  if (!moreMenu.open) return;
+  moreMenu.close();
+  moreTrigger.focus({preventScroll:true});
 };
+moreMenu.addEventListener('cancel', event => { event.preventDefault(); window.closeMoreMenu(); });
+moreMenu.addEventListener('click', event => {
+  if (event.target === moreMenu && event.clientY < moreMenu.getBoundingClientRect().top) window.closeMoreMenu();
+});
+matchMedia('(max-width:768px)').addEventListener('change', event => {
+  if (!event.matches && moreMenu.open) {
+    window.closeMoreMenu();
+    document.querySelector('.nav-item.active')?.focus();
+  }
+});
 
 // Peer comparison mobile toggle
 window.toggleComparePanel = function(side) {
@@ -5023,6 +5034,7 @@ if (toggle) {
   toggle.addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     toggle.innerHTML = theme === 'dark'
       ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
       : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -5159,6 +5171,7 @@ function switchTab(tabId) {
   navItems.forEach(n => {
     const isActive = n.dataset.tab === tabId;
     n.classList.toggle('active', isActive);
+    n.setAttribute('aria-current', isActive ? 'page' : 'false');
     if (isActive) {
       n.style.color = '#fff';
       n.style.background = '#2563eb';
@@ -5191,8 +5204,9 @@ function switchTab(tabId) {
     var isMore = t.dataset.mobileTab === 'more';
     var isActive = t.dataset.mobileTab === tabId;
     // For methodology/admin/peer, highlight "more" (tech now has its own tab)
-    if ((tabId === 'methodology' || tabId === 'admin' || tabId === 'peer') && isMore) isActive = true;
+    if ((tabId === 'methodology' || tabId === 'admin' || tabId === 'peers') && isMore) isActive = true;
     t.classList.toggle('active', isActive);
+    t.setAttribute('aria-current', isActive ? 'page' : 'false');
   });
   // Close more menu if open
   closeMoreMenu();
@@ -10545,11 +10559,10 @@ initAdmin();
       html += '<thead><tr><th>Company</th><th>Industry</th><th>Status</th><th style="text-align:right;">Signals</th><th style="text-align:right;">Latest</th></tr></thead>';
       html += '<tbody>';
       companies.forEach(function(c) {
-        var statusColor = c.status === 'Deployed' ? '#10b981' : c.status === 'Piloting' ? '#f59e0b' : '#6b7280';
         html += '<tr>' +
           '<td><button type="button" class="detail-link company-name" style="cursor:pointer;" onclick="closeTechDetail();openProfile(\'' + c.name.replace(/'/g, "\\'") + '\')">' + c.name + '</button></td>' +
           '<td>' + (c.industry || '') + '</td>' +
-          '<td><span style="color:' + statusColor + ';font-weight:500;">' + c.status + '</span></td>' +
+          '<td><span style="color:var(--color-text);font-weight:500;">' + c.status + '</span></td>' +
           '<td style="text-align:right;font-family:var(--font-mono);">' + c.signal_count + '</td>' +
           '<td style="text-align:right;font-family:var(--font-mono);">' + (c.latest_date || '') + '</td>' +
         '</tr>';
