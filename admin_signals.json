@@ -6320,5 +6320,17 @@
     "date_event": "2026-08-18",
     "date_found": "2026-12-25",
     "summary": "Diageo disclosed using AI-enabled focus-group feedback sessions as part of its global employee-listening program and operating-framework redesign."
+  },
+  {
+    "company_name": "Eightfold AI",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "social media",
+    "source_urls": [
+      "https://www.youtube.com/watch?v=MJz3oQCFurc&utm_source=openai"
+    ],
+    "date_event": "2026-10-27",
+    "date_found": "2026-12-26",
+    "summary": "Eightfold AI disclosed that it served as “Customer Zero” by building and implementing its internal HRIS on the AI-native TalentForge Foundry platform."
   }
 ]
