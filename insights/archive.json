@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-27",
+    "summary": "Providence, LTM, EY, and Stagwell illustrate a shift toward agents that coordinate requisitions, transfers, cases, approvals, onboarding, offboarding, leave, and workplace requests across systems. The evidence supports governed workflow...",
+    "trend_count": 11,
+    "addition_count": 33
+  },
+  {
     "date": "2026-12-20",
     "summary": "Multiple employers described agents that take operational steps rather than merely answer questions. WTW's platform investigates benefits exceptions and runs vendor-export workflows; Microsoft is tuning agents for onboarding and crisis...",
     "trend_count": 10,
