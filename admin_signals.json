@@ -6332,5 +6332,41 @@
     "date_event": "2026-10-27",
     "date_found": "2026-12-26",
     "summary": "Eightfold AI disclosed that it served as “Customer Zero” by building and implementing its internal HRIS on the AI-native TalentForge Foundry platform."
+  },
+  {
+    "company_name": "Eli Lilly",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "podcast",
+    "source_urls": [
+      "https://www.insight222.com/podcasts/how-hr-can-lead-ai-and-workforce-transformation-across-the-enterprise"
+    ],
+    "date_event": "2026-07-28",
+    "date_found": "2026-12-27",
+    "summary": "HR created an AI education program for some of Lilly’s top 100 leaders, pairing executives with internal technologists and a Purdue AI scientist to develop AI-enabled solutions. HR also held an AI-focused development day and hackathon for its own function."
+  },
+  {
+    "company_name": "Eli Lilly",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "podcast",
+    "source_urls": [
+      "https://www.insight222.com/podcasts/how-hr-can-lead-ai-and-workforce-transformation-across-the-enterprise"
+    ],
+    "date_event": "2026-07-28",
+    "date_found": "2026-12-27",
+    "summary": "Lilly’s Chief People Officer said the company added governance controls as workforce adoption of AI tools expanded, addressing data and intellectual-property protection, organizational and employee safety, and responsible use."
+  },
+  {
+    "company_name": "Ema",
+    "HR_domain": "Governance",
+    "signal_type": "I",
+    "source_type": "company blog",
+    "source_urls": [
+      "https://www.ema.ai/blog/product-launch/ema-recruiter-is-warden-assured"
+    ],
+    "date_event": "2026-10-26",
+    "date_found": "2026-12-27",
+    "summary": "Ema subjected its AI candidate-scoring system to independent monthly Warden AI bias audits across seven protected-class categories and implemented human decision-making, immutable audit trails, PII redaction, and approval controls."
   }
 ]
