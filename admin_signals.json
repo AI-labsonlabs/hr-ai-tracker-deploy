@@ -6764,5 +6764,29 @@
     "date_event": "2026-12-27",
     "date_found": "2026-12-27",
     "summary": "An attributable HP executive hiring announcement sought a Director of AI to lead data scientists and machine-learning engineers building enterprise AI products. The stated remit included improving productivity for approximately 55,000 employees, streamlining hundreds of business processes, and overseeing agentic-AI governance. The announcement occurred in November, but the exact day was unavailable; the run date is used as the first-observed date."
+  },
+  {
+    "company_name": "Expedia Group",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "blog post",
+    "source_urls": [
+      "https://www.linkedin.com/business/talent/blog/talent-acquisition/ai-in-hiring"
+    ],
+    "date_event": "2026-07-22",
+    "date_found": "2026-12-28",
+    "summary": "Reported that LinkedIn Hiring Assistant reduced total time-to-hire by 30 days. The AI agent also supported an engineering search in Madrid that had been open for more than 80 days and resulted in two hires."
+  },
+  {
+    "company_name": "Expedia Group",
+    "HR_domain": "Recruiting",
+    "signal_type": "A",
+    "source_type": "news article",
+    "source_urls": [
+      "https://beformidable.com/p/expedia-vp-dani-monaghan-talks-ethical-ai-in-the-workplace"
+    ],
+    "date_event": "2026-05-28",
+    "date_found": "2026-12-28",
+    "summary": "Uses AI for hiring-manager intake, job descriptions, and competitive talent intelligence and was rolling out multilingual AI scheduling across operations in 70 countries. Humans retain final hiring decisions."
   }
 ]
