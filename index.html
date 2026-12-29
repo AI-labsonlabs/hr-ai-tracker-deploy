@@ -303,7 +303,9 @@ summary{cursor:pointer}
 .hiring h2{margin:0}
 .hiring p{margin-top:10px}
 .hiring .news{display:block;padding:15px 0}
-.hiring .news strong{font-size:1.16rem}
+.hiring .news strong{font-size:1.16rem;margin:0 0 5px}
+.hiring .news .meta{display:block}
+.hiring time{white-space:nowrap}
 .atGlance{margin:26px auto 32px}
 .atGlance h2{font-size:1.4rem;margin-bottom:12px}
 .compareRow{display:grid;grid-template-columns:7.25rem 1fr 1fr;gap:14px;align-items:start;padding:15px 0;border-top:1px solid var(--rule);font-size:.97rem;line-height:1.42}
@@ -800,14 +802,15 @@ const filtersHome=[
 ].sort(([,a],[,b])=>a.localeCompare(b,'en',{sensitivity:'base'}));
 let quick=leadFocus.key,frontLimit=5;
 const recentJobs=[...J].sort((a,b)=>b.date.localeCompare(a.date)||Number(!!b.posted)-Number(!!a.posted)||a.company.localeCompare(b.company));
-function jobDate(j){
-  return '<time datetime="'+H(j.date)+'">'+(j.posted?'Posted ':'Recorded ')+when(j.date)+'</time>';
+function jobDate(j,inline=false){
+  const label=j.posted?'Posted':'Recorded';
+  return '<time datetime="'+H(j.date)+'">'+(inline?label.toLowerCase():label)+' '+when(j.date)+'</time>';
 }
 function hiringPreview(){
   if(!recentJobs.length)return '';
   return '<section class="hiring"><div class="between"><h2>Hiring</h2><button class="link" data-go="jobs">All roles →</button></div>'+
     '<p class="small">Recent HR AI roles from the tracker.</p>'+
-    recentJobs.slice(0,3).map(j=>'<button class="news" data-job="'+H(j.company)+'"><span class="between"><span class="eyebrow">'+H(j.company)+'</span><span class="meta">'+jobDate(j)+'</span></span><strong>'+H(j.title)+'</strong></button>').join('')+'</section>';
+    recentJobs.slice(0,3).map(j=>'<button class="news" data-job="'+H(j.company)+'"><strong>'+H(j.title)+'</strong><span class="meta">@ '+H(j.company)+', '+jobDate(j,true)+'</span></button>').join('')+'</section>';
 }
 function home(){
   return '<div class="discovery"><button class="outline" data-act="search" aria-haspopup="dialog">'+icon('search',19)+'Search research<span aria-hidden="true" class="searchHint">Employers, technologies, and HR tasks</span></button>'+
