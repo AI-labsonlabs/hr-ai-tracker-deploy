@@ -675,7 +675,11 @@ let saved=new Set(),persistent=true;try{saved=new Set(JSON.parse(localStorage.ge
 function savedHeader(){$('#saved').innerHTML=icon('mark',19,saved.size>0)+'<span>Saved</span><em>'+saved.size+'</em>'}
 function bookmark(id){return '<button class="icon" data-save="'+id+'" aria-label="Save '+H(byId(id).company+' '+byId(id).workflow)+'" aria-pressed="'+saved.has(id)+'">'+icon('mark',20,saved.has(id))+'</button>'}
 function save(id){if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('tracker.saved.v1',JSON.stringify([...saved]))}catch(e){persistent=false}savedHeader();document.querySelectorAll('[data-save="'+id+'"]').forEach(b=>{b.innerHTML=icon('mark',20,saved.has(id));b.setAttribute('aria-pressed',saved.has(id))});if(page==='saved')list()}
-function entry(c,view){return '<div class="entry">'+nameplate(c.company)+'<div class="content"><button class="title" data-case="'+c.id+'">'+H(displayName(c.company))+' · '+H(c.title)+'</button><p>'+productText(c)+'</p>'+(view==='home'?'':'<div class="tags">'+stage(c)+'<span class="meta">'+H(directory.areasFor(c).join(' · '))+'</span></div>')+'</div>'+bookmark(c.id)+'</div>'}
+function entry(c,view){
+  const onHome=view==='home';
+  const tools=onHome?'<strong>Technology:</strong> '+H(products(c).join(' · ')||'Not specified'):productText(c);
+  return '<div class="entry">'+nameplate(c.company)+'<div class="content"><button class="title" data-case="'+c.id+'">'+H(displayName(c.company))+' · '+H(c.title)+'</button><p>'+tools+'</p>'+(onHome?'':'<div class="tags">'+stage(c)+'<span class="meta">'+H(directory.areasFor(c).join(' · '))+'</span></div>')+'</div>'+bookmark(c.id)+'</div>';
+}
 const current=B[0];
 const reviewThrough=C.map(c=>c.reviewed_at).sort().at(-1);
 const linkedBriefs=rows=>B.filter(b=>b.sections.some(s=>rows.some(c=>c.id===s.case)));
