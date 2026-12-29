@@ -100,7 +100,7 @@ td:last-child .barCount i{background:#16806e}
 .noCase{font-size:.86rem;color:var(--dim)}
 @media(max-width:850px){.sectorControls{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:10px}.industryMatrix td,.industryMatrix th{padding:10px;font-size:.93rem}}
 @media(max-width:580px){.crosslink{display:block;margin:0 0 15px}.industryMatrix td,.industryMatrix th{padding:10px 6px;font-size:.84rem;line-height:1.35}.industryMatrix small,.noCase{font-size:.78rem}.sectorControls select{font-size:.87rem;padding-left:7px}.barCount{gap:5px}.sectorControls{padding:10px;gap:8px}.barCount i{max-width:65%}}
-.sectiontitle{flex-wrap:wrap;gap:8px}.taskBar{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:15px;padding:19px 21px;background:var(--light);border:1px solid #e1dbfa;border-radius:14px}
+.sectiontitle{flex-wrap:wrap;gap:8px}.taskBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:19px 21px;background:var(--light);border:1px solid #e1dbfa;border-radius:14px}
 .taskPick{font-size:.91rem;font-weight:650;min-width:0}
 .taskPick select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis;font-weight:450;font-size:1rem}
 .taskBrief{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;margin:26px 0;align-items:center}
@@ -116,7 +116,6 @@ td:last-child .barCount i{background:#16806e}
 .taskExample p.small{font-size:.93rem;color:var(--dim)}
 .taskExample .link{margin:0}
 .taskExample .links{gap:18px}
-@media(max-width:900px){.taskBar{grid-template-columns:repeat(2,minmax(0,1fr))}.taskPick:first-child{grid-column:1/-1}}
 @media(max-width:740px){.taskBrief{grid-template-columns:1fr;gap:14px;margin:18px 0}.taskBar{padding:13px;gap:10px}.taskPick select{font-size:.91rem;padding-left:9px}.switcher button{font-size:.86rem;padding:8px 10px}.taskExample .links{gap:12px}}
 @media(max-width:520px){.taskBar{grid-template-columns:minmax(0,1fr)}.switcher{flex-wrap:wrap}}
 .dispatch{grid-template-columns:1fr 1.04fr;gap:5%;padding:42px 0}
@@ -345,6 +344,54 @@ summary{cursor:pointer}
 .caseRelated dt:not(:first-child){margin-top:8px;padding-top:10px;border-top:1px solid var(--rule)}
 .caseRecord h3{font-size:1.22rem}
 .caseSources{column-gap:14px}
+}
+/* Task directory */
+.taskIntro.top{padding:32px 0 12px}
+.taskIntro.top h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 8px}
+.taskIntro .eyebrow{margin-bottom:8px}
+.taskIntro .link{min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.taskIntro .switcher{margin:0}
+.taskIntro .between{flex-wrap:wrap;gap:10px}
+.taskDirectory{padding:4px 0 36px}
+.taskDirectory svg{display:block;flex-shrink:0}
+.taskDirectory .searchbox{display:flex;align-items:center;min-height:54px;background:white;padding:0 14px;gap:12px;border-radius:12px;color:var(--purple);width:100%;max-width:none}
+.taskDirectory input{flex:1;font-size:1.04rem;height:48px}
+.taskDirectory kbd{border:1px solid var(--rule);font:14px/22px monospace;color:var(--dim);text-align:center;width:24px;border-radius:5px}
+.taskDirectory .searchbox button{padding:9px}
+.taskDirectory [hidden]{display:none}
+.taskHeading,.taskAreaTop,.taskResult,.taskHeading .link,.taskHints{display:flex;align-items:center;gap:10px}
+.taskHeading,.taskAreaTop,.taskResult{justify-content:space-between}
+.taskHeading{flex-wrap:wrap;margin:23px 0 12px}
+.taskHeading h2{font-size:1.35rem;letter-spacing:-.025em}
+.taskHeading .link{min-height:38px;gap:5px}
+.taskGrid,.taskSections,.taskResults{display:grid;gap:13px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.taskArea{padding:16px 17px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:13px;background:white;gap:4px;overflow-wrap:anywhere}
+.taskAreaTop{color:var(--purple);width:100%;margin-bottom:7px}
+.taskAreaTop svg+svg{color:#77748b}
+.taskArea strong{font-size:1.07rem;letter-spacing:-.022em;line-height:1.25}
+.taskArea small{font-size:.89rem;color:var(--dim);line-height:1.35}
+.taskArea:is(:hover,:focus-visible){border-color:#a396df;box-shadow:0 3px 9px #3729770a;background:#faf9ff;color:var(--purple)}
+.taskSections{gap:26px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.taskSections h3{margin-bottom:9px;color:var(--purple);font-size:1.08rem}
+.taskResult{font-size:1rem;color:var(--ink);text-decoration:none;line-height:1.4;min-height:54px;border-bottom:1px solid var(--rule);padding:12px 5px;width:100%;overflow-wrap:anywhere}
+.taskResult:is(:hover,:focus-visible){color:var(--purple);background:var(--light)}
+.taskResult svg,.taskResult small b{color:var(--purple)}
+.taskResult small{color:var(--dim);font-size:.85rem;display:block;margin-top:4px}
+.taskResults{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.taskNoHits{padding:24px;border-radius:12px;background:var(--light)}
+.taskNoHits p{margin-top:6px;color:var(--dim)}
+.taskHints{margin-top:12px;flex-wrap:wrap}
+@media(max-width:1040px){.taskGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.taskSections{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:790px){.taskGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.taskResults{grid-template-columns:1fr}.taskDirectory kbd{display:none}}
+@media(max-width:610px){
+ .taskIntro.top{padding:22px 0 10px}.taskIntro.top h1{font-size:1.8rem}
+ .taskHeading{margin:16px 0 10px;gap:6px}.taskHeading h2{font-size:1.15rem}
+ .taskGrid{gap:9px}.taskArea{padding:12px 10px;gap:0;min-height:95px}
+ .taskArea strong{font-size:.95rem}.taskArea small{display:none}.taskAreaTop{margin-bottom:10px}
+ .taskSections{grid-template-columns:1fr}
+ .taskResult{min-height:49px;font-size:.96rem}
+ .taskDirectory .searchbox{padding:0 9px;gap:7px;min-height:49px}
+ .taskDirectory input{font-size:1rem}
 }
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
@@ -1083,9 +1130,205 @@ function taskLinks(rows,members=null){
     return '<button class="chip" data-guide="'+key+'" data-anchor="'+H(anchor.id)+'">'+H(g.title)+'</button>';
   }).join('');
 }
+// Add guide IDs to every relevant area. Search and All tasks always use the complete guide catalog.
+const taskBrowser=(()=>{
+  const areas=[
+    ["Benefits", "Enrollment, coverage, and claims", [["Choosing a plan", ["benefits", "new-hire-benefits", "benefit-design"]], ["Enrollment and dependents", ["enrollment-submit", "dependent-records", "benefit-deductions"]], ["Using benefits", ["benefits-questions", "benefit-claims", "employee-assistance"]]]],
+    ["Compensation", "Pay equity, bonuses, and stock awards", [["Setting pay", ["pay", "salary-benchmarks", "starting-pay", "local-pay", "pay-equity"]], ["Pay reviews and promotions", ["pay-cycle", "merit-increases", "raise-review", "pay-history", "pay-dates"]], ["Incentives and equity", ["bonus-planning", "incentive-scores", "commission-statements", "commission-review", "stock-awards", "grant-documents", "equity-records"]], ["Explaining pay", ["pay-communication", "candidate-pay"]]]],
+    ["Contractors", "Sourcing, verification, and billing", [["Hiring and classification", ["contractor-sourcing", "contractor-screening", "contractor-status", "temporary-shifts"]], ["Onboarding and identity", ["contractor-onboarding", "contractor-identity", "contractor-documents", "identity-review"]], ["Rates, hours, and invoices", ["contractor-billing", "contractor-rates", "external-records", "agency-hours"]]]],
+    ["Employee engagement", "Surveys, recognition, and communications", [["Listening to employees", ["listening", "pulse-checks", "survey-actions", "staff-interviews"]], ["Recognition", ["recognition", "peer-awards", "recognition-retention", "safe-recognition"]], ["Communications and translation", ["communications", "message-reach", "meeting-translation", "translated-news", "translated-support"]]]],
+    ["Employee relations", "Accommodations, concerns, and investigations", [["Raising a concern", ["workplace-concerns", "concern-records", "misconduct-intake", "concern-followup"]], ["Managing a case", ["investigation-records", "manager-cases", "case-messages", "expense-conduct", "conduct-alerts"]], ["Workplace support", ["accommodations", "customer-harassment", "improvement-plans", "rating-disputes"]]]],
+    ["HR records & support", "HR help, employee data, and job changes", [["Employee service", ["hr-help", "case-support", "hr-research", "workflow-setup", "hr-knowledge", "employment-letters"]], ["Employee records", ["records", "record-changes", "personnel-documents", "paper-records", "duplicate-workers", "record-audits", "profile-updates", "import-records", "credential-files"]], ["Job changes and departures", ["reporting-lines", "promotion-records", "transfer-records", "offboarding", "pay-records"]]]],
+    ["Learning & coaching", "Training, mentoring, and practice", [["Courses and learning materials", ["learning", "create-training", "learning-paths", "training-translation", "course-admin", "new-hire-training"]], ["Mentoring and development", ["mentors", "mentor-agenda", "mentor-progress", "development-plan", "workplace-coach", "coaching-followup", "coaching-needs"]], ["Practice and coaching", ["coaching", "sales-practice", "support-practice", "performance-conversations", "call-coaching", "live-coaching", "new-hire-practice", "agent-scores"]]]],
+    ["Onboarding", "New hire forms, setup, and check-ins", [["Before the first day", ["onboarding-documents", "new-hire-records", "new-hire-setup", "contract-records", "starter-checks", "credential-files"]], ["The first few months", ["onboarding-questions", "new-hire-checkins", "new-hire-practice", "new-hire-benefits", "new-hire-training", "probation-checks", "onboarding-buddy", "new-lifting"]]]],
+    ["Payroll", "Paychecks, tax forms, and corrections", [["Preparing payroll", ["payroll-review", "payroll-entries", "payroll-inputs", "payroll-sync", "benefit-deductions", "payroll-compare", "payroll-transfers", "paper-payroll", "commission-review"]], ["Payments and corrections", ["direct-deposit", "retro-pay", "off-cycle", "excess-pay", "early-wages", "pay-dates", "withholding-orders", "leave-pay"]], ["Documents and questions", ["payslips", "tax-forms", "employment-letters", "payroll-documents", "payroll-handoff"]]]],
+    ["People analytics", "Turnover, workload, and staffing forecasts", [["Workforce trends", ["workforce-questions", "departures", "retention-risk", "workforce-changes", "turnover-patterns", "recognition-retention", "promotion-trends"]], ["Collaboration and workload", ["collaboration-networks", "meeting-coverage", "work-patterns", "overtime"]], ["Planning and forecasting", ["staffing", "position-planning", "project-capacity", "location-demand", "nurse-demand"]]]],
+    ["Performance & feedback", "Goals, one-on-ones, and reviews", [["Goals and feedback", ["goal-setting", "manager-drafts", "multi-rater", "improvement-plans", "performance-conversations"]], ["One-on-ones", ["one-on-ones", "meeting-prep", "meeting-notes", "meeting-coach", "meeting-coverage", "schedule-checkins"]], ["Reviews and ratings", ["performance-reviews", "calibration", "self-reviews", "rating-evidence", "rating-disputes", "revise-review", "incentive-scores"]], ["Promotions", ["promotion-advice", "promotion-assessment", "merit-increases", "raise-review", "promotion-records", "promotion-trends"]]]],
+    ["Recruiting", "Applications, interviews, and offers", [["Attracting candidates", ["sourcing", "outreach", "job-descriptions", "candidate-questions"]], ["Screening and identity", ["applications", "application-fraud", "candidate-identity", "contractor-screening"]], ["Interviews", ["interviews", "scheduling", "interview-notes", "interview-questions", "interview-evidence", "interviewer-training", "interview-patterns"]], ["Skills and assessments", ["coding", "candidate-answers", "assessment-integrity", "ai-coding"]], ["Offers and pay", ["candidate-pay", "offer-documents"]]]],
+    ["Scheduling & attendance", "Shift coverage, time clocks, and overtime", [["Workforce planning", ["staffing", "nursing", "restaurant-staffing", "home-visits", "location-demand", "nurse-demand"]], ["Managing shifts", ["shift-planning", "clinical-scheduling", "open-shifts", "temporary-shifts", "shift-trades", "attendance-alerts"]], ["Time and attendance", ["clock-in", "time-entries", "overtime", "time-corrections", "offline-clock", "time-followup", "agency-hours"]]]],
+    ["Talent & promotions", "Internal moves, skills, and succession", [["Internal opportunities", ["mobility", "projects", "transfer-planning", "transfer-records", "mentors"]], ["Skills and career growth", ["skills", "role-skills", "development-plan", "leadership-assessments"]], ["Promotions", ["promotion-advice", "promotion-assessment", "promotion-records", "merit-increases", "raise-review", "promotion-trends"]], ["Succession planning", ["succession", "succession-records"]]]],
+    ["Time off & leave", "Balances, parental leave, and return to work", [["Time off", ["time-off", "leave-request", "leave-approvals", "leave-cancellation", "leave-balance"]], ["Extended leave", ["leave-pay", "leave-files", "leave-planning", "return-leave", "family-leave"]], ["Sick leave and accommodations", ["leave-records", "accommodations", "medical-documents"]]]],
+    ["Workplace safety", "Fatigue, injury prevention, and incidents", [["Health and ergonomics", ["posture-video", "handling-video", "handling-equipment", "movement-sensor", "new-lifting", "desk-check"]], ["Incidents and prevention", ["driver-coaching", "customer-harassment", "video-review", "floor-traffic", "safety-gear", "safe-recognition"]], ["Fatigue", ["fatigue-alert", "fatigue-duty", "fatigue-report"]]]]
+  ];
+  const aliases={
+  "time-off": "pto vacation holiday paid time off leave balance absence",
+  "leave-balance": "pto vacation leave balance holiday paid time off",
+  "leave-request": "pto vacation holiday paid time off",
+  "leave-cancellation": "pto vacation holiday paid time off",
+  "leave-approvals": "pto vacation paid time off",
+  "family-leave": "family leave maternity paternity baby fmla",
+  "leave-files": "family leave fmla",
+  "leave-pay": "family leave loa",
+  "leave-planning": "return to work loa",
+  "return-leave": "return to work loa",
+  "improvement-plans": "pip",
+  "pay-equity": "pay equity equal pay gender pay gap",
+  "incentive-scores": "merit pay",
+  "merit-increases": "salary increase merit pay pay raise",
+  "raise-review": "salary increase merit pay pay raise",
+  "pay": "salary pay",
+  "multi-rater": "360 feedback",
+  "departures": "attrition retention",
+  "retention-risk": "attrition retention turnover flight risk",
+  "offboarding": "offboarding termination exit",
+  "payslips": "payslip pay stub paycheck",
+  "mobility": "internal mobility talent marketplace",
+  "accommodations": "disability ada",
+  "hr-help": "hr help desk chatbot self service",
+  "shift-trades": "swap shifts"
+};
+  const icons=[
+'M20 5a5.5 5.5 0 0 0-8 0 5.5 5.5 0 0 0-8 8l8 8 8-8a5.5 5.5 0 0 0 0-8ZM9 12h6m-3-3v6',
+'M3 7h18v12H3zM4 7l13-4 1 4M21 11h-6a2 2 0 0 0 0 4h6',
+'M3 7h18v13H3zM8 7V4h8v3M3 11l9 3 9-3M12 12v4',
+'M4 4h16a1 1 0 0 1 1 1v11H9l-6 5V5a1 1 0 0 1 1-1ZM7 10q5 7 10 0',
+'M8 4a3 3 0 1 0 .01 6A3 3 0 0 0 8 4ZM2 20v-2a6 5 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m1 4q5 0 5 6',
+'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4',
+'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+'M8 4a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 8 4ZM2 20a6 6 0 0 1 12 0m2-10h6m-3-3v6',
+'M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 7h6m-6 4h2m4 0h.1M9 15h2m4 0h.1',
+'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+'M20 11a9 9 0 1 1-7-8m3 9a4 4 0 1 1-4-4m0 4 8-8m-3 3V3m0 4h4',
+'M10 3a7.5 7.5 0 1 0 .01 15A7.5 7.5 0 0 0 10 3Zm6 13 5 5M10 7a2 2 0 1 0 .01 4A2 2 0 0 0 10 7ZM6 16q4-7 8 0',
+'M4 5h16v15H4zM8 3v4m8-4v4M4 10h16M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1',
+'M3 18l7-7 4 4 7-9m-7 0h7v7',
+'M12 7a5 5 0 1 0 .01 10A5 5 0 0 0 12 7ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6'
+];
+  const svg=(path,size=22)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  const arrow=svg('m9 5 7 7-7 7',16),back=svg('m14 5-7 7 7 7',16);
+  const normalize=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
+  const slug=name=>normalize(name).replaceAll(' ','-');
+  const alpha=(a,b)=>G[a].title.localeCompare(G[b].title,'en');
+  const ids=Object.keys(G).sort(alpha);
+  const paths=new Map(ids.map(id=>[id,[]]));
+  for(const [area,,sections] of areas){
+    for(const [heading,keys] of sections){
+      for(const key of keys)paths.get(key)?.push({area,heading});
+    }
+  }
+  let index;
+  function buildIndex(){
+    return ids.map(id=>{
+      const path=paths.get(id),title=normalize(G[id].title);
+      const extra=[aliases[id]];
+      for(const {area,heading} of path){
+        if(area==='Time off & leave')extra.push('leave');
+        if(area==='HR records & support')extra.push('hris');
+        if(area==='Recruiting')extra.push('hiring recruitment talent acquisition');
+        if(area==='Onboarding')extra.push('new hire');
+        if(area==='Compensation')extra.push('salary');
+        if(heading==='One-on-ones')extra.push('one on one');
+      }
+      const terms=normalize([title,...extra].join(' '));
+      const topic=normalize([terms,...path.map(p=>p.area.split(' & ')[0]+' '+p.heading.split(' and ')[0])].join(' '));
+      const tools=taskOptions(id).map(t=>({id:t.id,name:t.name,terms:normalize(t.name)}));
+      return {id,title,terms,topic,tools};
+    });
+  }
+  function find(input){
+    const raw=normalize(input);
+    if(!raw)return [];
+    const equivalents={'1 1':'one on one','1 on 1':'one on one',raises:'pay raise',raise:'pay raise','pay equity':'pay fairness',promotions:'promotion'};
+    const query=Object.hasOwn(equivalents,raw)?equivalents[raw]:raw;
+    const words=query.split(' ');
+    function matches(text){
+      if(query==='one on one')return text.includes(query);
+      const tokens=text.split(' ');
+      return words.every(w=>tokens.some(t=>query==='pip'?t===w:t.startsWith(w)));
+    }
+    index??=buildIndex();
+    const results=[];
+    for(const row of index){
+      let score=0,tool;
+      if(row.title===query)score=7;
+      else if(row.title.startsWith(query))score=6;
+      else if(matches(row.title))score=5;
+      else if(matches(row.terms))score=4;
+      else if(matches(row.topic))score=3;
+      else if((tool=row.tools.find(t=>matches(t.terms))))score=2;
+      else if((tool=row.tools.find(t=>matches(t.terms+' '+row.topic))))score=1;
+      if(score)results.push({id:row.id,score,tool});
+    }
+    return results.sort((a,b)=>b.score-a.score||alpha(a.id,b.id));
+  }
+  function item(id,detail=false,tool){
+    const area=paths.get(id)[0]?.area;
+    const caption=detail?[tool&&'<b>'+H(tool.name)+'</b>',H(area)].filter(Boolean).join(' · '):'';
+    return '<button class="taskResult" data-guide="'+H(id)+'" data-anchor="'+H(tool?.id)+'"><span>'+H(G[id].title)+
+      (caption?'<small>'+caption+'</small>':'')+'</span>'+arrow+'</button>';
+  }
+  function render(){
+    const root=$('#taskBrowser'),search=$('#taskSearch');
+    const input=search.value.trim(),key=root.dataset.topic;
+    const area=areas.find(([name])=>slug(name)===key);
+    $('#taskClear').hidden=!search.value;
+    root.querySelector('kbd').hidden=!!search.value;
+    let heading,body,action='<button class="link" data-topic="">'+back+'All areas</button>';
+    if(input){
+      const results=find(input);
+      heading=numberOf(results.length,'matching task');
+      body=results.length?'<div class="taskResults">'+results.map(r=>item(r.id,true,r.tool)).join('')+'</div>':
+        '<div class="taskNoHits"><h3>Try a shorter phrase or a tool name</h3><p>Search across all HR areas with a term like one of these.</p><div class="taskHints">'+
+        ['PTO','Interviews','Promotions','Workday'].map(s=>'<button class="chip" data-example-query="'+s+'">'+s+'</button>').join('')+'</div></div>';
+    }else if(key==='all'){
+      heading='All tasks';
+      body='<div class="taskResults">'+ids.map(id=>item(id,true)).join('')+'</div>';
+    }else if(area){
+      heading=area[0];
+      body='<div class="taskSections">'+area[2].map(([head,keys])=>{
+        const available=keys.filter(id=>paths.has(id)).sort(alpha);
+        return available.length?'<section><h3>'+H(head)+'</h3>'+available.map(id=>item(id)).join('')+'</section>':'';
+      }).join('')+'</div>';
+    }else{
+      heading='Browse by HR area';
+      action='<button class="link" data-topic="all">All tasks '+arrow+'</button>';
+      body='<div class="taskGrid">'+areas.map(([name,hint],i)=>'<button class="taskArea" data-topic="'+slug(name)+'"><span class="taskAreaTop">'+svg(icons[i],23)+arrow+'</span><strong>'+H(name)+'</strong><small>'+H(hint)+'</small></button>').join('')+'</div>';
+    }
+    $('#taskPane').innerHTML='<div class="taskHeading"><h2>'+H(heading)+'</h2>'+action+'</div>'+body;
+    announce('taskNotice',heading);
+  }
+  function pageHTML(topic){
+    return '<div class="top taskIntro"><h1>Compare tools by HR task</h1>'+compareTabs()+'</div>'+
+      '<section class="taskDirectory" id="taskBrowser" data-topic="'+H(topic)+'" aria-label="HR task directory">'+
+      '<div class="searchbox" role="search">'+icon('search',21)+'<input id="taskSearch" autocomplete="off" aria-label="Search all tasks or tools" placeholder="Search tasks or tools" aria-keyshortcuts="/">'+
+      '<kbd aria-hidden="true">/</kbd><button hidden id="taskClear" aria-label="Clear search">'+icon('close')+'</button></div>'+
+      '<div id="taskNotice" role="status" class="srOnly"></div><div id="taskPane"></div></section>';
+  }
+  function mount(){
+    const search=$('#taskSearch');
+    if(innerWidth>610)search.placeholder='Search tasks or tools, like PTO, interviews, or Workday';
+    search.oninput=render;
+    $('#taskBrowser').onclick=e=>{
+      const b=e.target.closest('button');
+      if(!b)return;
+      if(b.id==='taskClear'||b.dataset.exampleQuery){
+        search.value=b.dataset.exampleQuery||'';
+        render();
+        search.focus();
+      }
+    };
+    render();
+  }
+  document.addEventListener('keydown',e=>{
+    const search=$('#taskSearch');
+    if(!search||modal.open||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+    if(e.key==='/'&&!e.target.matches('input,select,textarea')){
+      e.preventDefault();search.focus();search.select();
+    }else if(e.key==='Escape'){
+      if(search.value)$('#taskClear').click();
+      else if($('#taskBrowser').dataset.topic)$('#taskPane [data-topic=""]')?.click();
+      else search.blur();
+    }else if(e.key==='Enter'&&e.target===search&&search.value.trim()){
+      e.preventDefault();$('#taskPane .taskResult')?.focus();
+    }
+  });
+  return {pageHTML,mount,render};
+})();
 function taskCompare(query){
   const params=new URLSearchParams(query);
-  const key=Object.hasOwn(G,params.get('task'))?params.get('task'):'hr-help';
+  const key=params.get('task');
+  if(!Object.hasOwn(G,key))return taskBrowser.pageHTML(params.get('area')||'');
   const guide=G[key], {options,local}=directory.taskSet(guide);
   // Preserve older bookmarks pointing at a local implementation.
   const resolve=id=>options.find(t=>t.id===id||t.aliases.includes(id));
@@ -1095,7 +1338,6 @@ function taskCompare(query){
   const pair=[left,right];
   const cases=options.flatMap(t=>t.rows);
   const option=(id,label,active)=>'<option value="'+H(id)+'"'+(active?' selected':'')+'>'+H(label)+'</option>';
-  const picker='<label class="taskPick">I want to<select id="taskPick">'+Object.entries(G).map(([id,g])=>option(id,g.title,key===id)).join('')+'</select></label>';
   const controls=pair.map((t,i)=>'<label class="taskPick">'+(i?'Second tool':'First tool')+'<select id="toolPick'+i+'">'+options.map(item=>option(item.id,taskLabel(item),item===t)).join('')+'</select></label>').join('');
   const cards=pair.map(t=>{
     const summary=t.builds.size===t.rows.length?'Used to build HR tools':t.builds.size?'Product and custom builds':T[t.id].kind==='vendor'?'Vendor named in source':'Product example';
@@ -1114,8 +1356,9 @@ function taskCompare(query){
   const other=local.length?'<details class="card space"><summary>Other employer examples ('+local.length+')</summary>'+
     '<p>These cases describe internal tools without a confirmed external builder. Open a case to review the evidence.</p><div class="links">'+
     local.map(c=>'<button class="chip" data-case="'+H(c.id)+'">'+H(displayName(c.company))+' · '+H(techName(guide.examples[c.id]))+'</button>').join('')+'</div></details>':'';
-  return pageIntro('Technology comparison','Compare tools by HR task','Choose a task to see how employers use different tools to get it done. Each case shows how people use the tool and what the source establishes about AI.')+
-    compareTabs()+'<div class="taskBar">'+picker+controls+'</div>'+
+  return '<div class="top taskIntro"><div class="eyebrow">Compare tools by HR task</div><h1>'+H(guide.title)+'</h1>'+
+    '<div class="between">'+compareTabs()+'<button class="link" data-change-task>Change task</button></div></div>'+
+    '<div class="taskBar" data-task-key="'+H(key)+'">'+controls+'</div>'+
     '<div class="taskBrief"><div><h2>'+numberOf(options.length,'tool')+' across '+numberOf(unique(cases.map(c=>c.company)).length,'employer')+' in this guide</h2><p>'+H(guide.tip)+'</p></div>'+
     '<div><b>Ask your team</b><p>'+H(guide.prompt)+'</p></div></div>'+
     '<div class="compare taskCards" aria-live="polite">'+cards+'</div>'+
@@ -1327,7 +1570,7 @@ function pageUsage(page,employer,params){
     items.push('Loads:'+(w<768?'Mobile':w<1024?'Tablet':'Desktop'));
   }
   if(page==='profile'&&Object.hasOwn(R,employer)&&names.includes(employer))items.push('Employer:'+employer);
-  if(page==='tasks')items.push('Task:'+(Object.hasOwn(G,params.get('task'))?params.get('task'):'hr-help'));
+  if(page==='tasks'&&Object.hasOwn(G,params.get('task')))items.push('Task:'+params.get('task'));
   countUsage(...items);
 }
 document.addEventListener('click',e=>{
@@ -1440,6 +1683,7 @@ function go(p,query='',domain='',returnToList=false){
   const reading=['brief','archive','updates'].includes(p),profile=p==='profile';
   if(modal.open)modal.close();page=p==='live'?'cases':p;limit=18;quick=leadFocus.key;frontLimit=5;$('nav').innerHTML=Object.entries(nav).map(([k,v])=>'<button data-go="'+k+'" '+((page===k||(profile&&k==='companies')||(reading&&k==='home')||(['tasks','industries'].includes(page)&&k==='compare'))?'class="on" aria-current="page"':'')+'>'+v+'</button>').join('');
 main.innerHTML=profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs','Each issue follows a question through employer examples and the original sources. Dates refer to publication on this site.')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():browse();
+if(page==='tasks'&&$('#taskBrowser'))taskBrowser.mount();
 if(page==='updates'){
   const kind=params.get('kind');
   $('#status').value=['platform','named'].includes(kind)?'unclear':Object.hasOwn(evidenceLabels,kind)?kind:'';
@@ -1457,7 +1701,7 @@ document.title=(profile?(Object.hasOwn(R,employer)?displayName(U[employer]||empl
   }
 }
 // Store transient list state on this history entry only. Never include request forms.
-const browseFields=['q','industry','domain','status','area','techType','linked','level','homeSearch'];
+const browseFields=['taskSearch','q','industry','domain','status','area','techType','linked','level','homeSearch'];
 let previousControl,actionControl;
 function rememberPage(){
   const el=modal.open?previousControl:(actionControl||document.activeElement);
@@ -1478,8 +1722,12 @@ function restorePage(state){
   if(view?.peers?.every(n=>names.includes(n)))peers=view.peers;
   go(state?.p||initial(),state?.q??startSearch(),state?.d,state?.returnToList);
   if(!view){focusTitle();return}
+  restoreView(view);
+}
+function restoreView(view){
   limit=view.limit;
   for(const [key,value] of Object.entries(view.fields))if(browseFields.includes(key)&&$('#'+key))$('#'+key).value=value;
+  if($('#taskBrowser'))taskBrowser.render();
   if($('#filtersToggle'))$('#filtersToggle').setAttribute('aria-expanded',view.expanded);
   if($('#results')){
     main.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===getval('level')));
@@ -1495,10 +1743,23 @@ function restorePage(state){
   if(el?.getClientRects().length)el.focus({preventScroll:true});else focusTitle();
   window.scrollTo(0,view.y);
 }
-function route(p,q='',d=''){const returnToList=page==='companies'&&p==='profile';rememberPage();go(p,q,d,returnToList);focusTitle();let hash=(['tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?'?tool='+encodeURIComponent(q):'')+'#'+page;try{
-  if(location.search+location.hash!==hash)history.pushState({p,q,d,returnToList},'',location.pathname+hash);
-  else history.replaceState({p,q,d,returnToList},'',location.pathname+hash);
-}catch{}}
+function route(p,q='',d=''){
+  const returnToList=page==='companies'&&p==='profile';
+  rememberPage();
+  const next={p,q,d,returnToList};
+  // Keep the directory view on comparison history entries, never in shared URLs.
+  if(page==='tasks'&&p==='tasks'&&new URLSearchParams(q).has('task')){
+    const current=history.state;
+    next.taskOrigin=$('#taskBrowser')?{q:current?.q||'',view:current?.view}:current?.taskOrigin;
+  }
+  go(p,q,d,returnToList);
+  focusTitle();
+  const hash=(['tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?'?tool='+encodeURIComponent(q):'')+'#'+page;
+  try{
+    if(location.search+location.hash!==hash)history.pushState(next,'',location.pathname+hash);
+    else history.replaceState(next,'',location.pathname+hash);
+  }catch{}
+}
 function startSearch(){return ['brief','updates','tasks','profile'].includes(initial())?location.search.slice(1):new URLSearchParams(location.search).get('tool')||''}
 function initial(){let k=location.hash.slice(1);return [...Object.keys(nav),'saved','method','industries','tasks','brief','archive','updates','profile'].includes(k)?k:'home'}
 window.addEventListener('popstate',ev=>restorePage(ev.state));
@@ -1509,17 +1770,14 @@ modal.addEventListener('close',()=>{document.body.classList.remove('noscroll');t
 modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 document.addEventListener('input',e=>{if(e.target.id==='allq')suggest();if(e.target.id==='homeSearch'){frontLimit=5;front()}if(e.target.id==='q'){limit=18;list();if(page==='tech'){let q=e.target.value;try{history.replaceState({p:'tech',q},'',location.pathname+(q?'?tool='+encodeURIComponent(q):'')+'#tech')}catch{}}}});
 document.addEventListener('change',e=>{
-  if(page==='tasks'&&['taskPick','toolPick0','toolPick1'].includes(e.target.id)){
+  if(page==='tasks'&&['toolPick0','toolPick1'].includes(e.target.id)){
     const id=e.target.id,y=window.scrollY;
-    if(id==='taskPick')showTask(e.target.value);
-    else {
-      const tools=[getval('toolPick0'),getval('toolPick1')];
-      if(tools[0]===tools[1]){
-        const changed=id==='toolPick0'?0:1;
-        tools[1-changed]=Array.from(e.target.options).find(o=>o.defaultSelected).value;
-      }
-      showTask(getval('taskPick'),...tools);
+    const tools=[getval('toolPick0'),getval('toolPick1')];
+    if(tools[0]===tools[1]){
+      const changed=id==='toolPick0'?0:1;
+      tools[1-changed]=Array.from(e.target.options).find(o=>o.defaultSelected).value;
     }
+    showTask($('.taskBar').dataset.taskKey,...tools);
     $('#'+id).focus({preventScroll:true});
     window.scrollTo(0,y);
     return;
@@ -1546,6 +1804,20 @@ else if(x.flow!==undefined){
   document.querySelectorAll('#flowBody .flowPanel').forEach((panel,i)=>panel.toggleAttribute('inert',i!==Number(x.flow)));
 }
 
+else if(x.topic!==undefined){
+  const prev=$('#taskBrowser').dataset.topic;
+  route('tasks',x.topic?'area='+x.topic:'');
+  if(!x.topic){
+    const tile=Array.from(main.querySelectorAll('[data-topic]')).find(el=>el.dataset.topic===prev);
+    (tile||$('#taskSearch')).focus();
+  }
+}
+else if(x.changeTask!==undefined){
+  const origin=history.state?.taskOrigin;
+  route('tasks',origin?.q||'');
+  if(origin?.view)restoreView(origin.view);
+  else $('#taskSearch').focus();
+}
 else if(x.issue)route('brief','issue='+x.issue);
 else if(x.review)route('updates','issue='+x.review+(x.kind?'&kind='+x.kind:''));
 else if(x.guide)showTask(x.guide,x.anchor,x.second);else if(x.sector!==undefined)openSector(+x.sector,x.row);else if(x.level){$('#level').value=x.level;document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===x.level));limit=18;list()}
