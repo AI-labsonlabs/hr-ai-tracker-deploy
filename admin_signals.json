@@ -6788,5 +6788,41 @@
     "date_event": "2026-05-28",
     "date_found": "2026-12-28",
     "summary": "Uses AI for hiring-manager intake, job descriptions, and competitive talent intelligence and was rolling out multilingual AI scheduling across operations in 70 countries. Humans retain final hiring decisions."
+  },
+  {
+    "company_name": "FIS",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "news article",
+    "source_urls": [
+      "https://itwire.com/business-it-news/data/workdays-laila-almounaier-says-workers-have-become-human-apis-as-fis-goes-all-in-on-sana-for-55-000-staff"
+    ],
+    "date_event": "2026-10-17",
+    "date_found": "2026-12-29",
+    "summary": "FIS began rolling out Workday Sana’s agentic HR platform to all employees. Its first deployed use case is a self-service agent for transactions such as address changes and skills updates, with coaching and performance agents planned."
+  },
+  {
+    "company_name": "FedEx",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "SEC filing",
+    "source_urls": [
+      "https://s21.q4cdn.com/665674268/files/doc_financials/2026/ar/v2/FedEx-Corp-FY26-Annual-Report.pdf#page=22"
+    ],
+    "date_event": "2026-07-20",
+    "date_found": "2026-12-29",
+    "summary": "FedEx launched an enterprise-wide AI Literacy Program for all team members to build the knowledge, confidence, and capability required to use AI responsibly and effectively."
+  },
+  {
+    "company_name": "Fifth Third Bancorp",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "SEC filing",
+    "source_urls": [
+      "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000035527/84ea20b3-4388-4186-9e15-1bf8b9138bf3.pdf#page=4"
+    ],
+    "date_event": "2026-02-24",
+    "date_found": "2026-12-29",
+    "summary": "Fifth Third Bancorp disclosed that it launched generative-AI training in 2025 as part of its employee-development offerings."
   }
 ]
