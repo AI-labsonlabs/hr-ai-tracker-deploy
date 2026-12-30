@@ -393,6 +393,65 @@ summary{cursor:pointer}
  .taskDirectory .searchbox{padding:0 9px;gap:7px;min-height:49px}
  .taskDirectory input{font-size:1rem}
 }
+
+/* AI adoption directory. Keep its controls local to the case explorer. */
+#adoption{--p:var(--purple);--mut:var(--dim);--line:var(--rule);--wash:var(--light);padding:36px 0 24px}
+#adoption button:where(:not(.icon)){color:var(--p);font-weight:600}
+#adoption button:hover:not(.icon){text-decoration:underline;text-underline-offset:3px}
+#adoption .flex,#adoption .spread,#adoption .line,#adoption .cardTop,#adoption .search{display:flex;align-items:center;gap:12px}
+#adoption .spread,#adoption .cardTop{justify-content:space-between}
+#adoption .line,#adoption .spread{flex-wrap:wrap}
+#adoption .pill{background:var(--wash);color:var(--p);display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:7px}
+#adoption .hero{padding:0}
+#adoption .hero p{max-width:none;margin:0}
+#adoption .hero .feature p{margin:0}
+#adoption .num{font-family:inherit}
+#adoption p.footnote{margin-top:8px}
+#adoption .actions .action{align-items:flex-start}
+#adoption .hero .feature h2{margin:0}
+#adoption .feature .step{margin-left:auto}
+#adoption .controls label{overflow-wrap:anywhere}
+#adoption h1{font-family:inherit;font-weight:750}
+#adoption .actions{margin-top:12px}
+#adoption h1,#adoption h2,#adoption h3,#adoption p{margin:0}#adoption h1,#adoption h2,#adoption h3{line-height:1.16;text-wrap:balance}#adoption h1{font-size:clamp(32px,3.6vw,48px);letter-spacing:-1.8px;margin:7px 0 0.75rem}#adoption h2{font-size:1.5rem;letter-spacing:-.75px}#adoption h3{font-size:1.125rem;letter-spacing:-.35px}#adoption p{line-height:1.55}#adoption .muted,#adoption small{color:var(--mut)}#adoption .small,#adoption small{font-size:0.875rem}#adoption .micro{font-size:0.78125rem}#adoption .hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:5.5%;align-items:center}#adoption .hero>div>p{color:var(--mut);max-width:64ch}#adoption .search{border:1px solid #b4accf;box-shadow:0 2px 6px #39288908;border-radius:0.75rem;padding:0 0.875rem;background:white;color:var(--p);margin:1.25rem 0 0.75rem}#adoption .search:focus-within{box-shadow:0 0 0 3px #cfc7fd}#adoption .search input{flex:1;min-width:0;outline:none;border:none;background:none;padding:0.9375rem 0;color:var(--ink)}#adoption .search input::placeholder{color:#717087}#adoption .search button{padding:8px}#adoption .chip{display:inline-flex;gap:6px;align-items:center;background:white;border:1px solid var(--line);border-radius:1.25rem;padding:6px 0.75rem;font-size:0.8125rem;color:var(--p);font-weight:570}#adoption .chip:hover,#adoption .pill:hover{background:var(--wash);border-color:var(--p);text-decoration:none}#adoption .try{gap:7px}#adoption .feature{display:flex;flex-direction:column;align-items:flex-start;gap:0.75rem;background:#eeecfb;border-radius:1.125rem;padding:1.4375rem 26px;border:1px solid #e0dbf8;position:relative}#adoption .feature h2{font-size:1.4375rem;line-height:1.21}#adoption .feature p{font-size:0.9375rem;color:#42415c}#adoption .feature .spread{width:100%}#adoption .feature .link{font-size:0.875rem}#adoption .mini{background:white;border:1px solid #d9d4f2;border-radius:50%;display:grid;place-items:center;width:33px;height:33px}#adoption .mini:hover{background:#e4defe;text-decoration:none}#adoption .step{gap:5px}#adoption .heading{margin:36px 0 1.0625rem}#adoption .heading span{font-size:0.875rem}#adoption .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.125rem}#adoption .column{background:white;border:1px solid var(--line);border-radius:0.875rem;overflow:hidden}#adoption .column h3{font-size:0.8125rem;background:#f4f4fa;color:#50506b;padding:0.8125rem 1.0625rem;letter-spacing:.15px}#adoption .area{display:grid;grid-template-columns:32px 1fr auto;gap:0.6875rem;align-items:start;color:var(--ink);width:100%;padding:1.0625rem 0.9375rem;border-top:1px solid #ecebf4;min-height:94px}#adoption .area:hover,#adoption .area:focus-visible{background:#f7f6ff;text-decoration:none;outline-offset:-3px}#adoption .area:hover strong{color:var(--p)}#adoption .area small,#adoption .area strong{display:block}#adoption .area strong{font-size:1.0rem;letter-spacing:-.3px;line-height:1.3}#adoption .area small{font-size:0.84375rem;font-weight:400;line-height:1.4;margin-top:5px}#adoption .num{font-size:0.75rem;color:var(--mut);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:3px;margin-top:2px}#adoption .iconbox{width:32px;height:32px;border-radius:10px;background:var(--wash);color:var(--p);display:grid;place-items:center}#adoption .column:nth-child(2) .iconbox{background:#e4f5f1;color:#116653}#adoption .column:nth-child(3) .iconbox{background:#eaf1fe;color:#305a9e}#adoption .under{margin-top:0.875rem;font-size:0.8125rem;color:var(--mut)}#adoption .primary,#adoption .outline{display:inline-flex;align-items:center;justify-content:center;padding:10px 1.0rem;border-radius:9px;font-size:0.875rem;font-weight:640;text-decoration:none}#adoption .outline{border:1px solid #c8c4df;background:white}#adoption .primary{background:var(--p);color:white}#adoption .primary:hover,#adoption .outline:hover{box-shadow:0 1px 6px #5444b124;text-decoration:none}#adoption .primary:hover{background:#4430a4}#adoption .outline:hover{border-color:var(--p)}#adoption .crumb{font-size:0.875rem;gap:8px;margin-bottom:1.3125rem}#adoption .titleBlock h1{font-size:clamp(29px,3vw,39px);margin-bottom:7px}#adoption .titleBlock{margin-bottom:1.25rem}#adoption .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin:0.875rem 0 1.3125rem}#adoption .action{border:1px solid var(--line);border-radius:0.75rem;padding:0.875rem;background:white;color:var(--ink);display:flex;flex-direction:column;gap:0.75rem;justify-content:space-between;font-size:0.9375rem;line-height:1.3}#adoption .action span{color:var(--p);font-size:0.8125rem}#adoption .action:hover,#adoption .action[aria-pressed=true]{border-color:var(--p);background:var(--wash);text-decoration:none}#adoption .action[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--p)}#adoption .controls{display:grid;grid-template-columns:minmax(225px,1.6fr) minmax(150px,1fr) minmax(155px,1fr) minmax(145px,1fr);gap:0.75rem;align-items:end;margin-top:0.75rem}#adoption .controls .search{margin:0;border-radius:8px;gap:7px;padding:0 10px;box-shadow:none}#adoption .controls .search:focus-within{border-color:var(--p)}#adoption .controls .search input{padding:10px 0;font-size:0.9375rem;height:44px}#adoption .controls label{color:var(--mut);font-weight:560;font-size:0.75rem;min-width:0}#adoption .controls select{display:block;width:100%;background:white;color:var(--ink);height:46px;margin-top:5px;border-radius:8px;border:1px solid #c6c5d6;font-weight:450;font-size:0.875rem;padding:0 9px;text-overflow:ellipsis}#adoption #chips{margin:0.75rem 0;gap:8px}#adoption .chips button{font-size:0.8125rem}#adoption .totals{margin:1.4375rem 0 0.8125rem;align-items:baseline}#adoption .totals b{font-size:1.125rem;letter-spacing:-.35px}#adoption .feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.875rem}#adoption .record{border:1px solid var(--line);border-radius:0.875rem;padding:1.1875rem 1.3125rem;display:flex;flex-direction:column;gap:0.75rem;background:white;min-width:0;overflow-wrap:anywhere}#adoption .record h3 button{font-size:1.1875rem;line-height:1.25;letter-spacing:-.35px;color:var(--ink);font-weight:700}#adoption .record h3 button:hover{color:var(--p)}#adoption .record p{font-size:0.9375rem;color:#414259}#adoption .record .bottom{margin-top:auto;padding-top:0.8125rem;border-top:1px solid #ecebf4;font-size:0.875rem}#adoption .record .bottom small{font-size:0.8125rem;max-width:70%}#adoption .line.tight{gap:7px}#adoption .mid{margin:25px auto;text-align:center}#adoption .notice{background:var(--wash);border-radius:0.75rem;padding:1.0625rem 1.1875rem;margin:0.8125rem 0 1.125rem;font-size:0.875rem}#adoption .notice p{flex:1;min-width:min(100%,300px)}#adoption .empty{border:1px dashed #cac6e4;border-radius:0.75rem;padding:32px 1.25rem;text-align:center}#adoption .empty p{margin:10px auto 1.0rem;max-width:56ch}@media(max-width:1020px){#adoption .cols{gap:10px}#adoption .area{grid-template-columns:1fr auto;padding:0.875rem;gap:7px}#adoption .iconbox{display:none}#adoption .hero{gap:3%}#adoption .controls{grid-template-columns:1.3fr 1fr 1fr 1fr}#adoption .feature{padding:1.25rem}#adoption .area strong{font-size:0.9375rem}}@media(max-width:810px){#adoption .hero,#adoption .feed{grid-template-columns:minmax(0,1fr)}#adoption .hero{gap:1.125rem}#adoption .feature{padding:1.0rem;gap:7px}#adoption .feature h2{font-size:1.25rem}#adoption .actions,#adoption .controls{grid-template-columns:1fr 1fr}#adoption .cols{grid-template-columns:1fr}#adoption .area{grid-template-columns:32px 1fr auto;min-height:0;gap:0.75rem}#adoption .iconbox{display:grid}#adoption .heading{margin-top:1.5rem}#adoption .titleBlock{margin-bottom:1.125rem}#adoption .hero h1{letter-spacing:-1px}#adoption .hero>div>p{font-size:0.9375rem}#adoption .heading h2{font-size:1.3125rem}#adoption .record{padding:1.0rem}#adoption .search{margin-top:1.0rem}}@media(max-width:540px){#adoption .hero .try .muted{display:none}#adoption .chip{font-size:0.75rem;padding:7px 9px}#adoption .hero .feature{gap:8px}#adoption .hero .feature p{font-size:0.875rem}#adoption .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}#adoption .controls .search,#adoption .controls label:last-child{grid-column:1/-1}#adoption .controls .search input,#adoption .controls select{font-size:1.0rem}#adoption .actions{gap:8px}#adoption .action{padding:0.6875rem;font-size:0.875rem}#adoption .line,#adoption .spread{gap:9px}#adoption .record .bottom small{max-width:100%}#adoption .heading{gap:8px}#adoption .hero .search{padding:0 10px;gap:8px}#adoption .hero .search input{padding:0.8125rem 0}#adoption .num{font-size:0.75rem}#adoption .area{align-items:center}#adoption .record h3 button{font-size:1.125rem}#adoption .heading span{font-size:0.8125rem}#adoption .totals{margin-top:1.0rem}}#adoption #jump{display:none}#adoption #moreTasks{display:flex;align-items:center;flex-wrap:wrap;gap:0.75rem;color:var(--mut);font-size:0.8125rem;margin:-7px 0 1.25rem}#adoption #moreTasks label{color:var(--ink);font-weight:600;max-width:100%}#adoption #allTasks,#adoption #jump{background:#fff;border:1px solid #c6c5d6;border-radius:8px;padding:8px;max-width:100%;text-overflow:ellipsis}#adoption #allTasks{margin-left:8px;max-width:min(385px,65vw);font-weight:400}#adoption .pill{overflow-wrap:anywhere}#adoption #out .notice{overflow-wrap:anywhere}@media(max-width:810px){#adoption #jump{display:block;width:100%;margin-top:0.875rem;font-size:1.0rem;padding:10px}#adoption .hero>*{min-width:0}#adoption #moreTasks{gap:6px}#adoption #allTasks{margin:5px 0 0;display:block;width:100%;max-width:100%;font-size:1.0rem}#adoption #moreTasks label{width:100%}}@media(max-width:355px){}
+#adoption button.area,#adoption button.action,#adoption .record h3 button{color:var(--ink)}
+#adoption button.area:hover,#adoption button.action:hover,#adoption button.chip:hover{text-decoration:none}
+#adoption .area:hover strong,#adoption .record h3 button:hover{color:var(--purple)}
+#adoption button.primary{color:#fff}
+#adoption .search input{width:100%;min-width:0}
+#adoption .hero>div,#adoption .feature,#adoption .controls>*,#adoption #moreTasks label{min-width:0}
+#adoption .controls{grid-template-columns:minmax(0,1.65fr) repeat(3,minmax(0,1fr)) minmax(0,.84fr)}
+#adoption .cardTop{align-items:flex-start}
+#adoption .record .icon{flex-shrink:0}
+#adoption .record .employer{display:inline;text-align:left}
+#adoption .hero .feature .eyebrow{font-size:.72rem;letter-spacing:.09em}
+#adoption .actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+#adoption #chips{scroll-margin-top:1rem}
+#adoption .notice button{min-height:38px}
+#adoption .crumb button{min-height:34px}
+#adoption .totals{flex-wrap:wrap}
+#adoption .record button{overflow-wrap:anywhere}
+#adoption .mini{height:38px;width:38px}
+@media(max-width:980px){
+ #adoption .controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #adoption .controls .search{grid-column:1/-1}
+}
+@media(max-width:810px){
+ #adoption{padding-top:20px}
+ #adoption .controls,#adoption .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adoption .controls label:last-child{grid-column:auto}
+ #adoption .controls label:nth-last-child(-n+2){grid-column:1/-1}
+ #adoption .hero .feature .spread{flex-wrap:nowrap}
+ #adoption .controls select{min-height:2.8rem}
+ #adoption .controls select,#adoption .controls .search input{font-size:1rem}
+ #adoption .area,#adoption .action,#adoption .hero,#adoption .notice{overflow-wrap:anywhere}
+ #adoption .hero .search input{font-size:1rem}
+ #adoption .hero{grid-template-columns:minmax(0,1fr)}
+ #adoption .hero h1{font-size:clamp(2rem,7vw,2.6rem)}
+ #adoption .search button{white-space:nowrap}
+ #adoption .column h3{font-size:.94rem}
+}
+@media(max-width:375px){#adoption .area{grid-template-columns:minmax(0,1fr) auto}#adoption .area .iconbox{display:none}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -888,7 +947,7 @@ function hiringPreview(){
 }
 function home(){
   return '<div class="discovery"><button class="outline" data-act="search" aria-haspopup="dialog">'+icon('search',19)+'Search research<span aria-hidden="true" class="searchHint">Employers, technologies, and HR tasks</span></button>'+
-    '<button class="link" data-go="cases">All '+C.length.toLocaleString('en-US')+' cases →</button></div>'+
+    '<button class="link" data-go="cases" data-entire>All '+C.length.toLocaleString('en-US')+' cases →</button></div>'+
     '<section class="hero dispatch"><div>'+dateline(current)+'<h1>'+H(current.title)+'</h1><p>'+H(current.summary)+'</p><div class="actions">'+readButton(current)+'<button data-go="archive" class="link">Browse briefs</button></div></div>'+workflowPanel(current)+'</section>'+
     '<div class="homegrid"><section class="explore" aria-labelledby="exploreTitle"><div class="between sectiontitle"><h2 id="exploreTitle">Explore the evidence</h2><button id="homeCompare" class="link" data-go="tasks">Compare tools by task →</button></div>'+
     '<div class="links" role="group" aria-label="Filter evidence by topic" id="quick">'+filtersHome.map(([k,label])=>'<button class="chip" aria-controls="front" data-quick="'+H(k)+'" aria-pressed="'+(k===quick)+'">'+H(label)+'</button>').join('')+'</div>'+
@@ -1023,7 +1082,7 @@ function browse(){
   const toggle=filters?'<button id="filtersToggle" class="outline filtersToggle" data-act="filters" aria-expanded="false" aria-controls="filterGroup">Filters (0)</button><div id="filterGroup" class="filterGroup">'+filters+'</div>':'';
   const shortcuts=page==='tech'?'<button class="link crosslink" data-go="tasks">Compare tools by task →</button><button class="link crosslink" data-go="industries">Compare industries →</button>':'';
   const request=page==='companies'?requestButton('company'):page==='tech'?requestButton('tech'):'';
-  return (page==='updates'?pageIntro('Research update','Cases reviewed through '+when(through(updateIssue)),windowNote(updateIssue))+'<div class="links"><button class="link" data-issue="'+updateIssue.id+'">Read this brief</button><button class="link" data-go="cases">Browse the entire collection</button></div>':pageIntro(...intro[page]))+(page==='tech'?'<div class="switcher"><button data-level="tools" aria-pressed="true">All technologies</button><button data-level="vendors" aria-pressed="false">Vendor overviews</button><input type="hidden" id="level" value="tools"></div>':'')+
+  return (page==='updates'?pageIntro('Research update','Cases reviewed through '+when(through(updateIssue)),windowNote(updateIssue))+'<div class="links"><button class="link" data-issue="'+updateIssue.id+'">Read this brief</button><button class="link" data-go="cases" data-entire>Browse the entire collection</button></div>':pageIntro(...intro[page]))+(page==='tech'?'<div class="switcher"><button data-level="tools" aria-pressed="true">All technologies</button><button data-level="vendors" aria-pressed="false">Vendor overviews</button><input type="hidden" id="level" value="tools"></div>':'')+
   '<div class="tools'+(page==='tech'?' techFilters':'')+'">'+searchBox('q',page==='tech'?'Find a vendor or product':page==='jobs'?'Find a role or employer':'Search cases or employers')+toggle+'<button data-act="clear" class="link">Reset</button></div>'+
   '<div class="count meta" id="count" role="status"></div><div id="vendor"></div>'+(page==='tech'?'<div id="functionCoverage"></div>':'')+'<div id="results"></div><div id="more"></div>'+
   '<div class="srOnly" role="status" id="pageStatus"></div><div class="browseAfter">'+request+shortcuts+'</div>'}
@@ -1332,8 +1391,258 @@ const taskBrowser=(()=>{
       e.preventDefault();$('#taskPane .taskResult')?.focus();
     }
   });
-  return {pageHTML,mount,render};
+  return {pageHTML,mount,render,aliases};
 })();
+// AI adoption uses the same cases, evidence rules, bookmarks, and guide IDs as the rest of the site.
+const adoption=(()=>{
+ const $=id=>document.getElementById(id), esc=H;
+ const F=[
+ ["Benefits","Benefits","Explain coverage and guide plan choices.",["benefits-questions","benefits","benefit-claims","employee-assistance"],["walmart-benefits","danaher-benefits","precisely-enrollment"],"M20 5a5.5 5.5 0 0 0-8 0 5.5 5.5 0 0 0-8 8l8 8 8-8a5.5 5.5 0 0 0 0-8ZM9 12h6m-3-3v6"],
+ ["Compensation","Compensation","Match market rates and check pay fairness.",["pay","salary-benchmarks","pay-equity","incentive-scores"],["dayforce-pay","signify-equity","vericast-job-matches"],"M3 7h18v12H3zM4 7l13-4 1 4M21 11h-6a2 2 0 0 0 0 4h6"],
+ ["Contingent workforce management","Contingent workers","Find contractors and verify their hours.",["contractor-sourcing","agency-hours","contractor-onboarding","contractor-documents"],["dfs-contractors","rappi-couriers"],"M3 7h18v13H3zM8 7V4h8v3M3 11l9 3 9-3M12 12v4"],
+ ["Core HR and workforce administration","Core HR & records","Read documents and flag record errors.",["records","record-changes","personnel-documents","profile-updates"],["danone-changes","tril-records","superside-audit"],"M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"],
+ ["Employee listening and engagement","Employee listening","Group comments and suggest follow-up.",["listening","pulse-checks","survey-actions","communications"],["abinbev-comments","motorola-engagement","synchrony-comments"],"M4 4h16a1 1 0 0 1 1 1v11H9l-6 5V5a1 1 0 0 1 1-1ZM7 10q5 7 10 0"],
+ ["Employee relations","Employee relations","Collect concerns and document investigations.",["workplace-concerns","misconduct-intake","investigation-records","case-support"],["cookunity-intake","realreal-investigations","waymo-er"],"M8 4a3 3 0 1 0 .01 6A3 3 0 0 0 8 4ZM2 20v-2a6 5 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m1 4q5 0 5 6"],
+ ["HR service delivery","HR service delivery","Route tickets and draft replies for HR.",["case-support","hr-help","hr-research","time-off"],["dcm-tickets","bayer-case-summary","ug-routing","state-farm-ask-hr","ibm-askhr"],"M3 13v-2a9 9 0 0 1 18 0v2M3 12h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2zm-2 7q-1 3-6 3h-2"],
+ ["Learning and development","Learning & development","Build training and simulate conversations.",["coaching","create-training","learning","sales-practice"],["aflac-recommend","databricks-tutor","baker-training"],"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"],
+ ["Onboarding","Onboarding","Check forms and answer new hire questions.",["onboarding-questions","onboarding-documents","new-hire-practice","new-hire-checkins"],["tsmc-bonnie-help","great-wolf-forms","adt-orientation"],"M8 4a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 8 4ZM2 20a6 6 0 0 1 12 0m2-10h6m-3-3v6"],
+ ["Payroll","Payroll","Flag unusual pay and explain payslips.",["payroll-review","payslips","payroll-inputs","payroll-handoff"],["cardinal-pay-errors","clubmed-payroll","ug-pay","shd-variances"],"M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 7h6m-6 4h2m4 0h.1M9 15h2m4 0h.1"],
+ ["People analytics","People analytics","Query workforce data and analyze turnover.",["workforce-questions","departures","retention-risk","turnover-patterns"],["sofi-analytics","abbvie-vee","medtronic-risk"],"M3 3v18h18M8 16v-5m5 5V5m5 11V8"],
+ ["Performance management","Performance management","Summarize feedback and draft reviews.",["performance-reviews","self-reviews","goal-setting","one-on-ones"],["accenture-summary","nyl-reflection","experian-prep"],"M20 11a9 9 0 1 1-7-8m3 9a4 4 0 1 1-4-4m0 4 8-8m-3 3V3m0 4h4"],
+ ["Recruiting","Recruiting","Review applications and book interviews.",["applications","scheduling","sourcing","interview-notes"],["anew-schedule","loreal-mya","sofi-interview-notes","bethany-sourcing"],"M10 3a7.5 7.5 0 1 0 .01 15A7.5 7.5 0 0 0 10 3Zm6 13 5 5M10 7a2 2 0 1 0 .01 4A2 2 0 0 0 10 7ZM6 16q4-7 8 0"],
+ ["Talent mobility and skills","Talent mobility & skills","Match people to internal roles and projects.",["mobility","projects","skills","mentors"],["amgen-projects","merck-inferred-skills","unilever-flex"],"M3 18l7-7 4 4 7-9m-7 0h7v7"],
+ ["Workforce management","Workforce management","Forecast staffing and fill shifts.",["shift-planning","staffing","time-off","clock-in"],["hca-scheduling","key-forecast","hrpath-time-off"],"M4 5h16v15H4zM8 3v4m8-4v4M4 10h16M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"]
+ ];
+ const B=[["Hiring & development",[12,8,7,11,13]],["Support & insights",[6,0,4,5,10]],["Pay & operations",[9,1,14,3,2]]];
+ const guides=Object.fromEntries(Object.entries(G).map(([k,v])=>[k,[v.title,taskBrowser.aliases[k]||'',v.prompt]]));
+ const byGuide=new Map();
+ for(const [key,g] of Object.entries(G))for(const id of Object.keys(g.examples)){
+   if(!byGuide.has(id))byGuide.set(id,[]);
+   byGuide.get(id).push(key);
+ }
+ const D=C.map(c=>({
+   id:c.id,raw:c,co:displayName(c.company),org:c.company,industry:c.industry,title:c.title,story:c.story,
+   date:c.reviewed_at,stage:!confirmedAI(c)?'other':c.stage==='pilot'?'pilot':'live',
+   tools:Object.keys(c.products).map(techName),fn:c.functions.map(f=>F.findIndex(a=>a[0]===f)).filter(i=>i>=0),
+   gg:byGuide.get(c.id)||[]
+ }));
+ const idx=new Map(D.map(x=>[x.id,x]));
+ const allConfirmed=D.filter(x=>confirmedAI(x.raw));
+ const counts={use:allConfirmed.length,employers:new Set(allConfirmed.map(x=>x.org)).size,pilot:allConfirmed.filter(x=>x.stage==='pilot').length};
+ const types={yes:evidenceLabels.use,other:evidenceLabels.unclear,all:'All evidence'};
+ const scopes={all:'All stages',pilot:'Pilots',live:'Live or scaled'};
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const num=n=>n.toLocaleString('en-US'),qty=(n,u='case')=>num(n)+' '+u+(n===1?'':'s');
+const svg=(p,n=19,fill='none')=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
+const searchIcon=svg('M10.5 3a7.5 7.5 0 1 0 .01 15A7.5 7.5 0 0 0 10.5 3ZM16 16l5 5',20),next=svg('m9 5 7 7-7 7',15),back=svg('m15 5-7 7 7 7',15);
+const industries=[...new Set(D.map(x=>x.industry))].sort();
+const quick=[['bayer-case-summary','HR service delivery','Give HR specialists a case summary','Bayer uses ServiceNow Now Assist to summarize case histories and chats. ServiceNow reports over 350 summaries a week. The number of cases resolved is unknown.'],['cardinal-pay-errors','Payroll','Spot unusual entries in pay data','Cardinal Health’s payroll team uses Workday Payroll Agent to flag unusual data. The interview gives no measured error reduction.'],['anew-schedule','Recruiting','Book an interview after recruiter review','At Anew Health, a recruiter picks the candidate. An agent then sends a text and an email to arrange the interview.']].filter(([id])=>idx.has(id)&&confirmedAI(idx.get(id).raw));
+const prompts=[['Handle HR cases',6,'case-support'],['Review payroll changes',9,'payroll-review'],['Schedule interviews',12,'scheduling']];
+const aliases={'payroll-review':'payroll checks pay anomalies payroll errors pay errors paycheck errors','case-support':'employee tickets hr ticket hr case case management','time-off':'pto vacation paid time off leave balance','scheduling':'book interview interview scheduling schedule interviews','performance-reviews':'performance appraisal annual reviews','hr-help':'employee self service hr helpdesk hr questions','applications':'resume screening cv screening','listening':'employee survey feedback analysis'};
+
+ let indexed=false;
+ function indexText(){
+   if(indexed)return;
+   for(const x of D){
+     const c=x.raw;
+     x.near=norm([x.title,...employerNames.get(x.org),c.unit,c.workflow,c.searchName,c.feature?.name,c.task,c.ai_task,
+       ...Object.keys(c.products).flatMap(k=>[T[k].name,techName(k),T[k].aliases,T[k].terms,techName(directory.group(k))])].join(' '));
+     x.link=norm([...x.fn.flatMap(i=>F[i].slice(0,2)),...x.gg.flatMap(k=>[guides[k][0],guides[k][1],aliases[k]||'']),x.industry].join(' '));
+     x.text=norm(x.story);
+     x.words=x.near+' '+x.link+' '+x.text;
+   }
+   indexed=true;
+ }
+ const defaultState=()=>({a:-1,k:'',q:'',ind:'',domain:'',e:'yes',scope:'all',n:10});
+ let S=defaultState(),slide=0,landing=true;
+ function base(s){
+   return D.filter(x=>(s.a<0||x.fn.includes(s.a))&&(!s.ind||x.industry===s.ind)&&
+     (!s.domain||directory.areasFor(x.raw).includes(s.domain))&&
+     (s.e==='all'||(s.e==='yes')===confirmedAI(x.raw))&&
+     (s.scope==='all'||(s.scope==='pilot'?x.raw.stage==='pilot':x.stage==='live')));
+ }
+ function match(x,q){
+ if(!q)return 1;
+ const tokens=q.split(' ').filter(w=>!['and','how','do','i','a','the','to','for','can','ai','does'].includes(w));
+ if(!tokens.length)return x.words.includes(q)?1:0;
+ const payError=tokens.some(w=>/^(pay|payroll|paycheck)$/.test(w))&&tokens.some(w=>/^(errors?|mistakes?|anomal(y|ies)|discrepanc(y|ies))$/.test(w));
+ const payMatch=payError&&/\b(error|anomal|unusual|discrepanc|mismatch|incorrect|mistake|missing (?:pay|wage|attendance|hours|timecard|rate)|inconsisten|irregular|wrong|issues? before|miscalculat)/.test(norm(x.title)+' '+x.text);
+ if(payError&&(!x.fn.includes(9)||!payMatch))return 0;
+ const routing=tokens.some(w=>/^rout(e|ed|ing)?$/.test(w))&&tokens.some(w=>/^(cases?|tickets?|requests?)$/.test(w));
+ if(routing&&(!/\brout(e|es|ed|ing)\b/.test(x.near+' '+x.text)||!(/\b(ticket|case|request)s?\b/.test(x.near+' '+x.text))))return 0;
+ const hit=(w,t)=>/^rout(e|ed|ing)?$/.test(w)?/\brout(e|es|ed|ing)\b/.test(t):(' '+t).includes(' '+(w.length>4?w.replace(/s$/,''):w));
+ if(!tokens.every(w=>hit(w,x.words)||(payError&&/^(pay|payroll|paycheck|errors?|mistakes?|anomal(y|ies)|discrepanc(y|ies))$/.test(w))))return 0;
+ return 1+(x.near.includes(q)?100:0)+(x.link.includes(q)?18:0)+tokens.filter(w=>hit(w,x.near)).length*7+tokens.filter(w=>hit(w,x.text)).length*2;
+}
+function filtered(s){
+ const pins=s.a>=0?F[s.a][4]:['bayer-case-summary','cardinal-pay-errors','anew-schedule','abinbev-comments','dcm-tickets','clubmed-payroll'];
+ const q=norm(s.q);if(q)indexText();
+ return base(s).filter(x=>(!s.k||(s.k==='unmapped'?!x.gg.length:x.gg.includes(s.k)))).map(x=>[x,match(x,q),pins.includes(x.id)?pins.length-pins.indexOf(x.id):0]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||Number(a[0].stage==='other')-Number(b[0].stage==='other')||b[0].date.localeCompare(a[0].date)||a[0].title.localeCompare(b[0].title)).map(r=>r[0])
+}
+function search(home=false){return '<form role="search" class="search" id="search">'+searchIcon+'<input aria-label="Search cases, employers, or tools" autocomplete="off" type="search" id="caseSearch" placeholder="'+(home?'Task, employer, or tool':'Search cases or tools')+'" value="'+esc(S.q)+'">'+(home?'<button aria-label="Search all confirmed examples">Find →</button>':'')+'</form>'}
+function feature(){
+ if(!quick.length)return '';
+ let [id,fn,h,p]=quick[slide];
+ return '<div class="spread"><div class="eyebrow">In practice · '+fn+'</div><div class="flex step"><button aria-label="Previous example" data-step="-1" class="mini">'+back+'</button><button aria-label="Next example" class="mini" data-step="1">'+next+'</button></div></div><h2>'+h+'</h2><p>'+p+'</p><button data-case="'+id+'" class="link">Read the '+esc(idx.get(id).co)+' case →</button>'
+}
+function queryState(q){
+ const key=norm(q.replace(/&/g,' and '));
+ const a=F.findIndex(f=>f.slice(0,2).some(v=>norm(v.replace(/&/g,' and '))===key));
+ return a>=0?{a}:{q}
+}
+function home(){
+ $('adoption').innerHTML='<section class="hero"><div><div class="eyebrow">AI adoption</div><h1>What is AI doing in HR?</h1><p>Explore '+num(counts.use)+' confirmed examples from '+num(counts.employers)+' employers, including '+num(counts.pilot)+' pilots. See what the tool did and where the evidence stops.</p>'+search(true)+'<div class="line try"><span class="muted small">Try</span>'+prompts.map(([v,a,k])=>'<button class="chip" data-jump="'+a+'" data-key="'+k+'">'+v+'</button>').join('')+'</div><select aria-label="Jump to an HR function" id="jump">'+options([["","Jump to an HR function…"],...F.map((f,i)=>[i,f[1]])],"")+'</select></div><aside id="feature" class="feature" aria-live="polite">'+feature()+'</aside></section>'+
+ '<div class="heading spread"><h2>Explore by HR function</h2><button data-browse class="small">Browse all confirmed cases →</button></div><div class="cols">'+B.map(([section,ids])=>'<section class="column"><h3>'+section+'</h3>'+ids.map(i=>{
+ const a=F[i],n=base({...S,a:i}).length;
+ return '<button class="area" data-area="'+i+'"><span class="iconbox">'+svg(a[5])+'</span><span><strong>'+a[1]+'</strong><small>'+a[2]+'</small></span><span class="num">'+n+'<span class="srOnly"> confirmed cases</span>'+next+'</span></button>'}).join('')+'</section>').join('')+'</div>'+
+ '<div class="spread under"><span>Counts show confirmed cases. A case can appear in more than one function.</span><button data-all>Include '+num(D.length-counts.use)+' cases where AI use is unclear →</button></div><p class="small muted footnote">Reviewed through '+when(reviewThrough)+'. These counts describe documented examples. They cannot establish adoption rates or current availability.</p>';
+ $('search').onsubmit=e=>{e.preventDefault();navigate(queryState($('caseSearch').value.trim()))};
+ $('jump').onchange=()=>{if($('jump').value!=='')navigate({a:Number($('jump').value)})}
+}
+function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(String(k)===String(value)?' selected':'')+'>'+esc(v)+'</option>').join('')}
+
+ function view(){
+   const area=S.a<0?null:F[S.a],pool=base({...defaultState(),a:S.a});
+   let h='<div class="line crumb"><button data-home>← All HR functions</button>'+ (area?next+'<span class="muted">'+area[1]+'</span>':'')+'</div>';
+   h+='<div class="titleBlock"><h1 tabindex="-1" id="caseTitle">'+(area?area[1]:'Browse cases')+'</h1><p class="muted">'+(area?area[2]+' Explore '+qty(pool.length,'confirmed case')+' from '+qty(new Set(pool.map(x=>x.org)).size,'employer')+'.':'Choose an HR function or search across all functions. Use the evidence filter to include cases where AI use is unclear.')+'</p></div>';
+   if(area)h+='<div class="spread"><b class="small">Explore a task</b><button class="small" data-untask>All cases in this function</button></div><section class="actions" id="actions"></section>';
+   h+='<div id="moreTasks"></div>';
+ h+='<div class="controls">'+search()+'<label>HR function<select id="a">'+options([[-1,'All functions'],...F.map((v,i)=>[i,v[1]])],S.a)+'</select></label><label>Industry<select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select></label><label>Evidence<select id="e">'+options(Object.entries(types),S.e)+'</select></label><label>Rollout scope<select id="scope">'+options(Object.entries(scopes),S.scope)+'</select></label></div>'+
+ '<div class="line chips" id="chips"></div><div id="out"></div>';
+
+   $('adoption').innerHTML=h;
+   $('search').onsubmit=e=>{e.preventDefault();draw();$('chips').scrollIntoView({block:'start'})};
+   $('caseSearch').oninput=()=>{S.q=$('caseSearch').value;S.n=10;draw()};
+   for(const id of ['a','ind','e','scope'])$(id).onchange=()=>{
+     const value=$(id).value;
+     if(id==='a')return navigate({...S,a:+value,k:'',domain:'',n:10});
+     S[id]=value;
+     if(id==='scope'&&value==='live'&&S.e==='other')S.e=$('e').value='yes';
+     if(id==='e'&&value==='other'&&S.scope==='live')S.scope=$('scope').value='all';
+     S.n=10;draw();syncURL();
+   };
+   draw();
+ }
+ function record(x){
+   const scope=x.raw.stage==='pilot'?'<span class="meta">Pilot</span>':'';
+   return '<article class="record"><div class="cardTop"><div class="line tight">'+evidenceBadge(x.raw)+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
+    '<h3><button data-case="'+x.id+'">'+esc(x.title)+'</button></h3><p>'+esc(x.story)+'</p><div class="bottom spread"><small>'+esc(x.tools.slice(0,2).join(' · ')||'Tool unspecified')+(x.tools.length>2?' +'+(x.tools.length-2):'')+'</small><button data-case="'+x.id+'" aria-label="Evidence for '+esc(x.co+' '+x.title)+'">Evidence '+next+'</button></div></article>';
+ }
+ function draw(){
+ const hits=filtered(S),task=S.k?guides[S.k]:null,rest=S.k?filtered({...S,k:''}):hits,filters=[];
+ if($('actions'))$('actions').innerHTML=F[S.a][3].filter(k=>guides[k]).map(k=>'<button class="action" data-key="'+k+'" aria-pressed="'+(S.k===k)+'">'+esc(guides[k][0])+'<span>'+qty(rest.filter(x=>x.gg.includes(k)).length)+' →</span></button>').join('');
+ {
+ const byTask=new Map();
+ for(const x of rest)for(const k of x.gg)byTask.set(k,1+(byTask.get(k)||0));
+ const extra=rest.filter(x=>!x.gg.length).length;
+ const choices=[['','All tasks ('+rest.length+')'],...[...byTask].map(([k,n])=>[k,guides[k][0]+' ('+n+')']).sort((a,b)=>a[1].localeCompare(b[1]))];
+ if(extra)choices.push(['unmapped','Cases without a comparison guide ('+extra+')']);
+ if(S.k&&!choices.some(([k])=>k===S.k))choices.push([S.k,(task?task[0]:'Cases without a comparison guide')+' (0)']);
+ $('moreTasks').innerHTML='<label>Browse all tasks <select id="allTasks">'+options(choices,S.k)+'</select></label><span>Cases can cover several tasks.'+(extra?' '+qty(extra)+' '+(extra===1?'has':'have')+' no comparison guide.':'')+'</span>';
+ $('allTasks').onchange=()=>{chooseTask($('allTasks').value,'#allTasks')};
+ }
+ const chip=(k,v)=>'<button class="pill" data-drop="'+k+'" aria-label="Remove '+esc(v)+'">'+esc(v)+' ×</button>';
+ if(S.a>=0)filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));if(S.scope!=='all')filters.push(chip('scope',scopes[S.scope]));if(S.e!=='yes')filters.push(chip('e',types[S.e]));
+ $('chips').innerHTML=filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
+ let h='';
+ if(S.k==='unmapped')h+='<div class="notice">These cases have employer evidence but no matching guide in Tools by task.</div>';
+ if(task)h+='<div class="notice spread"><p><b>'+esc(task[0])+'</b><br>'+esc(task[2])+'</p><button data-guide="'+esc(S.k)+'">Compare tools for this task →</button></div>';
+ const total=qty(hits.length)+' · '+qty(new Set(hits.map(x=>x.org)).size,'employer');
+ h+='<div class="spread totals"><b>'+total+'</b><span class="small muted">'+types[S.e]+(S.scope!=='all'?' · '+scopes[S.scope]:S.e==='yes'&&hits.some(x=>x.stage==='pilot')?' including pilots':'')+'</span></div>';
+ if(/\b(pay|paycheck|payroll)\b/.test(norm(S.q))&&/\b(errors?|mistakes?|anomal(y|ies)|discrepanc(y|ies))\b/.test(norm(S.q))&&hits.length)h+='<p class="small muted" style="margin-bottom:15px">Includes potential errors, unusual changes, and missing payroll inputs. Open Evidence to check who investigated or fixed the problem.</p>';
+ if(!hits.length){
+ let other=S.e==='yes'?filtered({...S,e:'other'}).length:0;
+ h+='<div class="empty"><h3>No cases match these filters</h3><p>Try a broader task or remove one filter. Missing evidence leaves adoption unknown.</p>'+(other?'<button data-other class="outline">See '+qty(other)+' with unclear AI use</button> ':'')+'<button class="primary" data-browse>Browse confirmed cases</button></div>';
+ }else{
+ h+='<div class="feed">'+hits.slice(0,S.n).map(record).join('')+'</div>';
+ if(hits.length>S.n)h+='<div class="mid"><button class="outline" data-more>Show '+Math.min(10,hits.length-S.n)+' more · '+num(hits.length-S.n)+' remaining</button></div>'
+ }
+ $('out').innerHTML=h;announce('adoptionStatus',total);
+}
+// Keep search text off shared URLs. History holds local search, scroll, and focus.
+const slug=s=>norm(s).replace(/ /g,'-');
+function fromQuery(query){
+ const params=new URLSearchParams(query);
+ const s=defaultState();
+ s.a=F.findIndex(f=>slug(f[1])===params.get('function'));
+ const k=params.get('task');
+ if(k==='unmapped'||Object.hasOwn(guides,k))s.k=k;
+ if(industries.includes(params.get('industry')))s.ind=params.get('industry');
+ if(Object.hasOwn(types,params.get('evidence')))s.e=params.get('evidence');
+ if(Object.hasOwn(scopes,params.get('scope')))s.scope=params.get('scope');
+ if(s.scope==='live'&&s.e==='other')s.scope='all';
+ if(params.has('area')&&C.some(c=>directory.areasFor(c).includes(params.get('area'))))s.domain=params.get('area');
+ return s;
+}
+function query(){
+ if(landing)return '';
+ const p=new URLSearchParams();
+ if(S.a>=0)p.set('function',slug(F[S.a][1]));
+ if(S.k)p.set('task',S.k);
+ if(S.ind)p.set('industry',S.ind);
+ if(S.domain)p.set('area',S.domain);
+ if(S.e!=='yes')p.set('evidence',S.e);
+ if(S.scope!=='all')p.set('scope',S.scope);
+ if(!p.toString())p.set('browse','1');
+ return p.toString();
+}
+function mount(q,context){
+ const local=context&&typeof context==='object'?context:null;
+ S={...fromQuery(q),...local?.state};
+ landing=!q&&!local?.state;
+ slide=local?.slide||0;
+ if(landing)home();else view();
+}
+function snapshot(){return {state:landing?null:{...S},slide}}
+function syncURL(push=false){
+ const q=query(),url=location.pathname+(q?'?'+q:'')+'#cases';
+ const state={p:'cases',q,d:snapshot()};
+ try{if(push)history.pushState(state,'',url);else history.replaceState(state,'',url)}catch{}
+}
+function navigate(options){
+ rememberPage();
+ landing=!options;
+ S={...defaultState(),...options};
+ if(landing)home();else view();
+ syncURL(true);window.scrollTo(0,0);focusTitle();
+}
+function chooseTask(k,selector){
+ rememberPage();
+ S.k=k;S.n=10;draw();syncURL(true);
+ main.querySelector(selector)?.focus({preventScroll:true});
+ if(innerWidth<810)$('chips').scrollIntoView({block:'start'});
+}
+function click(b){
+ const d=b.dataset,has=k=>Object.hasOwn(d,k);
+ if(has('step')){
+   slide=(slide+Number(d.step)+quick.length)%quick.length;
+   $('feature').innerHTML=feature();main.querySelector('[data-step="'+d.step+'"]').focus({preventScroll:true});return;
+ }
+ if(has('home')){
+   const a=S.a;navigate(null);
+   if(a>=0){const target=main.querySelector('[data-area="'+a+'"]');target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'})}
+   return;
+ }
+ if(has('browse')||has('reset'))return navigate({});
+ if(has('all'))return navigate({e:'all'});
+ if(has('jump'))return navigate({a:+d.jump,k:d.key});
+ if(has('area'))return navigate({a:+d.area});
+ if(has('key')||has('untask'))return chooseTask(!d.key||S.k===d.key?'':d.key,d.key?'[data-key="'+d.key+'"]':'[data-untask]');
+ if(d.drop)return navigate({...S,[d.drop]:defaultState()[d.drop],k:['a','k'].includes(d.drop)?'':S.k,n:10});
+ if(has('other'))return navigate({...S,e:'other',n:10});
+ if(has('more')){
+   const at=S.n;S.n+=10;draw();
+   const el=main.querySelectorAll('.record h3 button')[at];
+   el?.focus({preventScroll:true});el?.scrollIntoView({block:'nearest'});
+ }
+}
+function related(c){
+ const links=idx.get(c.id).fn.map(i=>'<button class="chip" data-related-function="'+slug(F[i][1])+'">'+esc(F[i][1])+' →</button>');
+ return links.length?'<h3>Explore related cases</h3><div class="links">'+links.join('')+'</div>':'';
+}
+return {mount,snapshot,click,query,related};
+})();
+
 function taskCompare(query){
   const params=new URLSearchParams(query);
   const key=params.get('task');
@@ -1632,7 +1941,7 @@ function casePanel(c){
   const briefs=linkedBriefs([c]);
   openPanel('Evidence record','<div class="between caseHeader"><div><button data-company="'+H(c.company)+'" class="link">'+H(displayName(c.company))+'</button>'+
     '<span class="meta">'+H(c.industry)+(c.provisional?' · Outside the industry benchmark':'')+'</span></div>'+bookmark(c.id)+'</div>'+
-    evidence(c,'panel')+(briefs.length?'<h3>In the weekly brief</h3>'+issueList(null,briefs):''));
+    (c.stage==='pilot'?'<p class="meta ten">Rollout scope · Pilot</p>':'')+evidence(c,'panel')+(page==='cases'?adoption.related(c):'')+(briefs.length?'<h3>In the weekly brief</h3>'+issueList(null,briefs):''));
 }
 
 function company(n){route('profile','employer='+encodeURIComponent(n))}
@@ -1691,14 +2000,14 @@ function go(p,query='',domain='',returnToList=false){
   const employer=resolveEmployer(params.get('employer'));
   const reading=['brief','archive','updates'].includes(p),profile=p==='profile';
   if(modal.open)modal.close();page=p==='live'?'cases':p;limit=18;quick=leadFocus.key;frontLimit=5;$('nav').innerHTML=Object.entries(nav).map(([k,v])=>'<button data-go="'+k+'" '+((page===k||(profile&&k==='companies')||(reading&&k==='home')||(['tasks','industries'].includes(page)&&k==='compare'))?'class="on" aria-current="page"':'')+'>'+v+'</button>').join('');
-main.innerHTML=profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs','Each issue follows a question through employer examples and the original sources. Dates refer to publication on this site.')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():browse();
+main.innerHTML=page==='cases'?'<div id="adoption"></div><div class="srOnly" id="adoptionStatus" role="status"></div>':profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs','Each issue follows a question through employer examples and the original sources. Dates refer to publication on this site.')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():browse();
 if(page==='tasks'&&$('#taskBrowser'))taskBrowser.mount();
 if(page==='updates'){
   const kind=params.get('kind');
   $('#status').value=['platform','named'].includes(kind)?'unclear':Object.hasOwn(evidenceLabels,kind)?kind:'';
   list();
 }
-else if(page==='home')front();else if(page==='industries')drawIndustries();else if(page==='compare')compareBody();else if(!profile&&!reading&&page!=='method'&&page!=='tasks'){$('#q').value=query;if(p==='live')$('#status').value='use';if(domain&&$('#domain'))$('#domain').value=domain;list()}
+else if(page==='cases')adoption.mount(query,domain);else if(page==='home')front();else if(page==='industries')drawIndustries();else if(page==='compare')compareBody();else if(!profile&&!reading&&page!=='method'&&page!=='tasks'){$('#q').value=query;if(p==='live')$('#status').value='use';if(domain&&$('#domain'))$('#domain').value=domain;list()}
 document.title=(profile?(Object.hasOwn(R,employer)?displayName(U[employer]||employer):'Employer profile'):page==='brief'?issue.title:page==='archive'?'Weekly briefs':page==='updates'?'Research update':page==='industries'?'Industry comparison':page==='tasks'?'Tools by task':page==='method'?'FAQs and methodology':nav[page]||page)+' | HR AI Tracker';window.scrollTo(0,0);
   pageUsage(page,employer,params);
   main.firstElementChild.id ||= 'contentStart';
@@ -1710,7 +2019,7 @@ document.title=(profile?(Object.hasOwn(R,employer)?displayName(U[employer]||empl
   }
 }
 // Store transient list state on this history entry only. Never include request forms.
-const browseFields=['taskSearch','q','industry','domain','status','area','techType','linked','level','homeSearch'];
+const browseFields=['taskSearch','caseSearch','q','industry','domain','status','area','techType','linked','level','homeSearch'];
 let previousControl,actionControl;
 function rememberPage(){
   const el=modal.open?previousControl:(actionControl||document.activeElement);
@@ -1719,7 +2028,7 @@ function rememberPage(){
   const view={fields,focus,y:window.scrollY,limit,quick,frontLimit,peers:[$('#peer0')?.value,$('#peer1')?.value],
     expanded:$('#filtersToggle')?.getAttribute('aria-expanded')==='true',
     details:Array.from(main.querySelectorAll('details'),el=>el.open)};
-  try{history.replaceState({p:page,q:startSearch(),...history.state,view},'')}catch{}
+  try{history.replaceState({p:page,q:startSearch(),...history.state,...(page==='cases'?{d:adoption.snapshot()}:{}),view},'')}catch{}
 }
 function focusTitle(){
   const title=main.querySelector('h1')||main.firstElementChild;
@@ -1763,13 +2072,13 @@ function route(p,q='',d=''){
   }
   go(p,q,d,returnToList);
   focusTitle();
-  const hash=(['tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?'?tool='+encodeURIComponent(q):'')+'#'+page;
+  const hash=(['cases','tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?'?tool='+encodeURIComponent(q):'')+'#'+page;
   try{
     if(location.search+location.hash!==hash)history.pushState(next,'',location.pathname+hash);
     else history.replaceState(next,'',location.pathname+hash);
   }catch{}
 }
-function startSearch(){return ['brief','updates','tasks','profile'].includes(initial())?location.search.slice(1):new URLSearchParams(location.search).get('tool')||''}
+function startSearch(){return ['cases','brief','updates','tasks','profile'].includes(initial())?location.search.slice(1):new URLSearchParams(location.search).get('tool')||''}
 function initial(){let k=location.hash.slice(1);return [...Object.keys(nav),'saved','method','industries','tasks','brief','archive','updates','profile'].includes(k)?k:'home'}
 window.addEventListener('popstate',ev=>restorePage(ev.state));
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -1830,7 +2139,9 @@ else if(x.changeTask!==undefined){
 else if(x.issue)route('brief','issue='+x.issue);
 else if(x.review)route('updates','issue='+x.review+(x.kind?'&kind='+x.kind:''));
 else if(x.guide)showTask(x.guide,x.anchor,x.second);else if(x.sector!==undefined)openSector(+x.sector,x.row);else if(x.level){$('#level').value=x.level;document.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===x.level));limit=18;list()}
-else if(x.go)route(x.go);else if(x.save)save(x.save);else if(x.case)casePanel(byId(x.case));else if(x.company)company(x.company);else if(x.tech){
+else if(x.relatedFunction)route('cases','function='+encodeURIComponent(x.relatedFunction));
+else if(x.go)route(x.go,x.go==='cases'&&x.entire!==undefined?'evidence=all':'');
+else if(page==='cases'&&b.closest('#adoption')&&!x.save&&!x.case&&!x.company)adoption.click(b);else if(x.save)save(x.save);else if(x.case)casePanel(byId(x.case));else if(x.company)company(x.company);else if(x.tech){
   const start=inside.querySelector('.caseList');
   if(x.mode==='all'&&modal.open&&start){
     if($('#exampleTask'))$('#exampleTask').value='';
@@ -1865,7 +2176,12 @@ case 'moreTopic':{
   if(next){next.focus({preventScroll:true});next.scrollIntoView({block:'nearest'})}
   break;
 }
-case 'moreCases':route('cases',modal.open?getval('allq'):getval('homeSearch'),modal.open||quick==='all'?'':quick);break;case 'allEmployers':route('companies',modal.open?getval('allq'):getval('homeSearch'));break;case 'fullTech':route('tech',modal.open?getval('allq'):getval('homeSearch'));break}});
-go(initial(),['tasks','tech','brief','updates','profile'].includes(initial())?startSearch():'');
+case 'moreCases':{
+ const area=modal.open||quick==='all'?'':quick;
+ const params=new URLSearchParams({evidence:'all'});
+ if(area)params.set('area',area);
+ route('cases',params.toString(),{state:{q:modal.open?getval('allq'):getval('homeSearch')}});break;
+}case 'allEmployers':route('companies',modal.open?getval('allq'):getval('homeSearch'));break;case 'fullTech':route('tech',modal.open?getval('allq'):getval('homeSearch'));break}});
+go(initial(),['cases','tasks','tech','brief','updates','profile'].includes(initial())?startSearch():'');
 })();
 </script></body></html>
