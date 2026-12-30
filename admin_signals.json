@@ -6824,5 +6824,17 @@
     "date_event": "2026-02-24",
     "date_found": "2026-12-29",
     "summary": "Fifth Third Bancorp disclosed that it launched generative-AI training in 2025 as part of its employee-development offerings."
+  },
+  {
+    "company_name": "Forvia",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "social media",
+    "source_urls": [
+      "https://de.linkedin.com/in/stefanie-rheker-3962709?utm_source=openai"
+    ],
+    "date_event": "2026-11-16",
+    "date_found": "2026-12-30",
+    "summary": "FORVIA launched the HiRo agentic-AI HR assistant for FORVIA HELLA employees in Germany and Romania to make People Services simpler, faster, and more accessible."
   }
 ]
