@@ -1593,6 +1593,8 @@ function search(home=false){
  '<div id="employerChoices" role="group" aria-label="Matching employers" hidden></div></form>';
 }
 function bindSearch(home){
+ // Replacing the form can fire change on the old input during navigation.
+ const boundState=S;
  const form=$('search'),box=$('caseSearch'),menu=$('employerChoices');
  function close(){menu.hidden=true;menu.replaceChildren()}
  function show(){
@@ -1603,7 +1605,7 @@ function bindSearch(home){
    menu.hidden=false;
  }
  function update(){
-   if(home||S.q===box.value)return;
+   if(home||S!==boundState||S.q===box.value)return;
    S.q=box.value;S.n=10;draw();syncURL();
  }
  box.oninput=()=>{update();show()};
