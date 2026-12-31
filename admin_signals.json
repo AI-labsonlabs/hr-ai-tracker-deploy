@@ -6836,5 +6836,29 @@
     "date_event": "2026-11-16",
     "date_found": "2026-12-30",
     "summary": "FORVIA launched the HiRo agentic-AI HR assistant for FORVIA HELLA employees in Germany and Romania to make People Services simpler, faster, and more accessible."
+  },
+  {
+    "company_name": "Gap Inc.",
+    "HR_domain": "Recruiting",
+    "signal_type": "B",
+    "source_type": "press release",
+    "source_urls": [
+      "https://gapinc-prod.azurewebsites.net/en-us/articles/2026/10/gap-inc-reimagines-holiday-hiring-with-ai-tools-to"
+    ],
+    "date_event": "2026-10-23",
+    "date_found": "2026-12-31",
+    "summary": "Reported deploying Bridgette, a Paradox-based AI career guide integrated with Workday, across more than 100 stores and six distribution centers. Nearly 45,000 candidates used it and it scheduled more than 7,000 interviews during the pilot."
+  },
+  {
+    "company_name": "General Mills",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "press release",
+    "source_urls": [
+      "https://prod-preview.blog.generalmills.com/news-and-stories/press-releases/general-mills-reports-its-imact-in-2026-global-responsibility-report?utm_source=openai"
+    ],
+    "date_event": "2026-04-15",
+    "date_found": "2026-12-31",
+    "summary": "Disclosed continued use of an AI-based leadership-coaching platform for managers. Its 2026 responsibility report also documented companywide MillsChat availability and an AI Academy used by more than 4,000 employees."
   }
 ]
