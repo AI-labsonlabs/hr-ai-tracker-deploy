@@ -430,6 +430,12 @@ summary{cursor:pointer}
 #adoption button.area:hover,#adoption button.action:hover,#adoption button.chip:hover{text-decoration:none}
 #adoption .area:hover strong,#adoption .record h3 button:hover{color:var(--purple)}
 #adoption button.primary{color:#fff}
+#adoption .search{position:relative}
+#adoption #employerChoices{position:absolute;z-index:6;top:calc(100% + 6px);left:0;right:0;max-height:min(21rem,45vh);overflow:auto;padding:8px;background:white;border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 22px #1818311a;color:var(--ink)}
+#adoption #employerChoices .eyebrow{padding:6px 10px;font-size:.75rem}
+#adoption #employerChoices button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px;border-radius:6px;min-height:44px;font-size:.95rem;white-space:normal;overflow-wrap:anywhere}
+#adoption #employerChoices button:is(:hover,:focus-visible){color:var(--p);background:var(--light)}
+#adoption #employerChoices span{font-size:.85rem;color:var(--mut);flex-shrink:0}
 #adoption .search input{width:100%;min-width:0}
 #adoption .hero>div,#adoption .feature,#adoption .controls>*,#adoption #moreTasks label{min-width:0}
 #adoption .controls{grid-template-columns:minmax(0,1.65fr) repeat(2,minmax(0,1fr))}
@@ -1502,18 +1508,58 @@ const aliases={'payroll-review':'payroll checks pay anomalies payroll errors pay
  }
  const defaultState=()=>({a:-1,collection:'',k:'',q:'',ind:'',domain:'',e:'yes',n:10});
  let S=defaultState(),slide=0,landing=true;
- // Employer names and aliases take precedence over unrelated words in case text.
- // Keep ambiguous normalized names separate from unambiguous matches.
- const caseEmployers=new Map();
+ // Resolve employers independently of the evidence filter and full-text index.
+ const caseEmployers=new Map(),compactNames=new Map(),caseCounts=new Map();
+ for(const x of D)caseCounts.set(x.org,(caseCounts.get(x.org)||0)+1);
+ function register(index,key,org){
+   if(key)index.set(key,index.has(key)&&index.get(key)!==org?null:org);
+ }
  for(const [org,labels] of employerNames)for(const label of labels){
    const key=norm(label);
-   if(key)caseEmployers.set(key,caseEmployers.has(key)&&caseEmployers.get(key)!==org?null:org);
+   register(caseEmployers,key,org);
+   register(compactNames,key.replace(/ /g,''),org);
  }
- function employerFor(q){
-   if(!q)return null;
+ function exactEmployer(q){
    const key=norm(q);
-   return employerLookup.get(q.toLowerCase().trim())||caseEmployers.get(key)||null;
+   return employerLookup.get(q.trim().toLowerCase())||caseEmployers.get(key)||
+     compactNames.get(key.replace(/ /g,''))||null;
  }
+ const labelIndex=[...caseEmployers].filter(([,org])=>caseCounts.has(org));
+ function employerChoices(q){
+   const key=norm(q);
+   if(key.length<2)return [];
+   const exact=exactEmployer(q);
+   if(exact)return caseCounts.has(exact)?[exact]:[];
+   const found=new Map();
+   for(const [label,org] of labelIndex){
+     const rank=label.startsWith(key)?0:label.includes(' '+key)?1:2;
+     if(rank<2&&rank<(found.get(org)??2))found.set(org,rank);
+   }
+   return [...found.keys()].sort((a,b)=>found.get(a)-found.get(b)||displayName(a).localeCompare(displayName(b))).slice(0,5);
+ }
+ function searchIntent(input){
+   const key=norm(input);
+   const full=exactEmployer(input);
+   if(full)return {org:full,term:''};
+   // Recognize legal suffixes only after checking the full name for collisions.
+   const simple=key.replace(/^the /,'').replace(/(?: (?:inc|incorporated|corp|corporation|llc|ltd|limited|plc|companies))+$/,'');
+   const legal=simple!==key&&simple.includes(' ')&&exactEmployer(simple);
+   if(legal)return {org:legal,term:''};
+   // A multiword name can also qualify a task or tool, e.g. "Capital Group Workday".
+   for(let end=key.lastIndexOf(' ');end>0;end=key.lastIndexOf(' ',end-1)){
+     const name=key.slice(0,end);
+     if(!name.includes(' '))break;
+     const org=caseEmployers.get(name);
+     if(org)return {org,term:key.slice(end+1)};
+   }
+   // Avoid unrelated text matches while the second word of a unique name is in progress.
+   if(/^[a-z0-9]{4,} ./.test(key)){
+     const orgs=new Set(labelIndex.filter(([label])=>label.startsWith(key)).map(([,org])=>org));
+     if(orgs.size===1)return {org:[...orgs][0],term:''};
+   }
+   return {org:null,term:key};
+ }
+ function employerFor(q){return searchIntent(q).org}
  const caseVendors=new Map(Object.entries(T).filter(([k,t])=>t.kind==='vendor'&&directory.items[k]).map(([k,t])=>[norm(t.name),k]));
  function base(s,org=employerFor(s.q)){
    const collection=collections[s.collection];
@@ -1537,10 +1583,51 @@ const aliases={'payroll-review':'payroll checks pay anomalies payroll errors pay
 }
 function filtered(s){
  const pins=s.collection?collections[s.collection].ids:s.a>=0?F[s.a][4]:['bayer-case-summary','cardinal-pay-errors','anew-schedule','abinbev-comments','dcm-tickets','clubmed-payroll'];
- const org=employerFor(s.q),q=org?'':norm(s.q);if(q)indexText();
+ const {org,term:q}=searchIntent(s.q);if(q)indexText();
  return base(s,org).filter(x=>(!s.k||(s.k==='unmapped'?!x.gg.length:x.gg.includes(s.k)))).map(x=>[x,match(x,q),pins.includes(x.id)?pins.length-pins.indexOf(x.id):0]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||Number(a[0].stage==='other')-Number(b[0].stage==='other')||b[0].date.localeCompare(a[0].date)||a[0].title.localeCompare(b[0].title)).map(r=>r[0])
 }
-function search(home=false){return '<form role="search" class="search" id="search">'+searchIcon+'<input aria-label="Search cases, employers, or tools" autocomplete="off" type="search" id="caseSearch" placeholder="'+(home?'Task, employer, or tool':'Search cases, employers, or tools')+'" value="'+esc(S.q)+'">'+(home?'<button aria-label="Search cases">Find →</button>':'')+'</form>'}
+function search(home=false){
+ return '<form role="search" class="search" id="search">'+searchIcon+
+ '<input aria-label="Search cases, employers, or tools" aria-controls="employerChoices" autocomplete="off" type="search" id="caseSearch" placeholder="'+(home?'Task, employer, or tool':'Search cases, employers, or tools')+'" value="'+esc(S.q)+'">'+
+ (home?'<button aria-label="Search cases">Find →</button>':'')+
+ '<div id="employerChoices" role="group" aria-label="Matching employers" hidden></div></form>';
+}
+function bindSearch(home){
+ const form=$('search'),box=$('caseSearch'),menu=$('employerChoices');
+ function close(){menu.hidden=true;menu.replaceChildren()}
+ function show(){
+   const choices=employerChoices(box.value);
+   if(!choices.length||(!home&&exactEmployer(box.value)))return close();
+   menu.innerHTML='<div class="eyebrow">Employers</div>'+choices.map(org=>
+    '<button type="button" data-find-employer="'+esc(org)+'"><b>'+esc(displayName(org))+'</b><span>'+qty(caseCounts.get(org))+'</span></button>').join('');
+   menu.hidden=false;
+ }
+ function update(){
+   if(home||S.q===box.value)return;
+   S.q=box.value;S.n=10;draw();syncURL();
+ }
+ box.oninput=()=>{update();show()};
+ box.onchange=update;
+ box.onfocus=show;
+ // Read the visible value on submit as well, including browser autocomplete.
+ form.onsubmit=e=>{
+   e.preventDefault();close();
+   if(home)return navigate(queryState(box.value.trim()));
+   update();$('chips').scrollIntoView({block:'start'});
+ };
+ form.onfocusout=e=>{if(!form.contains(e.relatedTarget))close()};
+ menu.onmousedown=e=>e.preventDefault();
+ form.onkeydown=e=>{
+   if(menu.hidden)return;
+   const rows=[...menu.querySelectorAll('button')],i=rows.indexOf(e.target);
+   if(e.key==='Escape'){e.preventDefault();box.focus();close()}
+   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     e.preventDefault();
+     const j=e.key==='ArrowDown'?i+1:i<0?rows.length-1:i-1;
+     (rows[j]||box).focus();
+   }
+ };
+}
 function feature(){
  if(!quick.length)return '';
  const arrows='<div class="flex step"><button aria-label="Previous example" data-step="-1" class="mini">'+back+'</button><button aria-label="Next example" class="mini" data-step="1">'+next+'</button></div>';
@@ -1550,6 +1637,7 @@ function feature(){
  ).join('');
 }
 function queryState(q){
+ if(employerFor(q))return {q};
  const key=norm(q.replace(/&/g,' and '));
  const a=F.findIndex(f=>f.slice(0,2).some(v=>norm(v.replace(/&/g,' and '))===key));
  const shortcut=Object.keys(collections).find(k=>norm(collections[k].name.replace(/&/g,' and '))===key||norm(k)===key);
@@ -1559,7 +1647,7 @@ function home(){
  $('adoption').innerHTML='<section class="hero"><div><div class="eyebrow">AI adoption</div><h1>What is AI doing in HR?</h1><p>Explore '+num(counts.use)+' confirmed examples from '+num(counts.employers)+' employers, including '+num(counts.pilot)+' pilots. Choose a function or task to see how employers use AI in their daily work.</p>'+search(true)+'<div class="line try"><span class="muted small">Try</span>'+prompts.map(([v,a,k])=>'<button class="chip" data-jump="'+a+'" data-key="'+k+'">'+v+'</button>').join('')+'</div><select aria-label="Jump to a function or task" id="jump"><option value="">Jump to a function or task…</option>'+groupOptions()+'</select></div><aside id="feature" class="feature" aria-live="polite">'+feature()+'</aside></section>'+
  '<div class="heading spread"><h2>Explore the employee lifecycle</h2><button data-browse class="small">Browse all confirmed cases →</button></div><div class="cols">'+B.map(groupCard).join('')+'</div>'+
  '<div class="spread under"><span>Shortcuts bring together confirmed cases from across HR.</span><button data-all>Include '+num(D.length-counts.use)+' cases where AI use is unclear →</button></div><p class="small muted footnote">Reviewed through '+when(reviewThrough)+'.</p>';
- $('search').onsubmit=e=>{e.preventDefault();navigate(queryState($('caseSearch').value.trim()))};
+ bindSearch(true);
  $('jump').onchange=()=>{
    const value=$('jump').value;
    if(value)navigate(destination(Object.hasOwn(collections,value)?value:Number(value)).filter);
@@ -1579,8 +1667,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  '<div class="line chips" id="chips"></div><div id="out"></div>';
 
    $('adoption').innerHTML=h;
-   $('search').onsubmit=e=>{e.preventDefault();draw();$('chips').scrollIntoView({block:'start'})};
-   $('caseSearch').oninput=()=>{S.q=$('caseSearch').value;S.n=10;draw()};
+   bindSearch(false);
    for(const id of ['a','ind'])$(id).onchange=()=>{
      const value=$(id).value;
      if(id==='a')return navigate({...S,a:+value,k:'',domain:'',n:10});
@@ -1609,7 +1696,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  }
  const chip=(k,v)=>'<button class="pill" data-drop="'+k+'" aria-label="Remove '+esc(v)+'">'+esc(v)+' ×</button>';
  if(S.collection)filters.push(chip('collection',collections[S.collection].name));
- if(S.a>=0)filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
+ if(S.a>=0)filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',org?'Employer · '+displayName(org)+(searchIntent(S.q).term?' · '+searchIntent(S.q).term:''):S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
  $('chips').innerHTML=filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
  let h='';
  if(S.k==='unmapped')h+='<div class="notice">These cases have employer evidence but no matching guide in Tools by task.</div>';
@@ -1623,6 +1710,9 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  }
  h+='<div class="spread totals"><b>'+total+'</b><span class="small muted">'+label+'</span></div>';
  if(/\b(pay|paycheck|payroll)\b/.test(norm(S.q))&&/\b(errors?|mistakes?|anomal(y|ies)|discrepanc(y|ies))\b/.test(norm(S.q))&&hits.length)h+='<p class="small muted" style="margin-bottom:15px">Includes potential errors, unusual changes, and missing payroll inputs.</p>';
+ if(org&&hits.length<caseCounts.get(org)){
+   h+='<button class="link" data-find-employer="'+esc(org)+'">Show all '+qty(caseCounts.get(org))+' for '+esc(displayName(org))+' →</button>';
+ }
  if(!hits.length){
  let other=!org&&S.e==='yes'?filtered({...S,e:'other'}).length:0;
  h+='<div class="empty"><h3>No cases match these filters</h3><p>Try a broader task or remove one filter.</p>'+(other?'<button data-other class="outline">See '+qty(other)+' with unclear AI use</button> ':'')+'<button class="primary" data-browse>Browse confirmed cases</button></div>';
@@ -1637,6 +1727,8 @@ const slug=s=>norm(s).replace(/ /g,'-');
 function fromQuery(query){
  const params=new URLSearchParams(query);
  const s=defaultState();
+ const employer=exactEmployer(params.get('employer')||'');
+ if(employer)s.q=employer;
  s.a=F.findIndex(f=>slug(f[1])===params.get('function'));
  const k=params.get('task');
  if(k==='unmapped'||Object.hasOwn(guides,k))s.k=k;
@@ -1687,6 +1779,7 @@ function chooseTask(k,selector){
 }
 function click(b){
  const d=b.dataset,has=k=>Object.hasOwn(d,k);
+ if(d.findEmployer&&caseCounts.has(d.findEmployer))return navigate({q:d.findEmployer});
  if(has('step')){
    slide=(slide+Number(d.step)+quick.length)%quick.length;
    $('feature').querySelectorAll('.featureSlide').forEach((panel,i)=>panel.toggleAttribute('inert',i!==slide));
@@ -2121,6 +2214,7 @@ function restorePage(state){
 function restoreView(view){
   limit=view.limit;
   for(const [key,value] of Object.entries(view.fields))if(browseFields.includes(key)&&$('#'+key))$('#'+key).value=value;
+  if(page==='cases'&&$('#caseSearch')&&$('#out'))$('#caseSearch').dispatchEvent(new Event('change'));
   if($('#taskBrowser'))taskBrowser.render();
   if($('#filtersToggle'))$('#filtersToggle').setAttribute('aria-expanded',view.expanded);
   if($('#results')){
@@ -2258,6 +2352,7 @@ case 'moreCases':{
  if(area)params.set('area',area);
  route('cases',params.toString(),{state:{q:modal.open?getval('allq'):getval('homeSearch')}});break;
 }case 'allEmployers':route('companies',modal.open?getval('allq'):getval('homeSearch'));break;case 'fullTech':route('tech',modal.open?getval('allq'):getval('homeSearch'));break}});
-go(initial(),['cases','tasks','tech','brief','updates','profile'].includes(initial())?startSearch():'');
+const savedCases=initial()==='cases'&&history.state?.p==='cases'&&history.state.q===startSearch()?history.state.d:null;
+go(initial(),['cases','tasks','tech','brief','updates','profile'].includes(initial())?startSearch():'',savedCases||'');
 })();
 </script></body></html>
