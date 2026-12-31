@@ -784,14 +784,17 @@ function makeDirectory(catalog, cases) {
   }
   // Resolve only reviewed build relationships. A channel, data source or
   // connected system cannot identify the product behind a private assistant.
+  function builderFor(c){
+    const builders=Object.keys(c.products).filter(k=>c.products[k]==='builder'&&!isInternal(k));
+    return builders.length===1?group(builders[0]):'';
+  }
   function taskSet(guide){
     const grouped=new Map(), local=[];
     for(const [caseId,tool] of Object.entries(guide.examples)){
       const c=cases.find(c=>c.id===caseId);
       const custom=tool.startsWith('@')||isInternal(tool);
-      const builders=custom?Object.keys(c.products).filter(k=>c.products[k]==='builder'&&!isInternal(k)):[];
-      if(custom&&builders.length!==1){local.push(c);continue;}
-      const id=group(custom?builders[0]:tool);
+      const id=custom?builderFor(c):group(tool);
+      if(!id){local.push(c);continue;}
       if(isInternal(id)){local.push(c);continue;}
       if(!grouped.has(id))grouped.set(id,{id,name:items[id].label||items[id].name,rows:[],builds:new Map(),aliases:[]});
       const t=grouped.get(id);
@@ -841,7 +844,7 @@ function makeDirectory(catalog, cases) {
     const used=rows.filter(active);
     return {rows,used,areas:distinct(used.flatMap(areasFor)),unclear:rows.filter(c=>!active(c))};
   }
-  return {areasFor,employerEvidence,taskSet,taskOptions,compareIndustries,get,exact,breakdown,keys,items,group,owner,families,overviewKeys,vendorKeys,isInternal,insights,direct,active,evidenceKind};
+  return {areasFor,employerEvidence,builderFor,taskSet,taskOptions,compareIndustries,get,exact,breakdown,keys,items,group,owner,families,overviewKeys,vendorKeys,isInternal,insights,direct,active,evidenceKind};
 }
 
 const directory=makeDirectory(T,C);
@@ -1350,6 +1353,24 @@ const landscape=(()=>{
  const keyOf=directory.group;
  const ids=c=>[...new Set(Object.keys(c.products).map(keyOf))];
  const direct=c=>confirmedAI(c)&&c.aiProduct&&Object.hasOwn(c.products,c.aiProduct)?keyOf(c.aiProduct):'';
+ // Resolve at the case level. A shared tool name is never enough to infer a platform.
+ const internal=directory.isInternal;
+ function platformFor(c){
+   const builder=directory.builderFor(c);
+   if(builder)return builder;
+   const platforms=Object.keys(c.products).filter(k=>!internal(k)&&['underlying platform','portal platform'].includes(c.products[k]));
+   return platforms.length===1?keyOf(platforms[0]):'';
+ }
+ function displayTools(c){
+   const platform=platformFor(c),keys=ids(c);
+   return platform?[platform,...keys.filter(k=>k!==platform&&!internal(k))]:keys;
+ }
+ // Only direct AI evidence feeds the numeric column. A verified build can
+ // qualify its platform for display without reassigning the assistant's work.
+ function aiBuild(c,k){
+   const actor=direct(c);
+   return confirmedAI(c)&&(!actor||internal(actor))&&directory.builderFor(c)===k;
+ }
  const employers=rows=>unique(rows.map(c=>c.company));
  const count=rows=>new Set(rows.map(c=>c.company)).size;
  const groups=new Map(names.map(n=>[n,[]]));
@@ -1459,26 +1480,65 @@ const landscape=(()=>{
  }
  function tally(rows){
    const map=new Map();
-   for(const c of rows)for(const k of ids(c)){
+   for(const c of rows)for(const k of displayTools(c)){
      if(!map.has(k))map.set(k,[]);
      map.get(k).push(c);
    }
-   return [...map].map(([k,rows])=>({k,rows,n:count(rows),ai:count(rows.filter(c=>direct(c)===k)),tier:T[k].kind==='vendor'?2:T[k].kind==='internal'?1:0}))
-    .sort((a,b)=>a.tier-b.tier||b.n-a.n||b.ai-a.ai||tool(a.k).localeCompare(tool(b.k)));
+   return [...map].map(([k,rows])=>{
+     const builds=rows.filter(c=>platformFor(c)===k);
+     const applications=unique(builds.flatMap(c=>ids(c).filter(internal)));
+     const directRows=rows.filter(c=>direct(c)===k);
+     const via=rows.filter(c=>aiBuild(c,k));
+     return {k,rows,n:count(rows),ai:count(directRows),applications,via:count(via),
+       reach:count([...directRows,...via]),tier:internal(k)?2:T[k].kind==='vendor'?1:0};
+   }).sort((a,b)=>a.tier-b.tier||b.n-a.n||b.ai-a.ai||tool(a.k).localeCompare(tool(b.k)));
+ }
+ function platformCaption(t){
+   if(t.tier===2)return 'Internal tool';
+   if(t.applications.length)return 'Platform for '+numberOf(t.applications.length,'internal tool');
+   if(t.via)return 'Used to build internal AI';
+   return t.tier===1?'Vendor name only':'';
+ }
+ function exampleContext(c,k){
+   if(!k)return '';
+   const actor=direct(c),platform=platformFor(c);
+   if(platform===k&&actor&&internal(actor))return 'Internal tool · '+tool(actor);
+   if(confirmedAI(c)&&actor!==k){
+     if(actor)return 'AI performed by '+tool(actor);
+     if(aiBuild(c,k))return 'Custom AI built with '+tool(k);
+     return 'AI confirmed for this task';
+   }
+   return '';
  }
  function example(c,k){
-   const supporting=k&&confirmedAI(c)&&direct(c)!==k;
+   const context=exampleContext(c,k);
    return '<button class="lxExample" data-case="'+H(c.id)+'"><span><strong>'+H(displayName(c.company))+'</strong> '+evidenceBadge(c)+
-    '<span class="lxTitle">'+H(c.title)+'</span>'+(supporting?'<span class="meta">'+(direct(c)?'AI performed by '+H(tool(direct(c))):'AI confirmed for this task')+'</span>':'')+'</span>'+arrow+'</button>';
+    '<span class="lxTitle">'+H(c.title)+'</span>'+(context?'<span class="meta">'+H(context)+'</span>':'')+'</span>'+arrow+'</button>';
  }
  function preview(){
-   const {k,n,rows,ai}=current;
-   const ordered=[...rows].sort((a,b)=>Number(direct(b)===k)-Number(direct(a)===k)||Number(confirmedAI(b))-Number(confirmedAI(a)));
+   const {k,n,rows,ai,via,applications}=current;
+   const score=c=>direct(c)===k?3:aiBuild(c,k)?2:confirmedAI(c)?1:0;
+   const ordered=[...rows].sort((a,b)=>score(b)-score(a));
    const shown=[...new Set(ordered.map(c=>c.company))].slice(0,3).map(n=>ordered.find(c=>c.company===n));
+   // Show different implementations when a single employer has several.
+   if(applications.length>1&&shown.length<3){
+     const seen=new Set(shown.map(direct));
+     for(const c of ordered){
+       if(shown.length===3)break;
+       if(!applications.includes(direct(c))||seen.has(direct(c)))continue;
+       shown.push(c);seen.add(direct(c));
+     }
+   }
+   const metrics=[numberOf(n,'employer')+' with cases'];
+   if(ai)metrics.push(ai+' with confirmed AI use of this tool');
+   if(via&&via===n&&!ai&&applications.length){
+     metrics.splice(0,1,numberOf(n,'employer'),numberOf(applications.length,'internal tool'),numberOf(rows.length,'case'));
+   }else if(via)metrics.push(numberOf(via,'employer')+' using AI through custom tools');
+   if(!ai&&!via)metrics.push('No confirmed AI use of this tool in these cases');
    const matching=(s.task?[s.task]:guides(rows)).find(id=>taskOptions(id).some(t=>t.id===k&&t.rows.some(c=>rows.includes(c))));
    return '<div class="lxDetail" id="lxDetail" tabindex="-1"><button class="link lxBack" data-lx="return">↑ Back to tools</button><div class="lxLine"><h2>'+H(tool(k))+'</h2>'+
      (matching?'<button class="link" data-guide="'+H(matching)+'" data-anchor="'+H(k)+'">Compare tools →</button>':'')+'</div>'+
-     '<p class="small">'+numberOf(n,'employer')+' with cases · '+(ai?ai+' with confirmed AI use of this tool':'No confirmed AI use of this tool in these cases')+'</p>'+
+     '<p class="small">'+metrics.join(' · ')+'</p>'+
      capabilityCatalog.preview(k,s.fn)+
      shown.map(c=>example(c,k)).join('')+'<div class="lxFoot">'+(rows.length>shown.length?'<button class="link" data-lx="examples">See all '+rows.length+' cases →</button>':'')+
      '<button class="link" data-tech="'+H(k)+'">Tool profile →</button></div></div>';
@@ -1495,25 +1555,31 @@ const landscape=(()=>{
    const localKeys=guides(fnRows);
    if(!localKeys.includes(s.task))s.task='';
    const subset=s.task?fnRows.filter(c=>Object.hasOwn(G[s.task].examples,c.id)):fnRows;
-   // Keep the most documented products visible and reserve up to three spots
-   // for tools with direct AI evidence, including employer-built tools.
-   const ranked=tally(subset);
-   const featured=ranked.filter(t=>t.ai>0).sort((a,b)=>b.ai-a.ai||b.n-a.n||tool(a.k).localeCompare(tool(b.k))).slice(0,3);
-   items=[...new Set([...ranked.slice(0,3),...featured,...ranked])];
-   current=items.find(t=>t.k===s.tool)||items[0];
+   // Feature reusable technologies. Keep unlinked internal names in the
+   // expanded list and all original names in the source records.
+   const noDirect=t=>t.via?'This platform supports internal AI tools. Only direct use counts in this column.':'No confirmed examples in the selected cases';
+   const ranked=tally(subset),publicTools=ranked.filter(t=>!internal(t.k));
+   const featured=publicTools.filter(t=>t.reach).sort((a,b)=>b.reach-a.reach||b.ai-a.ai||b.n-a.n||tool(a.k).localeCompare(tool(b.k))).slice(0,3);
+   items=[...new Set([...publicTools.slice(0,3),...featured,...ranked])];
+   const shortSize=Math.min(6,publicTools.length);
+   // Older product links may refer to a custom name. Only redirect an unambiguous match.
+   const old=items.find(t=>t.k===s.tool);
+   const mapped=items.filter(t=>t.applications.includes(s.tool));
+   current=old||(mapped.length===1?mapped[0]:null)||items[0];
+   if(!s.wide&&current&&internal(current.k)&&shortSize)current=items[0];
    const n=count(subset),ai=count(subset.filter(confirmedAI)),specific=count(subset.filter(direct));
    const heading=label(s.fn)+(s.industry?' in '+s.industry:'')+(s.all?(s.industry?'':' across all employers'):s.industry?' · Fortune 100':' in the Fortune 100');
    const summary='<div class="lxIntro"><h2>'+H(heading)+'</h2>'+(s.task?'<p><strong>'+H(G[s.task].title)+'</strong></p>':'')+'<p>'+n.toLocaleString('en-US')+' of '+peers.length.toLocaleString('en-US')+(peers.length===1?' employer':' employers')+' with cases · '+ai+' with confirmed AI use · '+specific+' with a named AI tool</p>'+
      '<button class="link" data-lx="function">Browse '+numberOf(subset.length,'case')+' →</button></div>';
-   const size=s.wide?items.length:6;
+   const size=s.wide||!shortSize?items.length:shortSize;
    const listing=items.slice(0,size);
    if(current&&!listing.includes(current))listing[listing.length-1]=current;
    const task=localKeys.length?dropdown('Task','All tasks',localKeys.map(k=>[k,G[k].title]),s.task):'';
-   const left='<section class="lxTable'+(s.wide?' lxWide':'')+'"><div class="lxLine"><h3>'+(s.wide||items.length<=6?'Tools':'Featured tools')+'</h3>'+task+'</div>'+
+   const left='<section class="lxTable'+(s.wide?' lxWide':'')+'"><div class="lxLine"><h3>'+(!shortSize&&items.length?'Internal tools':s.wide||items.length<=shortSize?'Tools':'Featured tools')+'</h3>'+task+'</div>'+
      (items.length?'<div class="lxRow lxLabels"><span>Technology</span><span>Employers<br>with cases</span><span>Employers with confirmed AI use of this tool</span></div>'+
      listing.map(t=>'<button class="lxRow" data-lx="pick" data-value="'+H(t.k)+'" aria-pressed="'+(t===current)+'"><span>'+H(tool(t.k))+
-       (t.tier?'<small class="meta">'+(t.tier===2?'Vendor name only':'Internal tool')+'</small>':'')+'</span><span>'+t.n+'<span class="srOnly"> employers with cases</span></span><span>'+(t.ai?t.ai+'<span class="srOnly"> employers with confirmed AI use of this tool</span>':'<span class="lxDash" title="No confirmed examples in the selected cases"><span aria-hidden="true">—</span><span class="srOnly">No confirmed examples in the selected cases</span></span>')+'</span>'+arrow+'</button>').join('')+
-     (items.length>6?'<button class="lxMore link" data-lx="wide">'+(s.wide?'Show fewer tools ↑':'See all '+items.length+' technologies ↓')+'</button>':''):
+       (platformCaption(t)?'<small class="meta">'+H(platformCaption(t))+'</small>':'')+'</span><span>'+t.n+'<span class="srOnly"> employers with cases</span></span><span>'+(t.ai?t.ai+'<span class="srOnly"> employers with confirmed AI use of this tool</span>':'<span class="lxDash" title="'+noDirect(t)+'"><span aria-hidden="true">—</span><span class="srOnly">'+noDirect(t)+'</span></span>')+'</span>'+arrow+'</button>').join('')+
+     (shortSize&&items.length>shortSize?'<button class="lxMore link" data-lx="wide" data-start="'+(shortSize+1)+'">'+(s.wide?'Show fewer tools ↑':'See all '+items.length+' technologies ↓')+'</button>':''):
      '<p class="lxMore">These cases describe the work without naming a tool.</p>')+'</section>';
    return fnBar+summary+'<div class="lxGrid">'+left+(current?preview():'<div class="lxDetail"><h3>Employer cases</h3>'+subset.slice(0,3).map(c=>example(c)).join('')+'<button class="link lxMore" data-lx="subset">Browse '+numberOf(subset.length,'case')+' →</button></div>')+'</div>';
  }
@@ -1536,7 +1602,7 @@ const landscape=(()=>{
      const cases=[...col].sort((a,b)=>Number(!!ids(b).length)-Number(!!ids(a).length)||Number(ids(b).includes(s.platform))-Number(ids(a).includes(s.platform))||Number(!!direct(b))-Number(!!direct(a))||ids(b).length-ids(a).length);
      const ref=i+'-'+functions.indexOf(f),open=s.cell===ref;
      if(open)selected=cases;
-     const first=cases[0],products=ids(first);
+     const first=cases[0],products=displayTools(first);
      return '<td><button data-lx="cell" data-value="'+ref+'" aria-expanded="'+open+'" aria-label="'+name+', '+H(label(f))+', '+numberOf(cases.length,'case')+'">'+prefix+
       '<span class="lxProduct">'+H(products.slice(0,2).map(tool).join(' + ')||'View case')+(products.length>2?' +'+(products.length-2):'')+arrow+'</span>'+
       H(first.title)+(cases.length>1?'<span class="lxExtra">+'+(cases.length-1)+' more</span>':'')+'</button></td>';
@@ -1613,7 +1679,7 @@ const landscape=(()=>{
     }
     return;
    }
-   if(a==='wide'){s.wide=!s.wide;draw(s.wide?'.lxTable button.lxRow:nth-of-type(7)':'[data-lx="pick"][aria-pressed="true"]');return}
+   if(a==='wide'){s.wide=!s.wide;draw(s.wide?'.lxTable button.lxRow:nth-of-type('+b.dataset.start+')':'[data-lx="pick"][aria-pressed="true"]');return}
    if(a==='reset'){s=parse('?view='+s.view);draw('#lxGroup');return}
    if(a==='fn'){s.fn=v;s.task='';s.tool='';s.wide=false;draw(focus)}
  }
@@ -2489,14 +2555,14 @@ function method(){
         '<p>One case can appear in multiple HR areas. We count it once in the total. An employer with several cases also counts once in the employer total.</p>'],
       ['How do AI capabilities differ from confirmed use?',
         '<p>Product documentation describes what a tool can do. We count an employer when a case identifies that tool performing an AI task, including a documented test. A dash means the selected cases contain no confirmed example for that tool.</p>'+
-        '<p>For example, an assistant can use employee records from Workday. We credit the assistant for the AI task and list Workday as the connected system. Featured tools include widely documented products and up to three tools with confirmed AI use.</p>'],
+        '<p>For example, an assistant can use employee records from Workday. We credit the assistant for the AI task and list Workday as the connected system. Featured tools include widely documented products and platforms used to build internal AI tools.</p>'],
       ['How do industry comparisons count employers?',
         '<p>We start with all published cases in each industry. The number shown counts employers with a named vendor or tool that matches your filters. Each employer counts once per row, even if several cases feature the same tool.</p>'+
         '<p>Choose <strong>Product or named tool</strong> to include internal tools. Select <strong>Show only tools that performed an AI task</strong> to see cases where the source identifies the tool that does the AI work.</p>'],
       ['Do higher counts mean greater adoption or market share?',
         '<p>No. The counts show how much public evidence we found. A company that publishes more can have more cases than a company with wider internal use. Use the comparisons to find examples. They can’t tell you which employer leads an industry or which tool has the largest market share.</p>'],
       ['How do you compare custom assistants and product editions?',
-        '<p>In <button class="link" data-go="tasks">Tools by task</button>, we group custom assistants under their building platform when the source identifies it. For example, two differently named assistants built with Copilot Studio count under Copilot Studio. Each employer counts once per tool for that task.</p>'+
+        '<p>In <button class="link" data-go="tech">Technologies</button> and <button class="link" data-go="tasks">Tools by task</button>, we group internal assistants under the platform an employer uses to build them. The case shows the internal name. The confirmed AI column counts only tools that perform the AI task themselves. For example, two differently named assistants built with Copilot Studio count under Copilot Studio. Each employer counts once per tool for that task.</p>'+
         '<p>We group related editions used for the same work and keep the edition name when the source gives it. A reference to Microsoft Copilot alone leaves the edition open. Copilot Studio has a separate entry because teams use it to build agents.</p>']
     ]],
     ['Using the tracker',[
