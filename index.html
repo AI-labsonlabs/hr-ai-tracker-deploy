@@ -893,6 +893,8 @@ button.lxRow>span:nth-child(3){color:#056650}
 .recSources>a.cite:after{content:none}.recSources>a.cite svg{margin-left:.28em;vertical-align:-.19em}.recSources>a.cite{text-decoration:none} #adoption .record.combined p{text-wrap:pretty} #adoption .combined .resultBrief strong{text-wrap:balance}
 .recSources>a.cite:hover{text-decoration:underline}
 @media(max-width:740px){#adoption .combined h3 .taskTitle{font-size:1.125rem}.recSources>a.cite,#adoption .combined .recSources>a.cite{padding:.3rem 0}}
+/* Keep the top edge and tab widths stable as the profile changes height. */
+dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;overflow-anchor:none}
 .techView{overflow-wrap:anywhere;--teal:#086657}
 .inside .techView h2{font:750 clamp(1.45rem,3vw,1.9rem)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em;margin:0 0 .55rem;text-wrap:pretty}
 .techView .toolSummary{color:#46465f;line-height:1.5;text-wrap:pretty;font-size:1rem;margin:0 0 .75rem}
