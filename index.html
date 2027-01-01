@@ -892,11 +892,6 @@ button.lxRow>span:nth-child(3){color:#056650}
 .recSources>a.cite,#adoption .combined .recSources>a.cite{font-size:.88rem;display:inline-block;font-weight:600;max-width:100%;overflow-wrap:anywhere;margin:0;padding:.13rem 0;color:var(--purple)}
 .recSources>a.cite:after{content:none}.recSources>a.cite svg{margin-left:.28em;vertical-align:-.19em}.recSources>a.cite{text-decoration:none} #adoption .record.combined p{text-wrap:pretty} #adoption .combined .resultBrief strong{text-wrap:balance}
 .recSources>a.cite:hover{text-decoration:underline}
-.functionToolPanel .caseList h3.space{font-size:.97rem;margin:.95rem 0 0;color:var(--muted)}
-.functionToolPanel .relatedCase h4{font-size:1rem;line-height:1.35;margin:.25rem 0}
-.functionToolPanel .relatedCase .recSources{border:0;padding-top:.25rem}
-.functionToolPanel .relatedCase .resultBrief{margin:.65rem 0}
-.functionToolPanel{overflow-wrap:anywhere}
 @media(max-width:740px){#adoption .combined h3 .taskTitle{font-size:1.125rem}.recSources>a.cite,#adoption .combined .recSources>a.cite{padding:.3rem 0}}
 .techView{overflow-wrap:anywhere;--teal:#086657}
 .inside .techView h2{font:750 clamp(1.45rem,3vw,1.9rem)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em;margin:0 0 .55rem;text-wrap:pretty}
@@ -1343,13 +1338,13 @@ function taskHeading(c){
   }
   return title;
 }
-function profileCase(c,k,industry='',quick=false){
+function profileCase(c,k,industry=''){
   const company=displayName(c.company),ai=confirmedAI(c),credit=ai?c.aiProduct:null;
   const products=Object.keys(c.products);
   const named=credit?[credit]:ai?[]:products.filter(id=>!['builder','channel','data source','access point','infrastructure','system supported'].includes(c.products[id]));
   const tool=id=>{
     const name=techName(id),text=H(name);
-    return !quick&&directory.group(id)===k?'<span class="pcTool">'+text+'</span>':
+    return directory.group(id)===k?'<span class="pcTool">'+text+'</span>':
      '<button class="pcTool" data-tech="'+H(id)+'" data-scope="'+H(industry)+'" aria-label="View '+H(name)+' technology profile">'+text+'</button>';
   };
   const otherNames=named.filter(id=>id!==k&&techName(id)!==techName(k));
@@ -1365,7 +1360,7 @@ function profileCase(c,k,industry='',quick=false){
     '<span class="pcByline">'+(withTool?'<span class="pcProduct">'+withTool+'</span> ':'')+'<span class="pcAt">at <button class="pcCompany" data-company="'+H(c.company)+'" aria-label="View '+H(company)+' profile">'+H(company)+'</button></span></span></h4>';
   const caption=[c.stage==='pilot'?'Pilot':'',c.unit||''].filter(Boolean).join(' · ');
   const body=ai?adoption.summary(c):c.story;
-  return '<article class="example pcRow'+(quick?' relatedCase':'')+'" data-example="'+H(c.id)+'" data-task="'+H(c.task)+'">'+title+
+  return '<article class="example pcRow" data-example="'+H(c.id)+'" data-task="'+H(c.task)+'">'+title+
     (caption?'<p class="creditLine">'+H(caption)+'</p>':'')+'<p class="pcDescription">'+H(body)+'</p>'+functionSources(c)+adoption.outcome(c)+'</article>';
 }
 
@@ -1396,7 +1391,9 @@ function switchTechPane(btn){
   for(const option of view.querySelectorAll('[data-tech-pane]'))option.setAttribute('aria-pressed',option===btn);
   for(const pane of view.querySelectorAll('[data-tech-body]'))pane.hidden=pane.dataset.techBody!==btn.dataset.techPane;
 }
-function fullTech(k,industry,fn,mode){
+function tech(key,industry='',fn=''){
+  const k=directory.group(key);
+  if(Object.hasOwn(directory.items,k))countUsage('Tool:'+k);
   const t=directory.get(k,industry,'all',fn),direct=directory.get(k,industry,'product',fn);
   const directIds=new Set(direct.rows.map(c=>c.id));
   const other=t.rows.filter(c=>!directory.active(c));
@@ -1463,20 +1460,6 @@ function functionSources(c){
    const host=names[i],suffix=names.filter(h=>h===host).length>1?' '+names.slice(0,i+1).filter(h=>h===host).length:'';
    return '<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer" class="cite" aria-label="'+H(host+suffix+' for '+displayName(c.company)+' · '+c.title+' (opens in a new tab)')+'">'+H(host+suffix)+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>';
  }).join('')+'</div>';
-}
-function tech(key,industry='',mode='all',fn=''){
-  const related=mode==='function-cases';
-  const k=directory.group(key);
-  if(Object.hasOwn(directory.items,k))countUsage('Tool:'+k);
-  if(!related)return fullTech(k,industry,fn,mode);
-  const t=directory.get(k,industry,'product');
-  t.rows=t.rows.filter(c=>c.aiProduct===key&&adoption.includesCase(fn,c.id));
-  t.employers=t.employers.filter(n=>t.rows.some(c=>c.company===n));
-  const list=t.employers.map(n=>'<section class="companyGroup" data-employer="'+H(n)+'">'+
-    t.rows.filter(c=>c.company===n).map(c=>profileCase(c,key,industry,true)).join('')+'</section>').join('');
-  openPanel('Technology directory','<div class="functionToolPanel"><h2>'+H(techName(key))+'</h2>'+
-    '<p class="intro">'+H(T[key]?.description||t.description)+'</p><button class="link ten" data-tech="'+H(key)+'">Full technology profile →</button>'+
-    '<div class="caseList pcList"><h3 class="space">'+numberOf(t.employers.length,'employer')+' · '+numberOf(t.rows.length,'case')+'</h3>'+list+'</div></div>');
 }
 const nav={home:'Overview',cases:'AI adoption',tech:'Technologies',companies:'Employers',jobs:'Hiring',compare:'Compare'};
 const icons={search:'<circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>',mark:'<path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',company:'<path d="M2 21h20M5 21V3h10v18M15 9h5v12M8 7h1m3 0h.1M8 11h1m3 0h.1M8 15h1m3 0h.1"/>',pulse:'<path d="M2 12h4l3-9 5 18 3-9h5"/>',box:'<path d="m12 2 10 5.5v9L12 22 2 16.5v-9zM2 7.5 12 13l10-5.5M12 13v9M7 5l10 5.4"/>',book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',compare:'<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>'};
@@ -4217,8 +4200,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    const label=confirmed?'':evidenceBadge(x.raw);
 
    const task=taskHeading(x.raw);
-   const fn=F[S.a]?.[0]||'',viewName=F[S.a]?.[1];
-   const techButton=(key,name,related=false)=>'<button class="toolName" data-tech="'+esc(key)+'"'+(related?' data-mode="function-cases" data-function="'+esc(fn)+'"':'')+' aria-haspopup="dialog" aria-label="'+esc(name+(related?' cases in '+viewName:' technology profile'))+'">'+esc(name)+'</button>';
+   const techButton=(key,name)=>'<button class="toolName" data-tech="'+esc(key)+'" aria-haspopup="dialog" aria-label="'+esc(name+' technology profile')+'">'+esc(name)+'</button>';
    const context=functionContext[x.id]||'Tool not specified';
    const links={
       'sace-hr':[["Azure AI","azure"],["Copilot","ms-copilot"]],
@@ -4239,7 +4221,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    }
    if(!confirmed)contextText=Object.keys(x.raw.products).map(key=>techButton(key,techName(key))).join(', ');
    const contextLabel=contextText?'<span class="recProduct toolContext">'+(confirmed?'':'Related technology · ')+contextText+'</span> ':'';
-   const product=x.actor?'<span class="recProduct"><span class="withWord">with </span>'+techButton(x.raw.aiProduct,x.actor,true)+'</span> ':contextLabel;
+   const product=x.actor?'<span class="recProduct"><span class="withWord">with </span>'+techButton(x.raw.aiProduct,x.actor)+'</span> ':contextLabel;
    const org='<button class="orgName" data-company="'+esc(x.org)+'" aria-label="View '+esc(x.co)+' profile"><span class="atSign">@&nbsp;</span>'+esc(x.co)+'</button>';
    return '<article class="record combined" data-record="'+esc(x.id)+'">'+((scope||label)?'<div class="line tight">'+label+scope+'</div>':'')+
     '<div class="recHeading"><h3><span class="taskTitle">'+esc(task)+'</span> <span class="attribution">'+product+org+'</span></h3>'+bookmark(x.id)+'</div>'+
@@ -4406,7 +4388,7 @@ function related(c){
  const links=idx.get(c.id).fn.map(i=>'<button class="chip" data-related-function="'+functionSlug(F[i])+'">'+esc(F[i][1])+' →</button>');
  return links.length?'<h3>Explore related cases</h3><div class="links">'+links.join('')+'</div>':'';
 }
-return {mount,snapshot,click,query,related,summary:c=>functionCopy[c.id]||c.story,outcome:functionOutcome,context:c=>functionContext[c.id],includesCase:(fn,id)=>!fn||idx.get(id)?.fn.some(i=>F[i][0]===fn)};
+return {mount,snapshot,click,query,related,summary:c=>functionCopy[c.id]||c.story,outcome:functionOutcome,context:c=>functionContext[c.id]};
 })();
 
 function taskCompare(query){
@@ -4923,7 +4905,7 @@ else if(x.guide)showTask(x.guide,x.anchor,x.second,x.example);else if(x.sector!=
 else if(x.relatedFunction)route('cases','function='+encodeURIComponent(x.relatedFunction));
 else if(x.go)route(x.go,x.go==='cases'&&x.entire!==undefined?'evidence=all':'');
 else if(page==='cases'&&b.closest('#adoption')&&!x.save&&!x.case&&!x.company&&!x.tech)adoption.click(b);else if(x.save)save(x.save);else if(x.case)casePanel(byId(x.case));else if(x.company)company(x.company);else if(x.tech){
-  tech(x.tech,x.scope,x.mode,x.function);
+  tech(x.tech,x.scope,x.function);
 }else if(x.story!==undefined)story(+x.story);else if(x.suggest){$('#allq').value=x.suggest;$('#allq').focus();suggest()}
 else if(x.job)route('jobs',x.job);else if(x.pair){let [a,b]=x.pair.split('|');peers=[a,b||(a==='SoFi'?'Toast':'SoFi')];route('compare')}
 else if(x.quick){quick=x.quick;frontLimit=5;front()}
