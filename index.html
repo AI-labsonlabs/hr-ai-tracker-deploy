@@ -1012,11 +1012,11 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 .emActions [data-go="companies"]:before,.emActions [data-act="returnList"]:before{content:"";width:.45rem;height:.45rem;transform:rotate(45deg);border-left:2px solid;border-bottom:2px solid;margin-left:.25rem}
 .employerProfile h1{font:760 clamp(2.15rem,4.25vw,3.15rem)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.05em;margin:1.05rem 0 .4rem}
 .employerProfile .emIntro{color:var(--dim);font-size:1.07rem;margin:0}
-.emGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:1.65rem}
+.emGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
 .emCase{border:1px solid var(--rule);background:white;border-radius:16px;padding:clamp(1.15rem,2.05vw,1.65rem);display:flex;flex-direction:column}
 .emCase .emHead{display:flex;align-items:flex-start;justify-content:space-between;gap:.35rem}
 .emCase .emHead .icon{flex:none;margin:-.37rem -.45rem 0 0}
-.emCase h2{min-width:0;margin:0;font:720 1.38rem/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.036em;text-wrap:pretty}
+.emCase :is(h2,h3){min-width:0;margin:0;font:720 1.38rem/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.036em;text-wrap:pretty}
 .emHead .emBy{display:block;margin-top:.36rem;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--dim);line-height:1.4}
 .emHead .toolName{font-weight:650;letter-spacing:-.012em;color:#086657;text-decoration:underline;text-decoration-color:#acd2c8;text-underline-offset:3px;text-align:left;max-width:100%;vertical-align:baseline}
 .emHead .toolName:hover,.emHead .toolName:focus-visible{text-decoration-color:currentColor}
@@ -1031,7 +1031,7 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 .emFoot summary{font-weight:450;cursor:pointer}
 .emFoot details[open]{flex-basis:100%}
 .emFoot details button{display:block;margin:.6rem 0;font-size:.94rem}
-@media(max-width:850px){.emGrid{grid-template-columns:1fr;gap:1rem;margin-top:1.15rem}.employerProfile{padding:1rem 0 1.75rem}.emCase h2{font-size:1.24rem}.emHead .emBy{font-size:.97rem}.emCase p{font-size:1rem;margin-top:.8rem}.emDate{margin-bottom:.88rem}.employerProfile h1{margin-top:.75rem}.employerProfile .emIntro{font-size:1rem}.emActions .link{font-size:.9rem}.emHead .withWord{position:absolute;clip-path:inset(50%)}.emCase .resultBrief{padding:.8rem}.emCase .resultBrief strong{font-size:1.05rem}}
+@media(max-width:850px){.emGrid{gap:1rem}.employerProfile{padding:1rem 0 1.75rem}.emCase :is(h2,h3){font-size:1.24rem}.emHead .emBy{font-size:.97rem}.emCase p{font-size:1rem;margin-top:.8rem}.emDate{margin-bottom:.88rem}.employerProfile h1{margin-top:.75rem}.employerProfile .emIntro{font-size:1rem}.emActions .link{font-size:.9rem}.emHead .withWord{position:absolute;clip-path:inset(50%)}.emCase .resultBrief{padding:.8rem}.emCase .resultBrief strong{font-size:1.05rem}}
 @media(max-width:380px){.emActions .link svg{display:none}.employerProfile .emActions{gap:0 .5rem}.emActions .link{font-size:.845rem}}
 .employerProfile .emIntro .link{font-size:inherit}
 .emFoot summary::marker{font-size:.85em}
@@ -1041,10 +1041,18 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 .employerProfile [hidden]{display:none!important}
 .employerProfile .emNav{margin:1.15rem 0 0}
 .employerProfile .emNav button{min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
-.emPane .emGrid{margin-top:1.25rem}
-.emBlock+.emBlock{margin-top:1.4rem}
-.emGrid .emCase:last-child:nth-child(odd){grid-column:1/-1}
-.emPane:has(.emCase:only-child):not(:has(.emBlock+.emBlock)) .emGrid{max-width:50rem}
+.emBlock{margin-top:1.3rem}
+.emBlock+.emBlock{margin-top:2rem}
+.emFunction{margin:0 0 .9rem;font:735 1.6rem/1.22 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em}
+.emFunction button{font:inherit;letter-spacing:inherit;text-align:left}
+.emFunction button:is(:hover,:focus-visible){color:var(--purple);text-decoration:underline;text-underline-offset:.18em}
+.emGrid:has(>.emCase:only-child){grid-template-columns:minmax(0,1fr);max-width:48rem}
+@container(min-width:61rem){
+ .emGrid:has(>.emCase:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+ .emGrid:has(>.emCase:nth-child(3)) .emCase{padding:1.25rem}
+ .emGrid:has(>.emCase:nth-child(3)) .emHead :is(h2,h3){font-size:1.23rem}
+ .emGrid:has(>.emCase:nth-child(3)) .emCase p{font-size:1rem}
+}
 .emHead .emTask{font:inherit;text-align:left;letter-spacing:inherit;overflow-wrap:anywhere;max-width:100%;text-wrap:pretty}
 .emTask:hover,.emTask:focus-visible{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .emScope{font-size:.9rem;color:var(--dim);margin:0 0 .55rem}
@@ -1066,7 +1074,11 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 .emFoot details[open] button:hover{text-decoration:underline}
 .emBriefs{border-top:1px solid var(--rule);padding:1.45rem 0;margin-top:1.25rem}
 .emBriefs h2{font-size:1.25rem;margin-bottom:.8rem}
-@container(max-width:47rem){.emGrid{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:41rem){
+ .emGrid{grid-template-columns:minmax(0,1fr)}
+ .emFunction{font-size:1.42rem;margin-bottom:.7rem}
+ .emBlock+.emBlock{margin-top:1.65rem}
+}
 @media(max-width:620px){.emFoot details[open]{flex-basis:100%}.emFoot details[open] summary,.emFoot details[open] button{text-align:left;margin-left:0}.emFoot .recSources{flex-basis:100%}.emFoot>details,.emFoot>.caseCorrection{margin-left:0}.employerProfile .emNav{gap:1.1rem}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
@@ -4462,7 +4474,10 @@ function related(c){
  return links.length?'<h3>Explore related cases</h3><div class="links">'+links.join('')+'</div>':'';
 }
 return {mount,snapshot,click,query,related,
-  functionsFor:c=>idx.get(c.id).fn.map(i=>({name:F[i][1],slug:functionSlug(F[i])})),
+  primaryFunction(c){
+    const f=F.find(f=>f[0]===c.functions[0]);
+    return {name:f[1],slug:functionSlug(f)};
+  },
   productFor:c=>caseProduct(idx.get(c.id),true),summary:c=>functionCopy[c.id]||c.story,outcome:functionOutcome,context:c=>functionContext[c.id]};
 })();
 
@@ -4773,7 +4788,7 @@ function casePanel(c){
   const briefs=linkedBriefs([c]);
   openPanel('Evidence record','<div class="between caseHeader"><div><button data-company="'+H(c.company)+'" class="link">'+H(displayName(c.company))+'</button>'+
     '<span class="meta">'+H(c.industry)+'</span></div>'+bookmark(c.id)+'</div>'+
-    (c.stage==='pilot'?'<p class="meta ten">Rollout scope · Pilot</p>':'')+evidence(c,'panel')+(page==='cases'?adoption.related(c):'')+(briefs.length?'<h3>In the weekly brief</h3>'+issueList(null,briefs):''));
+    (c.stage==='pilot'?'<p class="meta ten">Rollout scope · Pilot</p>':'')+evidence(c,'panel')+(page==='cases'||page==='profile'?adoption.related(c):'')+(briefs.length?'<h3>In the weekly brief</h3>'+issueList(null,briefs):''));
 }
 
 function company(n){route('profile','employer='+encodeURIComponent(n))}
@@ -4784,28 +4799,37 @@ function profileGroups(rows){
 function evidenceSummary(rows){
   return '<div class="proofStrip">'+profileGroups(rows).map(([,label,a])=>'<span>'+label+' · '+a.length+'</span>').join('')+'</div>';
 }
-// Group by the exact article URL within the visible category. A publisher can
-// have several different articles, and a case can belong to several articles.
+// Each case appears once per employer. The first recorded function determines
+// placement. All of its function links remain available in the case dialog.
 function employerGroups(items){
-  const uses=new Map();
-  for(const c of items)for(const url of c.sources){
-    if(!uses.has(url))uses.set(url,[]);
-    uses.get(url).push(c);
-  }
-  const pending=new Set(items),blocks=[],singles=[];
+  const buckets=new Map(),uses=new Map();
   for(const c of items){
-    if(!pending.delete(c))continue;
-    const members=new Set([c]),shared=new Set();
-    for(const row of members)for(const url of row.sources){
-      if(uses.get(url).length<2)continue;
-      shared.add(url);
-      for(const peer of uses.get(url))if(pending.delete(peer))members.add(peer);
+    const f=adoption.primaryFunction(c);
+    if(!buckets.has(f.slug))buckets.set(f.slug,{...f,rows:[],shared:[]});
+    buckets.get(f.slug).rows.push(c);
+    for(const url of c.sources){
+      if(!uses.has(url))uses.set(url,[]);
+      uses.get(url).push(c);
     }
-    if(shared.size)blocks.push({rows:items.filter(row=>members.has(row)),shared:[...shared]});
-    else singles.push(c);
   }
-  if(singles.length)blocks.push({rows:singles,shared:[]});
-  return {uses,blocks};
+  const blocks=[...buckets.values()].sort((a,b)=>b.rows.length-a.rows.length||a.name.localeCompare(b.name));
+  const blockOf=new Map(blocks.flatMap(b=>b.rows.map(c=>[c,b])));
+  const numbered=new Set(),coverage=new Map();
+  const order=blocks.flatMap(b=>b.rows);
+  for(const [url,rows] of uses){
+    if(rows.length<2)continue;
+    const members=order.filter(c=>rows.includes(c)),block=blockOf.get(members.at(-1));
+    block.shared.push(url);
+    if(members.length===items.length||members.length===block.rows.length&&members.every(c=>blockOf.get(c)===block)){
+      const all=members.length===items.length&&blocks.length>1;
+      coverage.set(url,'covers '+(members.length===2?'both':'all '+members.length)+' cases'+(all?' across functions':''));
+    }else{
+      members.forEach(c=>numbered.add(c));
+      const numbers=members.map(c=>order.indexOf(c)+1),last=numbers.pop();
+      coverage.set(url,'covers cases '+numbers.join(', ')+(numbers.length>1?',':'')+' and '+last);
+    }
+  }
+  return {blocks,uses,numbered,coverage,order};
 }
 function employerPublisher(url){
   const {hostname,pathname}=new URL(url),host=hostname.replace(/^www[.]/,'');
@@ -4833,7 +4857,7 @@ const employerCopy={
  'ms-return-guidance':['Preparing return-to-office guidance','The assistant combines verified HR guidance in one document. The team gives it to the Employee Self-Service Agent ahead of a policy announcement.'],
  'microsoft-careers-profile':['Building a profile from a résumé','The system extracts contact details, education, and work history and infers skills from experience. Candidates can sign in to correct those details and edit their skills.'],
  'microsoft-careers-jobs':['Matching job seekers to openings'],
- 'microsoft-prospect-match':['Scoring matches before candidates apply'],
+ 'microsoft-prospect-match':['Scoring prospective candidates'],
  'ms-china-networks':['Tracking work relationships after a shift to remote work','In 2020, the team used Workplace Analytics to study how employees in China stayed connected. About two thirds had networks within 30% of their previous size. Some networks grew.'],
  'ms-first-week':['Studying early contact with managers','The team combines anonymous calendar and email data with survey responses from about 3,000 new hires. Those who meet their manager in week one tend to have larger networks and report a stronger sense of belonging within 90 days.'],
  'microsoft-workload':['Reviewing meeting hours and after-hours work','Managers compare meeting hours, after-hours work, and multitasking with peer teams and discuss whether schedules need to change.'],
@@ -4860,41 +4884,32 @@ function employerResult(c){
 function employerTask(c){return employerCopy[c.id]?.[0]||taskHeading(c)}
 function employerCard(c,urls,common,ordinal){
   const ai=confirmedAI(c),task=employerTask(c),copy=employerCopy[c.id];
-  const functions=common?'':adoption.functionsFor(c).map(f=>H(f.name)).join(' · ');
-  const scope=[ordinal?'Case '+ordinal:'',functions,c.unit&&c.unit!==displayName(c.company)?H(c.unit):'',c.stage==='pilot'?'Pilot':''].filter(Boolean).join(' · ');
+  const heading=common?'h2':'h3';
+  const scope=[ordinal?'Case '+ordinal:'',c.unit&&c.unit!==displayName(c.company)?H(c.unit):'',c.stage==='pilot'?'Pilot':''].filter(Boolean).join(' · ');
   const tool=adoption.productFor(c);
   const story=copy?.[1]||(ai?adoption.summary(c):c.story);
   return '<article class="emCase" data-em-case="'+H(c.id)+'">'+
     (scope?'<div class="emScope">'+scope+'</div>':'')+
-    '<div class="emHead"><h2><button class="emTask" data-case="'+H(c.id)+'" aria-haspopup="dialog">'+H(task)+'</button>'+
-    (tool?'<span class="emBy">'+tool+'</span>':'')+'</h2>'+bookmark(c.id)+'</div><p>'+H(story)+'</p>'+
+    '<div class="emHead"><'+heading+'><button class="emTask" data-case="'+H(c.id)+'" aria-haspopup="dialog">'+H(task)+'</button>'+
+    (tool?'<span class="emBy">'+tool+'</span>':'')+'</'+heading+'>'+bookmark(c.id)+'</div><p>'+H(story)+'</p>'+
     (copy?.[2]?'<div class="emDate">Introduced in '+H(copy[2])+'</div>':'')+employerLinks(urls)+employerResult(c)+'</article>';
 }
 function employerPane(items,common){
-  const {uses,blocks}=employerGroups(items);
-  const numbered=blocks.some(g=>g.shared.some(u=>uses.get(u).length!==g.rows.length));
-  const order=blocks.flatMap(g=>g.rows);
-  const number=c=>order.indexOf(c)+1;
+  const {blocks,uses,numbered,coverage,order}=employerGroups(items);
   const corrections=order.map(c=>'<button class="'+(order.length===1?'caseCorrection':'link')+'" data-request="flag" data-item="'+H(c.id)+'">'+(order.length===1?'Suggest a correction':H(employerTask(c))+(c.unit?' · '+H(c.unit):''))+'</button>').join('');
   const flag=order.length===1?corrections:'<details><summary class="caseCorrection">Suggest a correction</summary>'+corrections+'</details>';
-  const content=blocks.map(({rows,shared},i)=>{
-    const coverage=url=>{
-      const members=uses.get(url);
-      if(members.length===items.length)return items.length===2?'covers both cases':'covers all '+items.length+' cases';
-      if(!numbered)return members.length===2?'covers both cases above':'covers the '+members.length+' cases above';
-      const positions=members.map(number).sort((a,b)=>a-b);
-      const last=positions.pop();
-      return 'covers cases '+positions.join(', ')+(positions.length>1?',':'')+' and '+last;
-    };
-    const links=employerLinks(shared,coverage);
-    return '<div class="emBlock"><div class="emGrid">'+rows.map(c=>employerCard(c,c.sources.filter(u=>uses.get(u).length===1),common,numbered?number(c):0)).join('')+'</div>'+
+  const content=blocks.map(({name,slug,rows,shared},i)=>{
+    const links=employerLinks(shared,url=>coverage.get(url));
+    const heading=common?'':'<h2 class="emFunction"><button data-related-function="'+H(slug)+'">'+H(name)+'</button></h2>';
+    return '<div class="emBlock" data-em-function="'+H(slug)+'">'+heading+
+      '<div class="emGrid">'+rows.map(c=>employerCard(c,c.sources.filter(u=>uses.get(u).length===1),common,numbered.has(c)?order.indexOf(c)+1:0)).join('')+'</div>'+
       (links||i===blocks.length-1?'<div class="emFoot">'+links+(i===blocks.length-1?flag:'')+'</div>':'')+'</div>';
   }).join('');
   return content;
 }
 function employerProfile(n,rows,back){
   const groups=profileGroups(rows),mixed=groups.length>1;
-  const functions=Array.from(new Map(rows.flatMap(c=>adoption.functionsFor(c)).map(f=>[f.slug,f])).values());
+  const functions=Array.from(new Map(rows.map(c=>adoption.primaryFunction(c)).map(f=>[f.slug,f])).values());
   const common=functions.length===1?functions[0]:null;
   const category=groups[0][0]==='use'?'confirmed AI':'HR technology';
   const quantity=mixed?numberOf(rows.length,'case'):rows.length+' '+category+' '+(rows.length===1?'case':'cases');
