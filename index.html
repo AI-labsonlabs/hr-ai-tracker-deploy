@@ -1161,6 +1161,8 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
  #adoption #employerChoices:not([hidden]){grid-template-columns:repeat(auto-fit,minmax(30%,1fr));align-items:stretch}
  #adoption .matchGroup+.matchGroup{border-top:0;border-left:1px solid var(--rule)}
 }
+.hero.dispatch h1{margin-top:0}
+.dispatch .briefDate{display:block;margin-top:12px;font-size:.86rem;color:var(--dim)}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -1783,7 +1785,8 @@ let quick=leadFocus.key,frontLimit=5;
 function home(){
   return '<div class="discovery"><button class="outline" data-act="search" aria-haspopup="dialog">'+icon('search',19)+'Search research<span aria-hidden="true" class="searchHint">Employers, technologies, and HR tasks</span></button>'+
     '<button class="link" data-go="cases" data-entire>All '+C.length.toLocaleString('en-US')+' cases →</button></div>'+
-    '<section class="hero dispatch"><div>'+dateline(current)+'<h1>'+H(current.title)+'</h1><p>'+H(current.summary)+'</p><div class="actions">'+readButton(current)+'<button data-go="archive" class="link">Browse briefs</button></div></div>'+workflowPanel(current)+'</section>'+
+    '<section class="hero dispatch"><div><h1>'+H(current.title)+'</h1><p>'+H(current.summary)+'</p><div class="actions">'+readButton(current)+'<button data-go="archive" class="link">Browse briefs</button></div>'+
+    '<time class="meta briefDate" datetime="'+(current.updated||current.date)+'">'+when(current.updated||current.date)+'</time></div>'+workflowPanel(current)+'</section>'+
     '<div class="homegrid"><section class="explore" aria-labelledby="exploreTitle"><div class="between sectiontitle"><h2 id="exploreTitle">Explore the evidence</h2><button id="homeCompare" class="link" data-go="tasks">Compare tools by task →</button></div>'+
     '<div class="links" role="group" aria-label="Filter evidence by topic" id="quick">'+filtersHome.map(([k,label])=>'<button class="chip" aria-controls="front" data-quick="'+H(k)+'" aria-pressed="'+(k===quick)+'">'+H(label)+'</button>').join('')+'</div>'+
     searchBox('homeSearch','Search these cases')+'<div class="srOnly" id="frontStatus" role="status" aria-atomic="true"></div><div id="front"></div></section><aside class="side"><h2>Field notes</h2><p class="small">How HR teams use specific tools.</p>'+stories.map((s,i)=>'<button class="news" data-story="'+i+'">'+thumb(i)+'<span><span class="eyebrow">'+s.topic+'</span><strong>'+s.title+'</strong></span></button>').join('')+'</aside></div>'+
@@ -5116,7 +5119,7 @@ function go(p,query='',domain='',returnToList=false){
   const employer=resolveEmployer(params.get('employer'));
   const reading=['brief','archive','updates'].includes(p),profile=p==='profile';
   if(modal.open)modal.close();page=p==='live'?'cases':p;limit=18;quick=leadFocus.key;frontLimit=5;$('nav').innerHTML=Object.entries(nav).filter(([k])=>k!=='home').map(([k,v])=>'<button data-go="'+k+'" '+((page===k||(profile&&k==='companies')||(['tasks','industries'].includes(page)&&k==='compare'))?'class="on" aria-current="page"':'')+'>'+v+'</button>').join('');
-main.innerHTML=page==='cases'?'<div id="adoption"></div><div class="srOnly" id="adoptionStatus" role="status"></div>':profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs','Each issue follows a question through employer examples and the original sources. Dates refer to publication on this site.')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():page==='tech'?landscape.pageHTML(query):browse();
+main.innerHTML=page==='cases'?'<div id="adoption"></div><div class="srOnly" id="adoptionStatus" role="status"></div>':profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():page==='tech'?landscape.pageHTML(query):browse();
 if(page==='tasks'&&$('#taskBrowser'))taskBrowser.mount();
 if(page==='updates'){
   const kind=params.get('kind');
