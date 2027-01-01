@@ -1171,6 +1171,18 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
  .tools.employerFilters{grid-template-columns:minmax(0,1fr) auto}
  .employerFilters .searchbox{grid-column:1/-1}
 }
+.industryGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.industryBox{min-width:0;background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.industryBox .between{padding:13px 16px;background:var(--light);gap:8px;flex-wrap:wrap}
+.industryBox h2{font-size:1.06rem;line-height:1.32;letter-spacing:-.025em;overflow-wrap:anywhere}
+.industryBox .link{font-size:.86rem;white-space:nowrap}
+.industryBox [data-company]{display:flex;align-items:center;width:100%;min-height:57px;gap:12px;padding:10px 15px;border-top:1px solid var(--rule);font-weight:650;line-height:1.3;letter-spacing:-.012em;overflow-wrap:anywhere}
+.industryBox .monogram{width:34px;height:34px;flex:0 0 34px;font-size:.8rem;border-radius:9px}
+.industryBox svg{margin-left:auto;color:var(--purple);flex-shrink:0}
+.industryBox button:focus-visible{outline-offset:-3px}
+.industryBox [data-company]:is(:hover,:focus-visible){background:#f9f8ff;color:var(--purple)}
+@media(max-width:1050px){.industryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:705px){.industryGrid{grid-template-columns:minmax(0,1fr);gap:14px}.industryBox .between{padding-block:6px}.industryBox .link{min-height:40px}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -1835,9 +1847,57 @@ function profileMatches(q){
 const rosterLabels=new Map([...employerNames].map(([n,labels])=>[n,labels.map(norm)]));
 const casesByEmployer=new Map(tracked.map(n=>[n,[]]));
 for(const c of C)casesByEmployer.get(c.company).push(c);
+// Editorial picks introduce each industry. These are not market-share rankings.
+const industryPicks={
+ 'Agriculture':['Tyson Foods','Cargill'],
+ 'Automotive':['Ford Motor','Toyota North America'],
+ 'Big Tech':['Microsoft','Google'],
+ 'Consumer Goods':['Coca-Cola','PepsiCo'],
+ 'Energy':['Chevron','Phillips 66'],
+ 'Financial Services':['JPMorgan Chase','Bank of America'],
+ 'Healthcare':['Johnson & Johnson','Pfizer'],
+ 'Industrials':['Boeing','Siemens'],
+ 'Media/Entertainment':['Walt Disney','Spotify'],
+ 'Retail':['Amazon','Walmart'],
+ 'Telecommunications':['Verizon','AT&T'],
+ 'Transportation':['Delta Air Lines','United Airlines'],
+ 'Other':['LinkedIn','Zillow']
+};
+const industryNames=unique(tracked.map(n=>R[n])).sort((a,b)=>Number(a==='Other')-Number(b==='Other')||a.localeCompare(b));
+let industryHighlights;
+function featuredEmployers(industry){
+ if(!industryHighlights){
+   const stats=new Map();
+   for(const n of names){
+     const ai=casesByEmployer.get(n).filter(confirmedAI);
+     if(!ai.length)continue;
+     const named=ai.filter(c=>c.aiProduct&&Object.hasOwn(c.products,c.aiProduct));
+     stats.set(n,{outcomes:named.filter(c=>caseResults(c).length).length,named:named.length,results:ai.filter(c=>caseResults(c).length).length,total:ai.length});
+   }
+   industryHighlights=new Map(industryNames.map(i=>{
+     const familiar=(industryPicks[i]||[]).filter(n=>R[n]===i&&stats.has(n));
+     const others=[...stats.keys()].filter(n=>R[n]===i&&!familiar.includes(n));
+     others.sort((a,b)=>{
+       const x=stats.get(a),y=stats.get(b);
+       return y.outcomes-x.outcomes||y.named-x.named||y.results-x.results||y.total-x.total||displayName(a).localeCompare(displayName(b));
+     });
+     return [i,[...familiar,...others].slice(0,4)];
+   }));
+ }
+ return industryHighlights.get(industry)||[];
+}
+function industryBox(i){
+ const title=H(i);
+ return '<section class="industryBox"><div class="between"><h2>'+title+'</h2><button class="link" data-em-industry="'+title+'" aria-label="View all employers in '+title+'">View all</button></div>'+
+   featuredEmployers(i).map(n=>'<button data-company="'+H(n)+'">'+nameplate(n)+'<span>'+H(displayName(n))+'</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>').join('')+'</section>';
+}
 function employerRows(q,industry){
   const rows=[...names,...pending].filter(n=>(!industry||R[n]===industry)&&
     (!q||rosterLabels.get(n).some(label=>label.includes(q))));
+  if(!q&&industry){
+    const featured=featuredEmployers(industry);
+    return [...featured,...rows.filter(n=>!featured.includes(n))];
+  }
   const exact=employerLookup.get(q);
   if(exact&&rows.includes(exact))return [exact,...rows.filter(n=>n!==exact)];
   return rows;
@@ -2483,7 +2543,7 @@ const landscape=(()=>{
 })();
 
 function browse(){
-  const industry=select('industry','All industries',unique(page==='companies'?tracked.map(n=>R[n]):C.map(c=>c.industry)));
+  const industry=select('industry','All industries',page==='companies'?industryNames:unique(C.map(c=>c.industry)));
   const filters=page==='companies'?industry:page==='tech'?select('area','All HR functions',unique(Object.values(T).flatMap(t=>t.functions)))+industry:
     industry+select('domain','All HR areas',unique(C.flatMap(directory.areasFor)))+select('status','All evidence',evidenceGroups);
   const toggle=page==='companies'?industry:'<button id="filtersToggle" class="outline filtersToggle" data-act="filters" aria-expanded="false" aria-controls="filterGroup">Filters (0)</button><div id="filterGroup" class="filterGroup">'+filters+'</div>';
@@ -2496,6 +2556,13 @@ function browse(){
 const getval=id=>$('#'+id)?.value||'';
 let limit=18;
 function list(){let q=norm(getval('q')),i=getval('industry'),d=getval('domain'),s=getval('status'),area=getval('area'),rows,render;
+if(page==='companies'&&!i&&!q){
+  $('#results').className='industryGrid';
+  $('#results').innerHTML=industryNames.map(industryBox).join('');
+  $('#pageStatus').textContent='Browse employers by industry';
+  $('#more').replaceChildren();
+  return;
+}
 if(page==='tech'){
   const vendorMode=getval('level')==='vendors';
   const base=vendorMode?vendorEntries:toolKeys;
@@ -5248,6 +5315,14 @@ document.addEventListener('change',e=>{
   if(e.target.matches('.tools select')){limit=18;list()}if(e.target.id.startsWith('peer')){peers[+e.target.id.slice(-1)]=e.target.value;compareBody()}});
 document.addEventListener('input',e=>{if(e.target.matches('.profileFilter input'))filterTechCases(e.target.closest('.toolCases'))});
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;actionControl=b;queueMicrotask(()=>actionControl=null);let x=b.dataset;
+if(x.emIndustry&&page==='companies'){
+  rememberPage();
+  const field=$('#industry');
+  field.value=x.emIndustry;
+  limit=18;list();
+  try{history.pushState({p:'companies',view:{fields:{industry:field.value},focus:-1,limit,y:0}},'',location.href)}catch{}
+  field.focus({preventScroll:true});window.scrollTo(0,0);return;
+}
 if(x.emTab)return switchEmployerPane(x.emTab);
 if(x.techPane)return switchTechPane(b);
 if(x.clearProfile!==undefined){
