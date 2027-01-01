@@ -804,6 +804,60 @@ button.lxRow>span:nth-child(3){color:#056650}
  .reportedResults .resultPair dd,.reportedResults .resultSingle{font-size:1.125rem}
 }
 
+/* Recruiting task picker */
+#adoption .taskIntroRow{margin:0 0 1.2rem}
+#adoption .taskIntroRow .crumb{margin-bottom:.55rem}
+#adoption .functionSwitch{position:relative;display:inline-flex;align-items:center;max-width:100%;gap:.65rem;border-radius:6px}
+#adoption .functionSwitch h1{margin:0;font-size:clamp(29px,3vw,39px);overflow-wrap:anywhere}
+#adoption .functionSwitch svg{color:var(--p);flex-shrink:0}
+#adoption .functionSwitch select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}
+#adoption .functionSwitch:hover h1{color:var(--p)}
+#adoption .functionSwitch:focus-within{outline:3px solid var(--p);outline-offset:4px}
+#adoption .taskFilters{display:grid;padding:1.15rem 1.25rem;background:var(--light);border:1px solid #e1dbfa;border-radius:14px;grid-template-columns:minmax(0,1.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:1rem;grid-template-areas:"task search industry" "suggest suggest suggest";align-items:end}
+#adoption .taskFilters #moreTasks{display:block;margin:0;grid-area:task}
+#adoption .taskFilters .taskSearch{grid-area:search}
+#adoption .taskFilters .taskIndustry{grid-area:industry}
+#adoption .taskFilters label,#adoption .taskFilters #moreTasks label{display:block;margin:0 0 .42rem;font-weight:650;font-size:.875rem;color:var(--ink)}
+#adoption .pickerField{position:relative;color:var(--mut);display:flex;align-items:center}
+#adoption .pickerField svg{position:absolute;right:.9rem;pointer-events:none}
+#adoption .taskFilters .pickerField select{box-sizing:border-box;appearance:none;cursor:pointer;display:block;font-size:.97rem;font-weight:450;height:3.15rem;margin:0;padding:0 2.45rem 0 .95rem;width:100%;max-width:100%;text-overflow:ellipsis;border:1px solid #c6c5d6;border-radius:.68rem;background:white;color:var(--ink)}
+#adoption .taskFilters #moreTasks .pickerField{color:var(--p)}
+#adoption .taskFilters #moreTasks .pickerField select{padding:0 2.45rem 0 .95rem;margin:0;max-width:100%;border-color:var(--p);font-weight:600;font-size:1rem;background:#faf9ff;box-shadow:0 0 0 2px #f1edff}
+#adoption .taskFilters .pickerField select:focus-visible,#adoption .taskFilters .search:focus-within{outline:2px solid var(--p);outline-offset:2px}
+#adoption .taskFilters .search{height:3.15rem;gap:.55rem;border:1px solid #c6c5d6;margin:0;padding:0 .8rem;border-radius:.68rem;color:var(--mut);box-shadow:none}
+#adoption .taskFilters .search input{padding:0;height:100%;font-size:.97rem;text-overflow:ellipsis}
+#adoption .taskFilters .search>svg{flex-shrink:0}
+#adoption .rankedTasks{grid-area:suggest;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;align-items:stretch}
+#adoption .rankedTasks:empty{display:none}
+#adoption .rankedTasks button{display:flex;gap:.65rem;align-items:center;justify-content:space-between;text-align:left;border:1px solid var(--line);background:white;border-radius:.65rem;padding:.5rem .65rem .5rem .8rem;min-height:2.65rem;color:var(--ink);font-size:.88rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+#adoption .rankedTasks .taskCount{background:var(--wash);color:var(--p);font-size:.82rem;padding:.18rem .46rem;min-width:1.7rem;text-align:center;border-radius:1rem;font-variant-numeric:tabular-nums;flex-shrink:0}
+#adoption .rankedTasks button:hover,#adoption .rankedTasks button[aria-pressed=true]{background:var(--wash);border-color:var(--p);color:var(--p);text-decoration:none}
+#adoption .rankedTasks button[aria-pressed=true] .taskCount{color:white;background:var(--p)}
+#adoption .taskFilters+#chips:empty{margin:0}
+#adoption .taskFilters~#out .totals{padding-top:1.3rem;border-top:1px solid var(--rule);margin-top:1.5rem}
+#adoption .taskFilters~#out .notice+.totals{padding-top:0;margin-top:.9rem;border:0}
+#adoption .taskFilters~#out .notice{padding:.6rem 0;background:transparent;margin:.55rem 0}
+#adoption .taskFilters~#out .totals button{font-size:.875rem}
+#adoption .taskFilters~#out .notice p{color:var(--mut)}
+#adoption .taskFilters~#out .record .line{min-width:0}
+#adoption .taskFilters~#out .record .icon{flex-shrink:0}
+#adoption .taskFilters~#out .cardTop{align-items:center}
+#adoption .taskFilters~#out .employer{font-size:.95rem;font-weight:650}
+#adoption .taskFilters~#out{scroll-margin-top:.8rem}
+@media(max-width:1000px){
+ #adoption .taskFilters{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"task task" "suggest suggest" "search industry";gap:.85rem}
+ #adoption .rankedTasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adoption .taskFilters .pickerField select,#adoption .taskFilters .search input{font-size:1rem}
+}
+@media(max-width:640px){
+ #adoption .taskFilters{padding:.8rem;grid-template-columns:minmax(0,1fr);grid-template-areas:"task" "suggest" "search" "industry"}
+ #adoption .rankedTasks button{gap:.3rem;font-size:.825rem;padding:.55rem}
+ #adoption .rankedTasks .taskCount{font-size:.78rem;padding:.15rem .35rem}
+ #adoption .taskFilters .search,#adoption .taskFilters .pickerField select{height:2.85rem}
+ #adoption .taskFilters~#out .totals{margin-top:1.1rem;padding-top:1rem}
+}
+@media(max-width:350px){#adoption .rankedTasks{grid-template-columns:1fr}}
+@media(forced-colors:active){#adoption .pickerField select{appearance:auto}#adoption .pickerField svg{display:none}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -2557,7 +2611,7 @@ function bindSearch(home){
  form.onsubmit=e=>{
    e.preventDefault();close();
    if(home)return navigate(queryState(box.value.trim()));
-   update();$('chips').scrollIntoView({block:'start'});
+   update();$(taskFirst()?'out':'chips').scrollIntoView({block:'start'});
  };
  form.onfocusout=e=>{if(!form.contains(e.relatedTarget))close()};
  menu.onmousedown=e=>e.preventDefault();
@@ -2599,16 +2653,32 @@ function home(){
 }
 function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(String(k)===String(value)?' selected':'')+'>'+esc(v)+'</option>').join('')}
 
+ const taskFirst=()=>!S.collection&&F[S.a]?.[0]==='Recruiting';
+ const down=svg('m5 9 7 7 7-7',19);
+ function recruitingHeader(title,functions){
+   return '<div class="taskIntroRow"><div class="line crumb"><button data-home>← All HR functions</button></div>'+
+    '<div class="functionSwitch"><h1 tabindex="-1" id="caseTitle">'+esc(title)+'</h1>'+svg('m5 9 7 7 7-7',24)+
+    '<select aria-label="Change HR function" id="a">'+functions+'</select></div></div>'+
+    '<div class="taskFilters"><div id="moreTasks"></div>'+
+    '<div class="rankedTasks" id="rankedTasks" role="group" aria-label="Tasks with the most cases"></div>'+
+    '<div class="taskSearch"><label for="caseSearch">Search</label>'+search()+'</div>'+
+    '<div class="taskIndustry"><label for="ind">Industry</label><div class="pickerField"><select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select>'+down+'</div></div></div>';
+ }
  function view(){
    const collection=collections[S.collection],area=S.a<0?null:F[S.a];
    const title=collection?.name||area?.[1],description=collection?.description||area?.[2];
    const pool=base({...defaultState(),a:S.a,collection:S.collection});
-   let h='<div class="line crumb"><button data-home>← All HR functions</button>'+ (title?next+'<span class="muted">'+esc(title)+'</span>':'')+'</div>';
+   const functions=options([[-1,'All functions'],...F.map((v,i)=>[i,v[1]]).filter(([i])=>!collection||pool.some(x=>x.fn.includes(i)))],S.a);
+   let h;
+   if(taskFirst())h=recruitingHeader(title,functions);
+   else{
+   h='<div class="line crumb"><button data-home>← All HR functions</button>'+ (title?next+'<span class="muted">'+esc(title)+'</span>':'')+'</div>';
    h+='<div class="titleBlock"><h1 tabindex="-1" id="caseTitle">'+(title?esc(title):'Browse cases')+'</h1><p class="muted">'+(title?esc(description)+' Explore '+qty(pool.length,'confirmed case')+' from '+qty(new Set(pool.map(x=>x.org)).size,'employer')+'.':'Choose an HR function or search across all functions.')+'</p></div>';
    if(area&&!collection)h+='<div class="spread"><b class="small">Explore a task</b><button class="small" data-untask>All cases in this function</button></div><section class="actions" id="actions"></section>';
    h+='<div id="moreTasks"></div>';
- h+='<div class="controls">'+search()+'<label>HR function<select id="a">'+options([[-1,'All functions'],...F.map((v,i)=>[i,v[1]]).filter(([i])=>!collection||pool.some(x=>x.fn.includes(i)))],S.a)+'</select></label><label>Industry<select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select></label></div>'+
- '<div class="line chips" id="chips"></div><div id="out"></div>';
+ h+='<div class="controls">'+search()+'<label>HR function<select id="a">'+functions+'</select></label><label>Industry<select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select></label></div>';
+   }
+   h+='<div class="line chips" id="chips"></div><div id="out"></div>';
 
    $('adoption').innerHTML=h;
    bindSearch(false);
@@ -2622,7 +2692,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  }
  function record(x){
    const scope=x.raw.stage==='pilot'?'<span class="meta">Pilot</span>':'';
-   return '<article class="record"><div class="cardTop"><div class="line tight">'+evidenceBadge(x.raw)+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
+   return '<article class="record"><div class="cardTop"><div class="line tight">'+(taskFirst()&&confirmedAI(x.raw)?'':evidenceBadge(x.raw))+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
     '<h3><button data-case="'+x.id+'">'+esc(x.title)+'</button></h3><p>'+esc(x.story)+'</p>'+resultPreview(x.raw)+'<div class="bottom spread"><small>'+esc(x.tools.slice(0,2).join(' · ')||'Tool unspecified')+(x.tools.length>2?' +'+(x.tools.length-2):'')+'</small><button data-case="'+x.id+'" aria-label="Evidence for '+esc(x.co+' '+x.title)+'">Evidence '+next+'</button></div></article>';
  }
  function draw(){
@@ -2632,19 +2702,32 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  const byTask=new Map();
  for(const x of rest)for(const k of x.gg)byTask.set(k,1+(byTask.get(k)||0));
  const extra=rest.filter(x=>!x.gg.length).length;
- const choices=[['','All tasks ('+rest.length+')'],...[...byTask].map(([k,n])=>[k,guides[k][0]+' ('+n+')']).sort((a,b)=>a[1].localeCompare(b[1]))];
- if(extra)choices.push(['unmapped','Cases without a comparison guide ('+extra+')']);
- if(S.k&&!choices.some(([k])=>k===S.k))choices.push([S.k,(task?task[0]:'Cases without a comparison guide')+' (0)']);
- $('moreTasks').innerHTML='<label>Browse all tasks <select id="allTasks">'+options(choices,S.k)+'</select></label>';
+ const taskLabel=k=>k==='unmapped'?'Other recruiting tasks':guides[k][0];
+ const ranked=[...byTask];
+ if(taskFirst()){
+   if(extra)ranked.push(['unmapped',extra]);
+   ranked.sort(([a,n],[b,m])=>m-n||taskLabel(a).localeCompare(taskLabel(b)));
+ }
+ const taskOptions=ranked.map(([k,n])=>[k,taskLabel(k)+' ('+n+')']);
+ if(!taskFirst()){
+   taskOptions.sort((a,b)=>a[1].localeCompare(b[1]));
+   if(extra)taskOptions.push(['unmapped','Cases without a comparison guide ('+extra+')']);
+ }
+ const choices=[['','All tasks ('+rest.length+')'],...taskOptions];
+ if(S.k&&!choices.some(([k])=>k===S.k))choices.push([S.k,(taskFirst()?taskLabel(S.k):task?task[0]:'Cases without a comparison guide')+' (0)']);
+ if(taskFirst()){
+   $('moreTasks').innerHTML='<label for="allTasks">Explore a task</label><div class="pickerField"><select id="allTasks">'+options(choices,S.k)+'</select>'+down+'</div>';
+   $('rankedTasks').innerHTML=ranked.filter(([k])=>k!=='unmapped').slice(0,4).map(([k,n])=>'<button data-key="'+esc(k)+'" aria-pressed="'+(k===S.k)+'">'+esc(guides[k][0])+'<span class="taskCount">'+num(n)+'<span class="srOnly"> '+(n===1?'case':'cases')+'</span></span></button>').join('');
+ }else $('moreTasks').innerHTML='<label>Browse all tasks <select id="allTasks">'+options(choices,S.k)+'</select></label>';
  $('allTasks').onchange=()=>{chooseTask($('allTasks').value,'#allTasks')};
  }
  const chip=(k,v)=>'<button class="pill" data-drop="'+k+'" aria-label="Remove '+esc(v)+'">'+esc(v)+' ×</button>';
  if(S.collection)filters.push(chip('collection',collections[S.collection].name));
- if(S.a>=0)filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',org?'Employer · '+displayName(org)+(searchIntent(S.q).term?' · '+searchIntent(S.q).term:''):S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
- $('chips').innerHTML=filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
+ if(S.a>=0&&!taskFirst())filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',org?'Employer · '+displayName(org)+(searchIntent(S.q).term?' · '+searchIntent(S.q).term:''):S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
+ $('chips').innerHTML=taskFirst()?(S.domain?chip('domain',S.domain):''):filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
  let h='';
- if(S.k==='unmapped')h+='<div class="notice">These cases have employer evidence but no matching guide in Tools by task.</div>';
- if(task)h+='<div class="notice spread"><p><b>'+esc(task[0])+'</b><br>'+esc(task[2])+'</p><button data-guide="'+esc(S.k)+'">Compare tools for this task →</button></div>';
+ if(S.k==='unmapped'&&!taskFirst())h+='<div class="notice">These cases have employer evidence but no matching guide in Tools by task.</div>';
+ if(task)h+='<div class="notice spread"><p>'+(taskFirst()?'':'<b>'+esc(task[0])+'</b><br>')+esc(task[2])+'</p><button data-guide="'+esc(S.k)+'">Compare tools for this task →</button></div>';
  const total=qty(hits.length)+' · '+qty(new Set(hits.map(x=>x.org)).size,'employer');
  const countUse=hits.filter(x=>confirmedAI(x.raw)).length;
  const label=org?(hits.length===0?'':countUse===0?types.other:countUse===hits.length?types.yes:num(countUse)+' confirmed · '+num(hits.length-countUse)+' unclear'):types[S.e]+(S.e==='yes'&&hits.some(x=>x.stage==='pilot')?' including pilots':'');
@@ -2652,7 +2735,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    const vendor=caseVendors.get(norm(org))||caseVendors.get(norm(S.q));
    h+='<div class="spread"><button class="link" data-company="'+esc(org)+'">View '+esc(displayName(org))+' profile →</button>'+(vendor?'<button class="link" data-tech="'+esc(vendor)+'">Explore '+esc(T[vendor].name)+' tools →</button>':'')+'</div>';
  }
- h+='<div class="spread totals"><b>'+total+'</b><span class="small muted">'+label+'</span></div>';
+ h+='<div class="spread totals"><b>'+total+'</b>'+(taskFirst()&&countUse===hits.length?'':'<span class="small muted">'+label+'</span>')+(taskFirst()&&filters.length?'<button class="link" data-reset>Reset filters</button>':'')+'</div>';
  if(/\b(pay|paycheck|payroll)\b/.test(norm(S.q))&&/\b(errors?|mistakes?|anomal(y|ies)|discrepanc(y|ies))\b/.test(norm(S.q))&&hits.length)h+='<p class="small muted" style="margin-bottom:15px">Includes potential errors, unusual changes, and missing payroll inputs.</p>';
  if(org&&hits.length<caseCounts.get(org)){
    h+='<button class="link" data-find-employer="'+esc(org)+'">Show all '+qty(caseCounts.get(org))+' for '+esc(displayName(org))+' →</button>';
@@ -2719,11 +2802,14 @@ function chooseTask(k,selector){
  rememberPage();
  S.k=k;S.n=10;draw();syncURL(true);
  main.querySelector(selector)?.focus({preventScroll:true});
- if(innerWidth<810)$('chips').scrollIntoView({block:'start'});
+ if(innerWidth<810)$(taskFirst()?'out':'chips').scrollIntoView({block:'start'});
 }
 function click(b){
  const d=b.dataset,has=k=>Object.hasOwn(d,k);
- if(d.findEmployer&&caseCounts.has(d.findEmployer))return navigate({q:d.findEmployer});
+ if(d.findEmployer&&caseCounts.has(d.findEmployer)){
+   if(!landing&&taskFirst()&&b.closest('#employerChoices'))return navigate({...S,q:d.findEmployer,n:10});
+   return navigate({q:d.findEmployer});
+ }
  if(has('step')){
    slide=(slide+Number(d.step)+quick.length)%quick.length;
    $('feature').querySelectorAll('.featureSlide').forEach((panel,i)=>panel.toggleAttribute('inert',i!==slide));
@@ -2735,7 +2821,7 @@ function click(b){
    return;
  }
  if(has('browse'))return navigate({});
- if(has('reset'))return navigate({e:S.e});
+ if(has('reset'))return navigate(taskFirst()?{a:S.a}:{e:S.e});
  if(has('all'))return navigate({e:'all'});
  if(has('jump'))return navigate({a:+d.jump,k:d.key});
  if(has('collection')&&Object.hasOwn(collections,d.collection))return navigate({collection:d.collection});
