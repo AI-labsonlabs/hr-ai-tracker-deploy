@@ -804,6 +804,94 @@ button.lxRow>span:nth-child(3){color:#056650}
  .reportedResults .resultPair dd,.reportedResults .resultSingle{font-size:1.125rem}
 }
 
+/* Recruiting task picker */
+#adoption .taskIntroRow{margin:0 0 1.2rem}
+#adoption .taskIntroRow .crumb{margin-bottom:.55rem}
+#adoption .functionSwitch{position:relative;display:inline-flex;align-items:center;max-width:100%;gap:.65rem;border-radius:6px}
+#adoption .functionSwitch h1{margin:0;font-size:clamp(29px,3vw,39px);overflow-wrap:anywhere}
+#adoption .functionSwitch svg{color:var(--p);flex-shrink:0}
+#adoption .functionSwitch select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}
+#adoption .functionSwitch:hover h1{color:var(--p)}
+#adoption .functionSwitch:focus-within{outline:3px solid var(--p);outline-offset:4px}
+#adoption .taskFilters{display:grid;padding:1.15rem 1.25rem;background:var(--light);border:1px solid #e1dbfa;border-radius:14px;grid-template-columns:minmax(0,1.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:1rem;grid-template-areas:"task search industry" "suggest suggest suggest";align-items:end}
+#adoption .taskFilters #moreTasks{display:block;margin:0;grid-area:task}
+#adoption .taskFilters .taskSearch{grid-area:search}
+#adoption .taskFilters .taskIndustry{grid-area:industry}
+#adoption .taskFilters label,#adoption .taskFilters #moreTasks label{display:block;margin:0 0 .42rem;font-weight:650;font-size:.875rem;color:var(--ink)}
+#adoption .pickerField{position:relative;color:var(--mut);display:flex;align-items:center}
+#adoption .pickerField svg{position:absolute;right:.9rem;pointer-events:none}
+#adoption .taskFilters .pickerField select{box-sizing:border-box;appearance:none;cursor:pointer;display:block;font-size:.97rem;font-weight:450;height:3.15rem;margin:0;padding:0 2.45rem 0 .95rem;width:100%;max-width:100%;text-overflow:ellipsis;border:1px solid #c6c5d6;border-radius:.68rem;background:white;color:var(--ink)}
+#adoption .taskFilters #moreTasks .pickerField{color:var(--p)}
+#adoption .taskFilters #moreTasks .pickerField select{padding:0 2.45rem 0 .95rem;margin:0;max-width:100%;border-color:var(--p);font-weight:600;font-size:1rem;background:#faf9ff;box-shadow:0 0 0 2px #f1edff}
+#adoption .taskFilters .pickerField select:focus-visible,#adoption .taskFilters .search:focus-within{outline:2px solid var(--p);outline-offset:2px}
+#adoption .taskFilters .search{height:3.15rem;gap:.55rem;border:1px solid #c6c5d6;margin:0;padding:0 .8rem;border-radius:.68rem;color:var(--mut);box-shadow:none}
+#adoption .taskFilters .search input{padding:0;height:100%;font-size:.97rem;text-overflow:ellipsis}
+#adoption .taskFilters .search>svg{flex-shrink:0}
+#adoption .rankedTasks{grid-area:suggest;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;align-items:stretch}
+#adoption .rankedTasks:empty{display:none}
+#adoption .rankedTasks button{display:flex;gap:.65rem;align-items:center;justify-content:space-between;text-align:left;border:1px solid var(--line);background:white;border-radius:.65rem;padding:.5rem .65rem .5rem .8rem;min-height:2.65rem;color:var(--ink);font-size:.88rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+#adoption .rankedTasks .taskCount{background:var(--wash);color:var(--p);font-size:.82rem;padding:.18rem .46rem;min-width:1.7rem;text-align:center;border-radius:1rem;font-variant-numeric:tabular-nums;flex-shrink:0}
+#adoption .rankedTasks button:hover,#adoption .rankedTasks button[aria-pressed=true]{background:var(--wash);border-color:var(--p);color:var(--p);text-decoration:none}
+#adoption .rankedTasks button[aria-pressed=true] .taskCount{color:white;background:var(--p)}
+#adoption .taskFilters+#chips:empty{margin:0}
+#adoption .taskFilters~#out .totals{padding-top:1.3rem;border-top:1px solid var(--rule);margin-top:1.5rem}
+#adoption .taskFilters~#out .notice+.totals{padding-top:0;margin-top:.9rem;border:0}
+#adoption .taskFilters~#out .notice{padding:.6rem 0;background:transparent;margin:.55rem 0}
+#adoption .taskFilters~#out .totals button{font-size:.875rem}
+#adoption .taskFilters~#out .notice p{color:var(--mut)}
+#adoption .taskFilters~#out .record .line{min-width:0}
+#adoption .taskFilters~#out .record .icon{flex-shrink:0}
+#adoption .taskFilters~#out .cardTop{align-items:center}
+#adoption .taskFilters~#out .employer{font-size:.95rem;font-weight:650}
+#adoption .taskFilters~#out{scroll-margin-top:.8rem}
+@media(max-width:1000px){
+ #adoption .taskFilters{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"task task" "suggest suggest" "search industry";gap:.85rem}
+ #adoption .rankedTasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adoption .taskFilters .pickerField select,#adoption .taskFilters .search input{font-size:1rem}
+}
+@media(max-width:640px){
+ #adoption .taskFilters{padding:.8rem;grid-template-columns:minmax(0,1fr);grid-template-areas:"task" "suggest" "search" "industry"}
+ #adoption .rankedTasks button{gap:.3rem;font-size:.825rem;padding:.55rem}
+ #adoption .rankedTasks .taskCount{font-size:.78rem;padding:.15rem .35rem}
+ #adoption .taskFilters .search,#adoption .taskFilters .pickerField select{height:2.85rem}
+ #adoption .taskFilters~#out .totals{margin-top:1.1rem;padding-top:1rem}
+}
+@media(max-width:350px){#adoption .rankedTasks{grid-template-columns:1fr}}
+@media(forced-colors:active){#adoption .pickerField select{appearance:auto}#adoption .pickerField svg{display:none}}
+
+#adoption .record.combined{gap:.68rem;container-type:inline-size}
+#adoption .combined .recHeading{display:flex;align-items:flex-start;gap:.5rem;justify-content:space-between}
+#adoption .combined h3{min-width:0;margin:0;font-size:1rem;line-height:1.42;letter-spacing:normal}
+#adoption .combined h3 .taskTitle{display:block;text-align:left;line-height:1.25;text-wrap:pretty}
+#adoption .combined .attribution{display:block;margin-top:.32rem;font-size:.975rem;font-weight:450;color:#606079;letter-spacing:normal}
+#adoption .combined .toolContext{color:#5e6077;font-weight:500}
+#adoption .combined .toolName{font-weight:600;color:#116655}
+#adoption .combined h3 button.orgName{font-weight:650;font-size:inherit;letter-spacing:inherit;line-height:inherit;color:var(--purple);text-align:left;display:inline-block;vertical-align:baseline;max-width:100%}
+#adoption .combined h3 button.orgName:hover{text-decoration:underline}
+#adoption .combined .atSign{color:#676780;font-weight:500}
+#adoption .combined .icon{margin:-.22rem 0 0}
+#adoption .combined p{line-height:1.5;margin:0}
+#adoption .combined .resultBrief{margin:0}
+@container (max-width:24rem){
+ #adoption .combined .attribution{margin-top:.4rem;line-height:1.4}
+ #adoption .combined .recProduct{display:block;text-wrap:pretty;font-size:.9375rem}
+ #adoption .combined .withWord{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #adoption .combined h3 button.orgName{display:block;margin-top:.12rem}
+}
+#adoption .combined h3 .taskTitle{font-size:1.1875rem;font-weight:700;color:var(--ink);letter-spacing:-.35px}
+#adoption .combined h3 .toolName{display:inline-block;font-size:inherit;line-height:inherit;font-weight:600;letter-spacing:normal;color:#086657;vertical-align:baseline;max-width:100%;text-align:left;text-decoration:underline;text-decoration-color:#a3cfc4;text-underline-offset:.19em}
+#adoption .combined h3 .toolName:hover,#adoption .combined h3 .toolName:focus-visible{text-decoration-color:currentColor}
+#adoption .combined .resultNote{font-size:.86rem;line-height:1.45;margin-top:.3rem;color:#54556e}
+.recSources{margin-top:auto;border-top:1px solid #e9e7f4;display:flex;gap:.24rem .94rem;align-items:baseline;padding-top:.6rem;flex-wrap:wrap;font-size:.85rem;line-height:1.45;color:#606078}
+.recSources>a.cite,#adoption .combined .recSources>a.cite{font-size:.88rem;display:inline-block;font-weight:600;max-width:100%;overflow-wrap:anywhere;margin:0;padding:.13rem 0;color:var(--purple)}
+.recSources>a.cite:after{content:none}.recSources>a.cite svg{margin-left:.25em;vertical-align:-.08em}.recSources>a.cite{text-decoration:none} #adoption .record.combined p{text-wrap:pretty} #adoption .combined .resultBrief strong{text-wrap:balance}
+.recSources>a.cite:hover{text-decoration:underline}
+.recToolPanel .caseList h3.space{font-size:.97rem;margin:.95rem 0 0;color:var(--muted)}
+.recToolPanel .relatedRecruiting h4{font-size:1rem;line-height:1.35;margin:.25rem 0}
+.recToolPanel .relatedRecruiting .recSources{border:0;padding-top:.25rem}
+.recToolPanel .relatedRecruiting .resultBrief{margin:.65rem 0}
+.recToolPanel{overflow-wrap:anywhere}
+@media(max-width:740px){#adoption .combined h3 .taskTitle{font-size:1.125rem}.recSources>a.cite,#adoption .combined .recSources>a.cite{padding:.3rem 0}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -1110,14 +1198,27 @@ function filterExamples(){
   if(task)for(const opt of task.options)opt.defaultSelected=opt.value===task.value;
   $('#shownExamples').textContent=numberOf(shown,'employer')+' · '+numberOf(count,'case');
 }
+function recruitingSources(c){
+ const names=c.sources.map(u=>new URL(u).hostname.replace(/^www[.]/,''));
+ return '<div class="recSources"><span>'+(names.length>1?'Sources':'Source')+'</span>'+c.sources.map((u,i)=>{
+   const host=names[i],suffix=names.filter(h=>h===host).length>1?' '+names.slice(0,i+1).filter(h=>h===host).length:'';
+   return '<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer" class="cite" aria-label="'+H(host+suffix+' for '+displayName(c.company)+' · '+c.title+' (opens in a new tab)')+'">'+H(host+suffix)+'<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>';
+ }).join('')+'</div>';
+}
 function tech(key,industry='',mode='all',fn=''){
-  const k=directory.group(key), t=directory.get(k,industry,mode,fn);
+  const related=mode==='recruiting';
+  const k=directory.group(key), t=directory.get(k,industry,related?'product':mode,fn);
+  if(related){
+    t.rows=t.rows.filter(c=>c.aiProduct===key);
+    t.employers=t.employers.filter(n=>t.rows.some(c=>c.company===n));
+  }
   if(Object.hasOwn(directory.items,k))countUsage('Tool:'+k);
   const all=directory.get(k,industry,'all',fn);
   const list=t.employers.map(n=>{
     const rows=t.rows.filter(c=>c.company===n);
     return '<section class="companyGroup" data-employer="'+H(n)+'"><div class="between"><button class="title" data-company="'+H(n)+'">'+H(displayName(n))+'</button><span class="meta">'+H(rows[0].industry)+'</span></div>'+
       rows.map(c=>{
+        if(related)return '<div class="example relatedRecruiting" data-example="'+H(c.id)+'" data-task="'+H(c.task)+'"><h4>'+H(c.title)+'</h4>'+(c.stage==='pilot'?'<span class="meta">Pilot</span>':'')+'<p>'+H(c.story)+'</p>'+resultPreview(c)+recruitingSources(c)+'</div>';
         const roles=Object.entries(c.products).filter(([id])=>t.members.includes(id)).map(([id,role])=>
           t.overview && id===k ? T[id].name+' · module unspecified' : techName(id)+' · '+role);
         const credit=directory.active(c)?'<p class="credit">'+(c.aiProduct?'AI tool identified · '+H(techName(c.aiProduct)):'The source does not establish which listed tool supplied the AI.')+'</p>':'';
@@ -1132,6 +1233,12 @@ function tech(key,industry='',mode='all',fn=''){
   const family=t.overview&&t.children.length?'<details class="productList"><summary>Explore '+numberOf(t.children.length,'directory item')+'</summary><div class="links ten">'+t.children.map(id=>productLink(id,techName(id),industry)).join('')+'</div></details>':'';
   const evidence=t.employers.length?'<div class="caseList">'+controls+'<h3 class="space"><span id="shownExamples" aria-live="polite">'+numberOf(t.employers.length,'employer')+' · '+numberOf(t.rows.length,'case')+'</span>'+(industry?' in '+H(industry):'')+'</h3>'+list+'</div>':
       '<div class="legend">'+(mode!=='all'?'No reviewed case meets this criterion. That leaves adoption unknown.':fn?'No employer example verified for this function and selection.':industry?'We have no verified example for this industry.':'We haven’t verified an employer using this specific technology yet. That leaves its adoption unknown.')+'</div>';
+  if(related){
+    openPanel('Technology directory','<div class="recToolPanel"><h2>'+H(techName(key))+'</h2>'+
+      '<p class="intro">'+H(T[key]?.description||t.description)+'</p><button class="link ten" data-tech="'+H(key)+'">Full technology profile →</button>'+
+      '<h3 class="space">Recruiting cases</h3>'+evidence+'</div>');
+    return;
+  }
   const modes={ai:evidenceLabels.use,product:t.overview?'Employers where a listed '+techName(k)+' product supplied the AI':'Confirmed AI use of '+techName(k)};
   const info=mode==='all'?'<p class="intro">'+H(t.description)+'</p>'+
     (t.connection?'<p class="ten">'+H(t.connection)+'</p>':'')+
@@ -2415,7 +2522,446 @@ const adoption=(()=>{
    if(!byGuide.has(id))byGuide.set(id,[]);
    byGuide.get(id).push(key);
  }
+ const recruitingCopy={
+ "bethany-sourcing": "A recruiter combines two sourcing tools to find candidates for hard-to-fill healthcare roles. She checks each shortlist of two or three people before sending it to a nurse or operations leader.",
+ "sofi-interview-notes": "The system records interviews and prepares a written summary for interviewers to review. Candidates can decline recording.",
+ "sofi-interviewer": "When many people apply for a role, the interviewer asks questions and collects their responses.",
+ "conagra-applications": "AI helps review applications. People make the hiring decisions.",
+ "aleris-screen": "Applicants answer the same questions, and recruiters receive ranked results.",
+ "chs-jobs": "Visitors saw openings based on the jobs they browsed.",
+ "hca-screen": "Applicants complete an interview as the first step in screening.",
+ "loreal-mya": "The chatbot checked whether applicants met the initial job requirements. A separate tool assessed their written answers, and a recruiter considered the score.",
+ "loreal-assess": "After the chatbot screening, a recruiter reviewed a score based on the applicant’s written answers.",
+ "pepsi-call": "Applicants in Russia completed the first round of screening by phone.",
+ "slb-match": "The team built models to match applicants with jobs and checked them for bias.",
+ "toast-shadow": "Interviewers can arrange training and find opportunities to shadow colleagues. Interviewers can also learn by watching recorded interviews separately.",
+ "tyson-outreach": "A virtual recruiter contacts people who apply for driving jobs.",
+ "unilever-games": "Candidates played games that assessed their aptitudes and matched them to roles.",
+ "abbott-assistant": "Job seekers can ask a chatbot for help finding openings.",
+ "toast-notes": "Interviewers revisit clips when writing scorecards. Candidates can opt out without affecting their application, and recordings are deleted after 90 days.",
+ "anew-screen": "The agent groups résumés by how closely they match the job. Recruiters can review every group and give feedback. The team began using this approach in May 2026.",
+ "anew-schedule": "After a recruiter selects a candidate, the agent contacts them by text and email to schedule an interview. The team introduced the agent in July 2025.",
+ "workday-sunny": "After recruiter approval, the agent texts available times and adds the candidate’s choice to the calendar. Coordinators still supply details for complex interviews.",
+ "altice-scheduling": "Candidates can ask questions and arrange interviews on the careers site.",
+ "gm-scheduling": "Candidates coordinate interviews by text or chat.",
+ "johnson-controls-emma": "Candidates communicate by text while the assistant handles routine recruiting steps.",
+ "tractor-supply-cory": "Applicants can talk to the recruiting assistant on their phones.",
+ "medtronic-scheduling": "The assistant arranges interview times that recruiters used to coordinate by hand. The assistant booked 6,000 interviews in three months.",
+ "pfizer-olivia": "The assistant contacted applicants to schedule interviews for lab, manufacturing, and other roles.",
+ "eaton-sourcing": "Recruiters identify candidates whose skills fit an opening.",
+ "nestle-mena-assessment": "The team in the Middle East and North Africa groups candidates by their scores on games and video assessments. One production role in Egypt drew more than 1,000 applicants.",
+ "regions-drafts": "Recruiters get a suggested reply based on each candidate’s question.",
+ "conagra-careers": "As visitors browse the careers site, they see related job openings.",
+ "mastercard-scheduling": "Candidates book a time with the hiring manager and can reschedule if plans change. The booking window runs from the scheduling request to the confirmed appointment.",
+ "united-interviews": "Applicants book or change interviews by chat. Interviewers reserve time slots in Outlook.",
+ "manulife-fit": "Recruiters use fit scores daily. The team assessed the risks of scoring separately from writing and scheduling.",
+ "ace-grace": "The assistant contacts candidates and arranges interviews that recruiters used to schedule manually.",
+ "cars-answers": "Applicants can get answers outside business hours.",
+ "cars-scheduling": "The same agent that answers applicants’ questions also schedules interviews.",
+ "cachefly-followup": "A separate eligibility question filters applications first. The agent then asks follow-up questions based on earlier answers. The hiring lead reviews the exchanges and ranked summaries.",
+ "belong-sourcing": "The recruiting team looked for people in other industries whose skills could transfer to dementia care.",
+ "h2-sourcing": "The search for physical and occupational therapists continues while recruiters handle other work.",
+ "jll-screening": "Recruiters can start with the applications that most closely match each opening’s requirements. JLL says the hiring team makes final decisions.",
+ "medtronic-questions": "Applicants can ask questions around the clock. The team adjusts what the assistant handles for each role. Specialist roles involve more personal contact.",
+ "signify-scheduling": "The assistant connects with Workday to coordinate interview times.",
+ "valvoline-schedule": "Applicants for frontline jobs arrange interviews through a conversation with the assistant.",
+ "amd-sourcing": "Recruiters give feedback on suggested candidates to refine the search.",
+ "cisco-review": "Recruiters tested the assistant for candidate review and kept responsibility for their judgments.",
+ "zillow-sourcing": "The pilot tested whether the assistant could help recruiters focus on promising candidates.",
+ "prime-screen": "The agent screens applicants for retail and head-office positions in Mexico.",
+ "prime-schedule": "Candidates in Mexico can arrange a meeting with a manager in the same conversation. At 15 stores, applicants skipped a separate HR interview.",
+ "citizens-guides": "Recruiters prepare behavioral interview guides so managers can follow a common hiring framework.",
+ "citizens-market": "Recruiters track changes in demand for skills and prepare hiring strategy presentations for managers.",
+ "citizens-matching": "The recruiting team uses AI to match candidates with open positions.",
+ "citizens-ads": "Recruiters test campaigns and choose audiences for job ads.",
+ "roquette-pool": "A recruiter provides a job description and intake notes, then reviews and refines the suggested list of candidates.",
+ "roquette-outreach": "A recruiter edits messages drafted from each candidate’s profile before sending them.",
+ "ttec-match": "Each résumé gets a score based on the job posting. Applicants also complete separate eligibility checks and assessments.",
+ "ttec-interview": "After screening, candidates choose a time for a voice interview. The assistant refers promising candidates to a recruiter.",
+ "forvia-discovery": "Recruiters in Europe search their talent network for people with scarce skills and start conversations with them.",
+ "mimecast-sourcing": "Recruiters search for potential applicants alongside their existing recruiting system. A separate agent reviews applications after candidates apply.",
+ "mimecast-review": "Recruiters assess incoming applications within their usual recruiting workflow. A separate agent helps find prospective applicants.",
+ "jnj-writing": "Recruiters revised wording in job descriptions that might discourage people from applying.",
+ "micron-skills": "Recruiters review suggested matches based on skills inferred from résumés. Micron’s European disclosure assigns interview and hiring decisions to recruiters.",
+ "west-monroe-notes": "Interviewers check draft transcripts and summaries against the original recording.",
+ "west-monroe-feedback": "Interviewers submit written scorecards. The hiring team considers a summary of their evaluations alongside other information.",
+ "west-monroe-integrity": "For technical roles, the system flags activity in a coding exercise for a person to review. A flag alone cannot disqualify an applicant.",
+ "formula-screen": "When nearly every applicant scored highly, recruiters spotted overly broad job requirements and rewrote the description.",
+ "motorola-job-copy": "The HR team used AI to revise job descriptions.",
+ "paypal-findem": "University recruiters used AI to find prospective candidates before outreach and preboarding.",
+ "dish-hiring-market": "Recruiters discuss the hiring budget with managers using estimates of talent availability and cost. The recruiting leader discusses these estimates at 26:24 in the panel recording.",
+ "ups-matching": "With the applicant’s consent, AI compares application details with job requirements. Recruiters and HR staff decide. The UK careers notice lists Phenom People as one possible provider.",
+ "flex-roles": "After analysis of job descriptions in several languages, staff can update required skills, preferred skills, and proficiency levels.",
+ "draftkings-sourcing": "Recruiters and managers agreed on required skills, then looked for candidates by skills, location, and availability.",
+ "wendys-review": "Recruiters start with the closest matches to the job description and still review every application.",
+ "adisseo-rediscovery": "Recruiters revisit earlier candidates and prioritize current applicants against job requirements.",
+ "delta-assessment": "Flight attendant candidates complete an assessment. Hiring leaders review the information and make final decisions. Delta describes the assessment as a separate step from the recorded interview.",
+ "fannie-match": "AI matches skills during application processing. People make employment decisions.",
+ "twilio-applications": "AI evaluates skills, suggests openings, and organizes applications. Employees decide whom to hire.",
+ "palo-alto-notes": "Interviewers use transcripts and summaries to document feedback. Candidates have consent or opt-out rights where applicable. The tools do not score or rank applicants.",
+ "bms-recruiting": "Recruiters compare candidates’ skills with the requirements of an open role.",
+ "chipotle-ava": "Applicants get answers and book interviews by chat. Once a restaurant manager selects someone, the assistant sends the offer.",
+ "linkedin-search": "For one corporate development role, a recruiter supplied the job description, sample profiles, and required skills.",
+ "pinterest-rediscovery": "Recruiters search for new candidates, revisit people they already know, and draft communications. Pinterest says people make hiring decisions.",
+ "spotify-review": "AI helps organize and evaluate applications. Recruiters and hiring managers choose whom to interview and advance.",
+ "autodesk-transfer": "Comparing profiles with job requirements and past hires helps identify transferable skills. Recruiters decide who proceeds.",
+ "chevron-sourcing": "Recruiters searched for skills among employees, contractors, former employees, and past finalists.",
+ "ntt-resumes": "Recruiters review suggested skills and proficiency levels and can see how changing a requirement affects the matches.",
+ "trimble-spotlight": "An A–D grade reflects how closely qualifications match the job. It helps recruiters decide which applications to read first. People make hiring decisions.",
+ "xpo-chat": "For selected European roles, applicants answer questions based on HR criteria. Those who advance meet a talent specialist.",
+ "snowflake-descriptions": "Recruiting and HR teams use a custom app to standardize job descriptions, starting with selected functions and countries.",
+ "allstate-review": "Recruiters used AI to identify promising applicants.",
+ "blackrock-scheduling": "The recruiting leader used AI to arrange interviews and said screening was outside that use.",
+ "usb-test": "The recruiting team tested AI for booking interviews and finding prospective candidates.",
+ "coinbase-review": "For selected roles outside the EU and UK, an internal tool prioritizes experience and skills. A recruiter reviews each qualified applicant.",
+ "expedia-assessments": "Some assessments score answers and flag possible copying or automation. A person reviews the result and makes the hiring decision.",
+ "uchealth-screen": "Nursing applicants discuss licenses, shifts, and patient care by phone. Recruiters get a recording, summary, and scorecard.",
+ "uniper-recruit": "Managers can ask about a job opening or shortlist. The agent flags overdue work and drafts follow-up emails.",
+ "oracle-market": "Before meeting a hiring manager, recruiters submit a job description. The tool researches similar roles, benchmarks pay, and compares the available talent across locations.",
+ "boston-sourcing": "Recruiters and managers define the profile, then search existing records and other sources for relevant experience.",
+ "boston-jobs": "Applicants upload a résumé to see openings that match their skills.",
+ "zoom-schedule": "The assistant collects candidate availability, books an interview, and adds a note-taking tool to the meeting.",
+ "zoom-notes": "The interviewer checks a draft organized around the role’s criteria before submitting feedback.",
+ "intel-review": "Recruiters screen résumés for the skills and experience a role requires. Intel requires a recruiter or hiring manager to confirm hiring decisions.",
+ "affirm-review": "For some roles, AI compares résumés with job requirements. The tool can vary by role. Hiring staff decide who advances.",
+ "ashby-assist": "The hiring lead grouped résumés by how well they met his criteria and verified the findings himself.",
+ "honeywell-score": "The hiring team used scores to decide which applicants to interview for knowledge worker roles.",
+ "progressive-video": "Applicants record answers on their own schedule. AI helps assess fit, and a recruiter decides who advances.",
+ "fedex-status": "Warehouse and package handler applicants follow prompts to find their application and check its status.",
+ "brex-notes": "Recruiters review notes organized around six values and check which topics the panel covered.",
+ "vanta-review": "Recruiting operations defines shared criteria so recruiters have a consistent starting point for reviewing applications.",
+ "lovable-review": "The closest matches appear first. Recruiters still read every application.",
+ "lovable-prep": "Before a new search, the team reviews questions from similar roles and decides what to change.",
+ "lovable-notes": "Interviewers get a transcript, draft feedback, and time on their calendars to finish evaluations. The team reserves 15 minutes after interviews for feedback.",
+ "franklin-review": "Recruiters prioritize applications by experience, job titles, skills, and sometimes location. They make the hiring decisions.",
+ "franklin-sourcing": "Recruiters search past applicants and talent community profiles, then decide whom to contact.",
+ "franklin-reschedule": "Clear replies can trigger a new booking. A recruiter or coordinator follows up on ambiguous requests.",
+ "hp-questions": "For video interviews, a draft draws on the recruiter’s form and job requirements. The team can also choose to include details from the application.",
+ "hp-feedback": "Reviewers see transcript excerpts for each criterion and a flag when an answer provides too little evidence. Recruiters and hiring managers decide how to proceed.",
+ "gdit-identity": "Applicants complete biometric identity checks and must appear on camera for virtual interviews.",
+ "corteva-match": "Recruiters see how each application scores against the job description and their preferences. People decide who advances. Applicants can choose a separate Workday application route for human-only review.",
+ "chr-role-match": "Recruiters compare candidates’ skills and experience with open roles to inform hiring decisions.",
+ "regeneron-search": "The careers site turns words in a search into filters. A city name can become a location filter.",
+ "regeneron-chat": "Applicants can type or speak a question to search openings and careers information. Candidates can still apply regardless of the suggestions they see.",
+ "fis-fit": "Staff compare the match report with the original application documents before choosing whom to interview.",
+ "morganstanley-fit": "Recruiters consider a résumé match score from 0.5 to 5 alongside other information when deciding who advances.",
+ "stryker-fit": "For some roles, a grade or percentage helps recruiters decide which applications to review first. Recruiters decide whom to advance.",
+ "stryker-book": "An assistant arranges interviews. Applicants can ask their recruiter how scheduling works.",
+ "gap-apply": "Applicants can explore openings across brands and apply in the same chat.",
+ "gap-book": "Candidates choose a time and receive reminders. Store managers conduct the interviews and make hiring decisions.",
+ "softtek-screen": "Recruiters use structured first-round evaluations to decide whom to interview again.",
+ "albemarle-sourcing": "Recruiters adjust matching criteria, and prospective applicants get alerts about relevant roles.",
+ "kdp-rediscover": "Recruiters look for matching skills among candidates they have already encountered.",
+ "qas-screen": "Applicants answer screening questions. Recruiters receive a structured evaluation for the next step.",
+ "fontainebleau-reply": "Applicants received answers in more than 30 languages, including outside office hours.",
+ "regis-book": "The assistant answers questions, screens candidates, and arranges interviews.",
+ "onedigital-apply": "Applicants can chat without creating an account. The agent reads their résumé and asks follow-up questions about qualifications.",
+ "onedigital-fit": "Recruiters can start with applicants whose experience most closely matches the opening.",
+ "amex-korea-match": "In Korea, skills and résumé information help identify and rank candidates for open roles. The notice took effect in May 2021.",
+ "gsdm-priority": "An internal tool compared résumés with job descriptions to help recruiters decide which applications to read first. People made the decisions.",
+ "marqeta-surveys": "Coordinators check summaries of applicant feedback against the original comments before sharing themes with HR and recruiting.",
+ "bwx-questions": "Applicants can get answers at any time of day.",
+ "bwx-scheduling": "The agent arranges interview times with candidates in real time.",
+ "capita-screen": "The company reported using an AI platform in recruiting.",
+ "temple-screen": "Applicants receive a text inviting them to a voice interview. Recruiters get a recording, transcript, and scorecard.",
+ "commonspirit-screen": "Submitting an application triggers a phone screening invitation. Hiring managers can trace each score to an answer.",
+ "commonspirit-credentials": "The assistant checks license numbers with the issuing state board. Recruiters get the result before their first call.",
+ "cooper-screen": "Interviews begin with mandatory requirements. Recruiters helped set scoring criteria and reviewed recordings to improve questions.",
+ "affordable-screen": "Applicants for five dental practice roles get a text invitation. Practice managers receive a scorecard and summary.",
+ "midi-screen": "The hiring team uses an AI interviewer for clinical and medical assistant positions.",
+ "eventus-screen": "Applicants can start a voice screening immediately. The provider reports that 59% of screenings took place after hours.",
+ "chenmed-physicians": "Agents search for physicians for hard-to-fill positions and contact applicants.",
+ "inglis-screen": "Applicants can start a screening conversation as soon as they apply.",
+ "koch-apprentices": "The program screened prospective software development apprentices, starting in Wichita and expanding to other locations.",
+ "bny-job-matches": "Job seekers upload a résumé to see openings that match their skills and experience.",
+ "eightfold-first-round": "Candidates choose a language and interview format. The interviewer assesses their responses for the hiring team. Eightfold says people make the hiring decisions.",
+ "collibra-notes": "The recruiter gets a summary of the candidate’s response to each interview question.",
+ "nvidia-match-score": "Recruiters use a score to find applicants they may have overlooked. A low score does not disqualify anyone. The hiring team makes the decision.",
+ "nvidia-job-discovery": "Before applying, job seekers can upload a résumé to find openings that match their skills.",
+ "hackerrank-first": "Candidates begin with an interview, then complete a take-home exercise showing how they work with AI.",
+ "netapp-sourcing": "Recruiters use a relevance score to prioritize public profiles that match the role. Candidates can ask for human review if public information is incomplete or out of date.",
+ "netapp-match": "Each application gets a fresh assessment against the requirements for that role. Applicants can request manual review without AI scores.",
+ "netapp-intake": "For selected roles and countries, candidates answer questions about availability and experience. A recruiter reviews a summary against the hiring criteria before deciding who advances.",
+ "vanguard-review": "The assessment draws only on experience, education, skills, and certifications applicants supply. Recruiters can disregard it when deciding whom to interview.",
+ "tiaa-spotlight": "Recruiters see how closely each application matches the skills and requirements in the job posting.",
+ "applied-job-match": "Job seekers can upload a résumé or connect a professional profile for suggestions based on skills, titles, and experience.",
+ "boeing-review": "For selected jobs and locations, internal and external applicants can opt in to a match score. Recruiters and hiring managers decide who advances.",
+ "boeing-sourcing": "With consent, recruiters can spot candidates who fit a different opening and invite them to apply. A match does not submit a new application.",
+ "boeing-applicant-questions": "Applicants get answers by chat. The company logs conversations and can review them to improve replies. Boeing asks users to check the accuracy of responses.",
+ "darussalam-descriptions": "Recruiters enter keywords to draft or update job descriptions for use across group companies.",
+ "darussalam-interviews": "The job profile shapes suggested questions so interviewers can assess the same competencies across candidates.",
+ "uob-sourcing": "Recruiters search for people who meet the role’s requirements and work with outside recruiters on the same searches.",
+ "kagawa-staff": "Four HR staff review recorded interviews together and consider them alongside written applications.",
+ "superhotel-graduates": "The team introduced automated first interviews when recruiters ran short of time slots for students at hiring events.",
+ "hakuhodo-students": "Students can interview on a smartphone at a convenient time and meet employees in later rounds.",
+ "en-contract": "HR reviews initial interviews for contract roles and decides who meets the hiring department.",
+ "vernova-matching": "Matching can include current applicants, people who opt into future consideration, and talent community members. GE Vernova says people review applications regardless of match results.",
+ "illumio-writing": "Recruiters draft descriptions around team needs and check for clear, inclusive wording.",
+ "illumio-screen": "Recruiters and hiring managers define screening criteria. Candidates can opt out of AI résumé review. Recruiters review every application.",
+ "illumio-notes": "With the candidate’s consent, a silent participant joins the interview and prepares a structured summary for the hiring team. Candidates can decline AI note-taking.",
+ "illumio-integrity": "The system flags patterns that could indicate an applicant misrepresented information. People review the concern and make the decision.",
+ "paylocity-review": "AI extracts résumé details for human review. US applicants can opt out and request manual review.",
+ "royal-recruiting": "The early career team uses this assistant alongside Copilot to draft job descriptions and messages to prospective applicants.",
+ "sempra-writing": "Recruiters checked job postings for wording that could introduce gender bias.",
+ "yahoo-eu": "In Europe, recruiters filter applications and compare résumé details with the criteria for each role. A recruiter or hiring manager makes the decision.",
+ "kfc-sandy": "Job seekers in Australia and New Zealand can ask about roles and get help applying.",
+ "dayforce-descriptions": "HR staff revise job descriptions as hiring needs change.",
+ "dayforce-questions": "Recruiters tailor interview questions to the role they need to fill.",
+ "rivian-review": "Recruiters see relevant qualifications highlighted in applications. Staff review qualified applicants and make hiring decisions. Two job postings describe the same review process.",
+ "pnc-assessment": "After résumé review, a model compared assessment answers with profiles based on employee performance. Recruiters decided whom to prioritize. The recruiting team launched the program in 2019.",
+ "scale-technical": "The team specified engineering skills, then received ranked profiles based on candidates’ interview answers.",
+ "ti-careers": "Job seekers select a work location and ask questions in their preferred language. The chatbot can make mistakes.",
+ "humana-process": "The recruiting team uses AI to document procedures and prepare internal communications. The account mentions Strider, Phenom, and Workday without specifying which one handles writing.",
+ "hippo-match": "For two HR roles, the tool compares applications with the requirements of each opening.",
+ "ethos-match": "The team compares applications for a principal product analyst role with the position’s requirements.",
+ "nuclear-review": "AI organizes applications against recruiter-defined criteria. Greenhouse hosts the forms. People review submissions and make hiring decisions.",
+ "linkedin-daily": "Recruiters review shortlists drawn from candidate profiles and choose whom to contact.",
+ "anthropic-sourcing": "One recruiter reported that help finding candidates left more time to meet applicants and revise interview questions.",
+ "anthropic-tracking": "A recruiter used the assistant to keep track of applications after candidates submitted them.",
+ "hpe-openings": "Visitors get job suggestions based on a résumé or answers about their interests and experience.",
+ "hpe-questions": "Employees maintain the information the chatbot uses to answer questions about interviews, pay, and benefits.",
+ "southwest-calendar": "Candidates could choose or change a time based on recruiter and hiring manager availability. The system also sent interview invitations.",
+ "orange-postings": "A 14-step prompt gives the assistant details about the company and what it offers employees.",
+ "citi-review": "In Europe, recruiters review résumés alongside an AI assessment of experience. People make the hiring decisions.",
+ "bcg-recommend": "Job seekers see openings based on their skills and career interests.",
+ "bcg-review": "Screening highlights relevant experience. Recruiters evaluate each application and decide who advances. BCG says the tools cannot eliminate applicants.",
+ "avis-ad": "Before ads ran, recruiters could revise titles and wording predicted to attract too few applicants.",
+ "atento-profiles": "Recruiters in Brazil identified the candidate profile each customer service operation needed.",
+ "atento-sim": "Finalists in Brazil handled simulated customer interactions and received feedback on problem-solving and empathy.",
+ "nestle-screen": "Applicants answer initial questions in short exchanges on the careers site or a mobile device. Recruiters track candidates in a separate recruiting system.",
+ "nestle-schedule": "Once a recruiter starts scheduling, applicants get available times by text. Either person can request a change by message.",
+ "nestle-questions": "Applicants can get answers in several languages while recruiters handle other work.",
+ "united-career-questions": "Job seekers can ask questions, explore the careers site, and start an application in one chat.",
+ "united-career-match": "Visitors share information to get job suggestions and choose whether to apply.",
+ "zillow-role": "Before interviewing, job seekers get suggestions for relevant roles and help applying.",
+ "zillow-time": "Candidates receive a link by text or email and book an open slot on the interviewer’s calendar.",
+ "zillow-prep": "Job seekers can get AI assistance as they prepare for interviews.",
+ "zillow-feedback": "The recruiting team uses AI for interview analysis and feedback while keeping hiring decisions with people.",
+ "ford-review": "Recruiters see relevant skills and experience highlighted in applications. AI alone cannot reject a candidate. Recruiters and managers make the final decision.",
+ "vanderlande-review": "Recruiters see applicants ranked by how well they match open roles.",
+ "dexcom-fit": "Applicants upload a résumé and see job suggestions with an explanation of how their skills fit.",
+ "cloudflare-sourcing": "Recruiters searched thousands of conference applicants for specific skills, then adopted the same approach for sourcing.",
+ "seven-eleven-screen": "Applicants share details by text so the assistant can check minimum job requirements.",
+ "seven-eleven-schedule": "Qualified candidates choose a time by message from openings on the store leader’s calendar.",
+ "burlington-screen": "The chain introduced conversational screening for store jobs at more than 1,200 locations.",
+ "burlington-schedule": "Applicants can schedule store interviews outside managers’ recruiting hours.",
+ "schnucks-screen": "Applicants for grocery jobs answer initial screening questions in a chat.",
+ "schnucks-schedule": "Applicants coordinate interview times with the assistant separately from the manager’s screening conversation.",
+ "first-watch-screen": "Applicants answer questions in a chat. Those who qualify move on to scheduling.",
+ "first-watch-schedule": "Qualified applicants can arrange an interview with the assistant.",
+ "sport-clips-screen": "Candidates can start screening through a messaging app, including evenings and weekends.",
+ "sport-clips-schedule": "The assistant books interviews for candidates who qualify.",
+ "focus-spoken": "Recruiters can listen to spoken responses and review separate results for English, typing, and reasoning.",
+ "worldconnection-bilingual": "Recruiters combine video answers in English and Spanish with knowledge checks, written responses, and typing tests.",
+ "kin-response": "For licensed frontline roles, applicants complete voice and video assessments alongside a Spanish practice call and typing exercises.",
+ "chg-assessments": "Sales and sourcing applicants complete office software exercises alongside AI-scored video questions.",
+ "navan-language": "Recruiters review English proficiency against a common European standard and check knowledge of travel reservation systems.",
+ "ibm-campus-svar": "In one campus round in Hyderabad, the assessment scored fluency, pronunciation, and comprehension. Only shortlisted applicants advanced to coding.",
+ "zapier-flags": "A mismatch between an applicant’s stated location and contact or network information can prompt a recruiter review.",
+ "figma-checks": "A daily check shows the pending step and the hire’s start date so staff can prioritize delays.",
+ "be-shortlist": "Recruiters review a table comparing résumés with the job description and decide whom to advance.",
+ "pennymac-descriptions": "The HR team drafted job descriptions and started outlines for policies and procedures.",
+ "osttra-hiring": "Recruiters use résumé analysis to prepare interview questions and also draft job descriptions.",
+ "alloy-descriptions": "The team turns details about a role into a description applicants can easily understand.",
+ "poonawalla-matching": "The team compares résumés with job descriptions and verifies applicant documents.",
+ "workday-interview-prep": "Interviewers provide a job description and the skills they want to assess. The agent suggests two behavioral questions per skill so candidates can give examples of past work.",
+ "medtronic-apply": "Candidates apply through a conversation that the recruiting team configures for each role.",
+ "fortive-review": "In Singapore, recruiters compare applications with the job’s required skills and criteria set by the team. Fortive says it does not decide solely on the model’s result.",
+ "jci-qualifications": "Candidates answer questions by text. Those who qualify can book or change an interview by message.",
+ "arctic-descriptions": "HR enters the title and required education and experience. A generator adds standard company language to the draft.",
+ "arctic-answers": "HR reviews assessments of answers about topics such as coding or payroll before involving specialists.",
+ "panvel-screen": "Applicants share availability by chat. Recruiters review their profiles and discuss candidates with store managers.",
+ "novartis-contractors": "A sourcing partner maintains a pool of contractors and matches them to open assignments.",
+ "telstra-health-sourcing": "The team compares hiring speed and cost for direct applicants and agency candidates.",
+ "nubank-offers": "A model uses information about past hires to suggest a salary for each candidate.",
+ "siemens-job-fit": "Job seekers can upload a résumé without registering and see how closely each opening matches their profile.",
+ "amazon-applications": "The staffing team estimates application needs and uses a model of recruitment marketing’s contribution to hiring to guide spending.",
+ "shack-questions": "Applicants can ask about roles, culture, and benefits and get help completing an application.",
+ "gitlab-match": "Applicants can opt out of a rating against recruiter-defined criteria. Recruiters decide who advances. Separate filters check employment restrictions.",
+ "gitlab-assess": "For some roles, AI helps score technical work against company criteria. An employee reviews the results and makes the decision.",
+ "doctolib-freelance": "Teams submit project briefs to find freelancers. One lead found a content manager for a patient service launch.",
+ "amn-assign": "Clinicians can compare their credentials with shift and travel assignment requirements before submitting a résumé.",
+ "nomad-travel": "Shift, location, and pay preferences shape job suggestions. A recruiter steps in as the clinician prepares to apply.",
+ "nomad-return": "Travel clinicians who have been inactive for at least 60 days receive personalized messages.",
+ "nomad-replies": "Recruiters see replies suggested from a clinician’s profile and past conversations. They handle contract negotiations themselves.",
+ "instawork-screen": "Workers answer questions about skills and experience by phone. They can book shifts for approved positions after screening.",
+ "instawork-match": "Past shifts, ratings, and peer feedback help match workers with available shifts.",
+ "mercor-interview": "Interview questions draw on a résumé and job description. A transcript and evaluation inform later matching.",
+ "mercor-offer": "Managers can offer work based on past interviews, assessments, skills, and availability without requiring a new application. The hiring manager can make an offer and the contractor can decline.",
+ "infoxchange-notes": "A recruiter consolidates interview notes and extracts details relevant to position descriptions.",
+ "thermo-fit": "Recruiters compare résumés with job requirements and see other potential matches from the candidate database.",
+ "gravity-proctor": "Staff review flags for voices, extra faces, or pasted text. A voice could simply be a candidate reading aloud.",
+ "gravity-identity": "When the check is enabled, candidates provide government ID and compare their face with the photo. Gravity can change the setting for each test.",
+ "upwork-shortlist": "At a client’s request, the agent reads a brief, invites freelancers, and compares proposals and answers with the requirements.",
+ "indeed-flex-check": "After checks on skills, certifications, and location, a person interviews each worker before bookings begin.",
+ "xero-sourcing": "The North American technology recruiting team searches for prospective candidates and maps available talent.",
+ "maaa-score": "HR revises job ads until they reach a target score for clarity, requirements, and wording that might discourage applicants.",
+ "ribera-interviews": "After résumé screening, candidates can interview by message or phone outside recruiter hours.",
+ "sodexo-start": "Automated follow-up runs from initial screening through onboarding, reducing administrative work for recruiters.",
+ "southernrock-applicants": "The assistant collects application details, screens candidates, and arranges interviews.",
+ "pamplona-fit": "Recruiters draft vacancy descriptions and assess how closely applicants match each job.",
+ "tui-applications": "AI organizes applications and may check minimum requirements. Recruiters and hiring managers decide who advances. TUI says AI does not rank candidates or assess overall suitability.",
+ "lawrenceville-jobs": "The hiring team uses the assistant to draft job descriptions during recruiting.",
+ "albemarle-offers": "Suggested offers reflect pay policy, internal equity, and market rates. HR and compensation staff can override the amount.",
+ "nextdoor-offers": "Recruiters compare a proposed offer with salary bands and current employee pay while employee identities stay hidden.",
+ "deloitte-offer": "Recruiters draft offers, share documents, and coordinate background checks with human review.",
+ "thirdkind-cv": "Contact details, employment history, and qualifications from résumés populate candidate profiles. People make hiring decisions.",
+ "kaizen-recruit": "Recruiters use several tools to transcribe interviews, draft scorecards, and review candidate experience. Recruiters decide who advances.",
+ "oviva-notes": "Recruiters ask permission before transcribing an interview. Applicants can opt out. Interviewers review and sign off on any AI-assisted interview summaries.",
+ "n8n-candidate": "HR managers get a summary of candidate communications and feedback from interviews.",
+ "griffin-notes": "The note taker produces a transcript without scoring candidates or recommending a decision.",
+ "rostudios-screen": "The recruiter starts with the highest scores, checks other profiles as a safeguard, and makes the final assessment.",
+ "superside-market": "Recruiters get alerts when news such as layoffs affects companies where past hires worked. The recruiting team uses the alerts to plan outreach.",
+ "osan-assess": "Applicants who passed a civil service written exam completed an assessment of aptitude and suitability for public service.",
+ "hynix-interview": "Applicants use video responses to demonstrate reasoning and problem-solving skills beyond their résumés.",
+ "ishin-interviews": "Staff review shift preferences from chat and interview responses alongside application documents. The account covers part-time hiring.",
+ "altius-interviews": "Before expanding graduate interviews, the team compared AI scores with recruiter assessments on ten criteria.",
+ "horipro-interviews": "Reviewers used shared criteria to reconsider candidates an individual interviewer might have rejected.",
+ "cci-applicants": "Staff reviewed unusual scoring patterns alongside application materials before choosing whom to interview next.",
+ "yamane-briefing": "Four executives could review the same interview information before meeting students. The company also talked with students during internships and held a final interview.",
+ "yamane-feedback": "After internships, recruiters used interview results to discuss strengths and potential departments with students.",
+ "hcl-requirements": "Recruiters and hiring managers turn job requirements into skills they can explain and assess.",
+ "qbs-checks": "A dashboard shows how long checks take, which reports need attention, and how soon each hire starts.",
+ "tamamiya-interview": "Interviewers can revisit a translated conversation to check what they discussed with an applicant.",
+ "calistoga-principal": "The HR director reviews summaries of staff, student, and parent feedback and uses them to draft interview questions.",
+ "webfx-voice": "Applicants can choose a recruiter or start a voice interview immediately using questions supplied by the company.",
+ "webfx-scorecard": "A screening call becomes a transcript, summary, and scorecard. A colleague reviews the evidence and decides who advances.",
+ "onesignal-fraud": "A recruiter spot-checks high-risk applications before group rejections and investigates medium-risk cases more closely.",
+ "daxko-fraud": "A recruiter scans high-risk applications together and investigates medium-risk flags individually, including possible email changes.",
+ "daxko-payments": "A recruiter sorts applications by fit for a senior product role and reviews fraud alerts separately before shortlisting.",
+ "linktree-verify": "A live selfie is compared with a government ID. Recruiters receive the result and a link to the case.",
+ "etsy-verify": "Before interviews, the system checks identity documents and faces for possible manipulation. A fraud team reviews flagged sessions.",
+ "pindrop-video": "During one video interview, a possible face swap prompted the team to investigate and review other applications.",
+ "accedia-proctor": "Reviewers can follow how candidates write code, check tab changes, and investigate possible plagiarism. Switching tabs alone does not prove outside help.",
+ "atlassian-similarity": "The team checks for possible plagiarism during campus recruiting.",
+ "box-debug": "Candidates debug an unfamiliar TypeScript project while interviewers observe how they find and fix the problem.",
+ "mntn-prompts": "Candidates explain their approach first. Interviewers then watch how they prompt the assistant and check its suggested code.",
+ "twelvelabs-data": "Candidates have 45 minutes to explore data with sensitive details masked. Interviewers watch how they test ideas and seek help.",
+ "included-screen": "Member Care applicants answer questions about requirements, scheduling, and pay. Later conversations explore empathy and coaching.",
+ "included-validation": "Two recruiters check evaluations against shared criteria and track who advances or leaves before and during training.",
+ "steer-option": "Candidates interview on their own schedule. A recruiter offers a live conversation if someone raises a concern or requests an accommodation.",
+ "overjet-calibrate": "Staff at different levels test technical interview questions and refine the suggested scoring criteria before candidates use them.",
+ "overjet-interview": "Recruiters review summaries of qualifications from sales development and engineering interviews.",
+ "unanet-interview": "Candidates have seven days to answer the same questions for each role, usually about experience their résumés leave unclear.",
+ "unanet-review": "Recruiters can trace a score back to the exact interview response before deciding who advances.",
+ "unanet-questions": "Applicants can ask about teammates, daily work, and expectations for the first 90 days.",
+ "toast-themes": "Recruiters ask questions across interviews to find recurring themes in what candidates and interviewers discuss.",
+ "kognitiv-gaps": "Recruiters group interviews by technical skill and share recurring gaps with the training team.",
+ "kognitiv-market": "Recruiters compile details candidates volunteer about bonus plans, sales territories, and prospecting into reports on competitors.",
+ "engine-notes": "Recruiters use notes from screening conversations to complete candidate scorecards.",
+ "catawiki-notes": "Each role has its own template so managers receive a summary focused on the information they need.",
+ "polar-questions": "A recruiter can ask what a candidate said about pay, location, or availability to fill gaps in interview notes.",
+ "kognitiv-notes": "Templates vary by role and interview stage. Managers can complete feedback directly in the candidate’s profile.",
+ "ibm-requisition": "The agent finds relevant material and checks input from the recruiter and hiring manager before drafting a requisition.",
+ "ibm-requisition-news": "The agent posts openings to relevant job boards and coordinates messages as candidates move through hiring stages.",
+ "transcosmos-interviewers": "Interviewers get individual feedback on questions, speech, and expressions. HR uses examples in training three times a year.",
+ "jcb-answers": "Recruiters consider five-point ratings of recorded answers alongside game scores when selecting graduate applicants.",
+ "bms-suggest": "Job seekers can upload a résumé for suggestions based on skills and experience before applying.",
+ "nike-retail": "For some New York City retail roles, the system scores recorded answers on qualities such as communication and adaptability. It excludes facial expressions and emotions. Applicants can request another process.",
+ "amz-coding": "Engineering candidates can consult an assistant while solving coding problems that reflect developers’ day-to-day work.",
+ "amz-transcribe": "Interviewers request explicit consent before recording. A live transcript helps them focus on the conversation.",
+ "amz-alternatives": "Candidates can get alternative suggestions based on skills, experience, and preferences even after an opening fills.",
+ "amz-role-fit": "Recruiters can spot applicants who may meet the hiring team’s requirements for a particular opening.",
+ "depth-ups-offer": "AI helps seasonal hourly applicants move through the offer process. HR staff handle exceptions.",
+ "f100-core-oracle-recommend": "Job suggestions reflect skills, qualifications, experience, and preferences. The model learns from candidate interactions.",
+ "f100-core-oracle-shortlist": "Recruiters and managers see potential matches to help them decide which résumés to examine.",
+ "f100-core-oracle-duration": "Recruiters and managers use role and location to estimate time to fill and identify delays.",
+ "f100-hd-ca-screen": "Recruiters in Toronto assess skills and experience for design operations manager and replenishment analyst openings. Home Depot describes human oversight throughout selection.",
+ "f100-cencora-ca-screen": "AI helps assess Canadian caseworker and administration applicants. Recruiting and hiring teams make the decisions.",
+ "f100-tjx-ca-screen": "AI helps assess applicants for HR advisor and merchandise payables roles in Mississauga.",
+ "brf-rank": "Recruiters use ranked résumé summaries to select interviewees and check details such as pay expectations.",
+ "verizon-li-intake": "The agent turns a job description and manager notes into qualifications and ranks prospects for recruiter review. The recruiter reviews the highest-ranked profiles.",
+ "sap-li-feedback": "A recruiter comments on suggested candidates so the agent can refine its next recommendations.",
+ "siemens-li-search": "A recruiter searches for potential candidates across several openings in one session.",
+ "equinix-li-search": "Recruiters get lists of prospective candidates to review across open roles.",
+ "zurich-li-search": "A talent specialist checks how closely suggested candidates fit the opening.",
+ "air-arabia-english": "Candidates in the Jakarta hiring campaign complete a conversation scored against the same spoken English criteria.",
+ "beacon-candidate": "Applicants exchange messages on the careers site. The agent creates a candidate record when they apply.",
+ "yazaki-priority": "Recruiters in Europe, the Middle East, and Africa use match scores to decide which applications to review first. The hiring team checks each profile and records the reasons for its decision.",
+ "yazaki-schedule": "The assistant compares calendars, suggests times, handles rebooking, and sends reminders to the hiring team.",
+ "reach-job-chat": "Candidates in the UK, the European Economic Area, and the US can search openings, ask questions, and get application help. Recruiters evaluate applications separately.",
+ "reach-job-match": "Recruiters review a score based on skills, experience, and qualifications before deciding whom to interview. The matching process covers the UK and the European Economic Area.",
+ "dominos-winston": "The system compares details from résumés and applications with job requirements and highlights candidates for review. Domino’s Pizza LLC describes this process for applications it handles in the US and Canada.",
+ "netzsch-chat": "When applicants ask common questions on the careers site, the chatbot offers a selection of prepared answers.",
+ "drake-descriptions": "The HR team drafts job descriptions and postings, then can edit the suggested wording before saving it.",
+ "workleap-screen": "Recruiters see why an applicant’s experience matches the job and decide which applications deserve a closer look.",
+ "automattic-refine": "The recruiting director reviews five to ten profiles and gives feedback that updates the agent’s screening criteria.",
+ "nscale-screen": "Recruiters focus on the strongest matches and decide whom to put forward to hiring managers.",
+ "lindy-review": "The head of sales reviews the closest matches to the hiring criteria first.",
+ "lindy-source": "The agent checks public code contributions, articles, and personal websites for work candidates share outside their jobs.",
+ "throxy-outreach": "After the talent lead describes a role, the agent researches candidates, personalizes messages, and books calls with interested people.",
+ "octopus-ev-outreach": "A senior talent partner uses the assistant to contact prospective candidates.",
+ "manulife-phenom-interviews": "Recruiters schedule interviews daily after a separate risk review of the scheduling process.",
+ "fontainebleau-morris-screen": "The resort sets qualifications for more than 30 roles, including technical requirements for regulated work.",
+ "great-wolf-emma-apply": "Candidates apply by text, answer screening questions, and ask their own questions in one exchange.",
+ "great-wolf-emma-schedule": "Candidates book an interview by text and can request another time in the same conversation.",
+ "allstate-other-openings": "Applicants see alternative openings when their first choice is a poor fit and get help sharing credentials.",
+ "workleap-metaview-notes": "Recruiters capture what candidates say during interviews separately from the initial application review.",
+ "regions-returning-prospects": "For hard-to-fill roles, recruiters revisit applicants who progressed far in earlier searches. Recruiters decide whom to approach.",
+ "united-apply-chat": "Candidates can move directly from asking questions about an opening to applying in the same chat. Applicants can also use the regular application process on the careers site.",
+ "da-successfactors-resumes": "The system extracts résumé details as applications arrive across companies that share a hiring process. Each business sets its own role requirements.",
+ "uob-hiring-outreach": "Automated outreach gives recruiters more time to work with hiring teams and candidates.",
+ "icertis-candidate-drafts": "Recruiters get drafts that follow the company’s communication style.",
+ "icertis-job-descriptions": "Hiring managers get suggestions for organizing job descriptions and using inclusive language.",
+ "ltm-raima-applicants": "Applicants can ask questions during hiring, and incoming employees get guidance before their first day.",
+ "jll-ai-sourcing": "Recruiters look for candidates and screen incoming applications, giving them capacity to handle more openings.",
+ "toast-scheduling": "Recruiters coordinate calendars around candidates’ availability. People remain responsible for candidate selection.",
+ "ltm-alumni-resumes": "Recruiters scan résumés from former employees and track how much review time they save.",
+ "pepsico-interview-times": "Candidates can schedule around the clock while recruiters work with hiring managers and new hires.",
+ "pepsico-candidate-help": "Applicants can get immediate answers about job duties and location outside recruiting hours.",
+ "workday-rank-resumes": "Grades help recruiters prioritize qualifications against job requirements regardless of when someone applied.",
+ "workday-interview-documentation": "Recruiters capture interview notes separately from applicant ranking and scheduling.",
+ "alight-fraud-review": "The agent flags patterns such as nearly identical résumés under different names. Recruiters inspect timestamped evidence and decide how to respond. A flag alone does not establish fraud.",
+ "hpe-executive-fit": "For a vice president role, the team ranks applicants against set criteria and uses a cutoff to determine who advances.",
+ "hpe-executive-voice": "Candidates can choose a phone, browser, or recruiter interview. Recruiters can override suggested ratings for leadership and strategy answers. The successful candidate chose a manual interview.",
+ "instacart-sourcing": "Recruiters approve search criteria, review matching professional profiles, and decide whom to contact. The search considers work history, skills, education, and location.",
+ "instacart-application": "Recruiters and hiring managers check the match score and summary against the original documents. Applicants can opt out after applying, which clears existing AI scores and stops further AI review.",
+ "instacart-fraud": "A recruiter reviews risks flagged in résumés, contact details, and device information and can request an identity check. A flag alone cannot disqualify an applicant.",
+ "instacart-voice": "The hiring team reviews answers from a voice screening alongside the rest of the application. Candidates can request a conversation with a recruiter instead.",
+ "instacart-notes": "With consent, the interviewer receives a recording, transcript, summary, and draft evaluation notes to review. Candidates can withdraw consent through their interview invitation without affecting their application.",
+ "instacart-video-check": "With written consent, the system checks for altered video, synthetic voices, and identity changes. A flag triggers further verification, and candidates can request a review.",
+ "instacart-code": "The hiring team weighs a score for clarifying requirements, coding, debugging, testing, and using an assistant alongside other evidence. Candidates can request human review.",
+ "maclean-review": "The system suggests which applications to review first based on résumés, application answers, and job requirements. Recruiters review every candidate. Applicants can request a review without AI.",
+ "maclean-questions": "Recruiters review every draft question before it appears on an application or in an interview. The team also checks that screening criteria relate to the job.",
+ "maclean-notes": "With permission, the team transcribes the interview. Interviewers compare the summary with their own notes. If a candidate declines transcription, the interviewer takes notes by hand.",
+ "west-monroe-sourcing": "Recruiters filter prospective hires using résumé details and the requirements in the job description. The notice covers experienced candidates and includes past recruiting contacts and outreach history among the information used.",
+ "west-monroe-application-check": "Checks use contact details, IP addresses, device data, and network information to flag potentially inauthentic applications.",
+ "west-monroe-id": "After a conditional offer, identity checks can include comparing a selfie with a government ID.",
+ "google-pool": "The HR team searches its existing candidate pool for skills and experience that match open roles. A recruiter leads the search and matching process.",
+ "oviva-screen": "The system highlights applications that fit the job. A recruiter reviews every application that advances. The talent acquisition team decides who moves forward.",
+ "flex-pipeline": "Skills extracted from job descriptions adjust searches automatically, helping recruiters narrow the pool for engineering roles.",
+ "google-transcript": "With the candidate’s consent, interviewers get a transcript to consult when writing feedback and making a hiring recommendation. If the candidate withdraws consent during the conversation, transcription stops.",
+ "eaton-careers": "Visitors to the careers site see suggested openings as they browse.",
+ "forvia-app-review": "When thousands of people apply for one job, recruiters get a list ranked by fit for that opening. Forvia’s recruiting leader describes focusing first on the 10% of candidates who match the job most closely.",
+ "forvia-career-site": "Visitors upload a résumé and see why their skills and experience fit suggested openings.",
+ "forvia-events": "Recruiters invite people whose skills align with the focus of local and global hiring events.",
+ "cloudflare-rank": "Scores based on skills and experience help recruiters prioritize applications for review.",
+ "kaizen-source": "Recruiters search public information to find people and assess their skills and experience.",
+ "microsoft-careers-profile": "A résumé populates a searchable profile with contact details, education, work history, and skills inferred from experience. Candidates who sign in can correct the extracted information and edit inferred skills.",
+ "microsoft-careers-jobs": "The careers site highlights jobs that fit a visitor’s background and offers email alerts for new matches. People who browse without a résumé can still see suggestions based on location, searches, and clicks.",
+ "microsoft-prospect-match": "Recruiters see a score from zero to five showing how closely each suggested profile fits the opening. Once someone applies, recruiters see the profile and résumé without the score.",
+ "micron-career-site": "A visitor’s résumé provides the basis for inferring skills and checking several openings at once.",
+ "dexcom-intake": "Recruiters show managers scores for the top five or ten matches to illustrate how narrow the candidate pool is.",
+ "box-rediscovery": "Recruiters search earlier applications for new openings and revisit past conversations before deciding whom to contact.",
+ "bayer-languages": "The system matches candidates with jobs across 14 languages.",
+ "uob-sales-screen": "Sales applicants answer questions by message. After checking minimum requirements, the assistant can send a separate assessment link.",
+ "uob-sales-scheduling": "Qualified sales applicants can move directly from screening questions to booking a phone call in the same chat.",
+ "rippling-interview-summaries": "New recruiters can prepare using the same interview summaries as their colleagues. Rippling says preparation takes minutes where it previously took hours.",
+ "accenture-prospects": "Recruiters use skills and experience to find people who may fit an opening. They review the suggestions and decide whom to consider before the application screening stage.",
+ "accenture-screening": "For applicants who opt in, recruiters use a separate A–D grade for each opening to prioritize review. Applicants who opt out still receive a recruiter review.",
+ "accenture-interview-times": "The system coordinates interview times between candidates and hiring teams, freeing recruiters to focus on conversations with applicants. The hiring team decides whom to interview.",
+ "jnj-minimum-criteria": "For some jobs, the system checks answers for requirements such as three years of software development experience. In some cases, it can reject an application without further recruiter review.",
+ "jnj-recruiter-ranking": "Experience and certifications can carry different weights by role. Recruiters review match percentages and decide who advances.",
+ "pwc-me-openings": "Job seekers see openings based on their résumé or other information they share during recruiting.",
+ "pwc-me-applications": "Recruiters see which résumés match the requirements in a job posting. The team checks application answers separately.",
+ "sap-resume-parsing": "The system extracts skills from a résumé and compares them with job requirements. Availability varies by country. Recruiters and hiring teams decide who advances.",
+ "sap-interview-booking": "After the hiring team chooses whom to invite, the assistant coordinates a time with the candidate and the team. The team decides who advances after the interview.",
+ "sap-interview-transcript": "Interviewers can focus on the conversation while the system records it. Teams use transcripts for documentation, training, and quality checks. Candidates can opt out before the interview or through a chat link at the start. Opting out has no effect on candidacy.",
+ "ibm-prehire-verification": "Applicants learn what the pre-employment checks cover before the system reviews their uploaded information. The team uses that data only for verification. People make discretionary hiring decisions.",
+ "ibm-watson-cv": "The HR team used machine learning to screen thousands of résumés against recruiting goals."
+};
  const D=C.map(c=>({
+   actor:c.aiProduct&&confirmedAI(c)?techName(c.aiProduct):"",shortStory:recruitingCopy[c.id],
    id:c.id,raw:c,co:displayName(c.company),org:c.company,industry:c.industry,title:c.title,story:c.story,
    date:c.reviewed_at,stage:!confirmedAI(c)?'other':c.stage==='pilot'?'pilot':'live',
    tools:Object.keys(c.products).map(techName),fn:c.functions.map(f=>F.findIndex(a=>a[0]===f)).filter(i=>i>=0),
@@ -2557,7 +3103,7 @@ function bindSearch(home){
  form.onsubmit=e=>{
    e.preventDefault();close();
    if(home)return navigate(queryState(box.value.trim()));
-   update();$('chips').scrollIntoView({block:'start'});
+   update();$(taskFirst()?'out':'chips').scrollIntoView({block:'start'});
  };
  form.onfocusout=e=>{if(!form.contains(e.relatedTarget))close()};
  menu.onmousedown=e=>e.preventDefault();
@@ -2599,16 +3145,32 @@ function home(){
 }
 function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(String(k)===String(value)?' selected':'')+'>'+esc(v)+'</option>').join('')}
 
+ const taskFirst=()=>!S.collection&&F[S.a]?.[0]==='Recruiting';
+ const down=svg('m5 9 7 7 7-7',19);
+ function recruitingHeader(title,functions){
+   return '<div class="taskIntroRow"><div class="line crumb"><button data-home>← All HR functions</button></div>'+
+    '<div class="functionSwitch"><h1 tabindex="-1" id="caseTitle">'+esc(title)+'</h1>'+svg('m5 9 7 7 7-7',24)+
+    '<select aria-label="Change HR function" id="a">'+functions+'</select></div></div>'+
+    '<div class="taskFilters"><div id="moreTasks"></div>'+
+    '<div class="rankedTasks" id="rankedTasks" role="group" aria-label="Tasks with the most cases"></div>'+
+    '<div class="taskSearch"><label for="caseSearch">Search</label>'+search()+'</div>'+
+    '<div class="taskIndustry"><label for="ind">Industry</label><div class="pickerField"><select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select>'+down+'</div></div></div>';
+ }
  function view(){
    const collection=collections[S.collection],area=S.a<0?null:F[S.a];
    const title=collection?.name||area?.[1],description=collection?.description||area?.[2];
    const pool=base({...defaultState(),a:S.a,collection:S.collection});
-   let h='<div class="line crumb"><button data-home>← All HR functions</button>'+ (title?next+'<span class="muted">'+esc(title)+'</span>':'')+'</div>';
+   const functions=options([[-1,'All functions'],...F.map((v,i)=>[i,v[1]]).filter(([i])=>!collection||pool.some(x=>x.fn.includes(i)))],S.a);
+   let h;
+   if(taskFirst())h=recruitingHeader(title,functions);
+   else{
+   h='<div class="line crumb"><button data-home>← All HR functions</button>'+ (title?next+'<span class="muted">'+esc(title)+'</span>':'')+'</div>';
    h+='<div class="titleBlock"><h1 tabindex="-1" id="caseTitle">'+(title?esc(title):'Browse cases')+'</h1><p class="muted">'+(title?esc(description)+' Explore '+qty(pool.length,'confirmed case')+' from '+qty(new Set(pool.map(x=>x.org)).size,'employer')+'.':'Choose an HR function or search across all functions.')+'</p></div>';
    if(area&&!collection)h+='<div class="spread"><b class="small">Explore a task</b><button class="small" data-untask>All cases in this function</button></div><section class="actions" id="actions"></section>';
    h+='<div id="moreTasks"></div>';
- h+='<div class="controls">'+search()+'<label>HR function<select id="a">'+options([[-1,'All functions'],...F.map((v,i)=>[i,v[1]]).filter(([i])=>!collection||pool.some(x=>x.fn.includes(i)))],S.a)+'</select></label><label>Industry<select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select></label></div>'+
- '<div class="line chips" id="chips"></div><div id="out"></div>';
+ h+='<div class="controls">'+search()+'<label>HR function<select id="a">'+functions+'</select></label><label>Industry<select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select></label></div>';
+   }
+   h+='<div class="line chips" id="chips"></div><div id="out"></div>';
 
    $('adoption').innerHTML=h;
    bindSearch(false);
@@ -2620,9 +3182,63 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    };
    draw();
  }
+ const recruitingContext={
+ "slb-match": "Models built with Dataiku",
+ "fannie-match": "Workday (product not specified)",
+ "snowflake-descriptions": "Custom app built with Streamlit",
+ "uniper-recruit": "Agent built with Copilot Studio",
+ "oracle-market": "Internal tool built with ChatGPT Work",
+ "affirm-review": "Greenhouse or Gem",
+ "coinbase-review": "Internal tool",
+ "gsdm-priority": "Internal tool",
+ "marqeta-surveys": "Internal language model",
+ "capita-screen": "Agentforce (agent not specified)",
+ "workday-interview-prep": "Interview Questions Agent (built in Sana)",
+ "nubank-offers": "Custom salary model",
+ "pamplona-fit": "Senior HCM (feature not specified)",
+ "hcl-requirements": "Talent Navigator (feature not specified)",
+ "kaizen-recruit": "Multiple tools listed",
+ "kaizen-source": "Multiple tools listed",
+ "humana-process": "Multiple tools listed",
+ "griffin-notes": "Multiple tools listed"
+};
+ function recruitingRecord(x,scope){
+   const confirmed=confirmedAI(x.raw);
+   const label=confirmed?'':evidenceBadge(x.raw);
+
+   const task=x.title.replace(/ (?:with (?:Olivia|Claude|Metaview|Phenom|LinkedIn Hiring Assistant)|at (?:GSD&M|Hippo))$/,'');
+   const techButton=(key,name,related=false)=>'<button class="toolName" data-tech="'+esc(key)+'"'+(related?' data-mode="recruiting" data-function="Recruiting"':'')+' aria-haspopup="dialog" aria-label="'+esc(name+(related?' recruiting cases':' technology profile'))+'">'+esc(name)+'</button>';
+   const context=recruitingContext[x.id]||'Tool not specified';
+   const links={
+      'affirm-review':[['Greenhouse','greenhouse-match'],['Gem','gem-review']],
+      'slb-match':[['Dataiku','dataiku']], 'fannie-match':[['Workday','workday']],
+      'snowflake-descriptions':[['Streamlit','streamlit']], 'uniper-recruit':[['Copilot Studio','studio']],
+      'oracle-market':[['ChatGPT Work','chatgpt']], 'capita-screen':[['Agentforce','agentforce']],
+      'workday-interview-prep':[['Sana','wd-sana']], 'pamplona-fit':[['Senior HCM','senior-hcm']]
+   };
+   let contextText=esc(context);
+   for(const [name,key] of links[x.id]||[])if(Object.hasOwn(x.raw.products,key))contextText=contextText.replace(name,techButton(key,name));
+   const contextLabel=confirmed?'<span class="recProduct toolContext">'+contextText+'</span> ':'';
+   const product=x.actor?'<span class="recProduct"><span class="withWord">with </span>'+techButton(x.raw.aiProduct,x.actor,true)+'</span> ':contextLabel;
+   const org='<button class="orgName" data-company="'+esc(x.org)+'" aria-label="View '+esc(x.co)+' profile"><span class="atSign">@&nbsp;</span>'+esc(x.co)+'</button>';
+   return '<article class="record combined" data-record="'+esc(x.id)+'">'+((scope||label)?'<div class="line tight">'+label+scope+'</div>':'')+
+    '<div class="recHeading"><h3><span class="taskTitle">'+esc(task)+'</span> <span class="attribution">'+product+org+'</span></h3>'+bookmark(x.id)+'</div>'+
+    '<p>'+esc(x.shortStory||x.story)+'</p>'+recruitingOutcome(x.raw)+recruitingSources(x.raw)+'</article>';
+ }
+ function recruitingOutcome(c){
+   const r=caseResults(c)[0];
+   if(!r)return '';
+   if(c.id==='anew-schedule')return '<div class="resultBrief"><span>Across the entire hiring process</span><strong>90% of openings filled in under 30 days</strong></div>';
+   if(c.id==='bethany-sourcing')return '';
+   if(r.kind!=='workflow')return resultPreview(c);
+   const [a,b]=r.labels||['Before','After'];
+   const stat=r.baseline?(r.labels?H(a)+' '+H(resultAmount(r.baseline))+' · '+H(b)+' '+H(resultAmount(r.result)):H(resultAmount(r.baseline))+' <span class="resultTo">to</span> '+H(resultAmount(r.result))):H(resultAmount(r.result));
+   return '<div class="resultBrief"><span>Wider rollout · '+H(r.metric)+'</span><strong>'+stat+'</strong><div class="resultNote">'+H(r.context)+'</div></div>';
+ }
  function record(x){
    const scope=x.raw.stage==='pilot'?'<span class="meta">Pilot</span>':'';
-   return '<article class="record"><div class="cardTop"><div class="line tight">'+evidenceBadge(x.raw)+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
+   if(taskFirst())return recruitingRecord(x,scope);
+   return '<article class="record"><div class="cardTop"><div class="line tight">'+(taskFirst()&&confirmedAI(x.raw)?'':evidenceBadge(x.raw))+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
     '<h3><button data-case="'+x.id+'">'+esc(x.title)+'</button></h3><p>'+esc(x.story)+'</p>'+resultPreview(x.raw)+'<div class="bottom spread"><small>'+esc(x.tools.slice(0,2).join(' · ')||'Tool unspecified')+(x.tools.length>2?' +'+(x.tools.length-2):'')+'</small><button data-case="'+x.id+'" aria-label="Evidence for '+esc(x.co+' '+x.title)+'">Evidence '+next+'</button></div></article>';
  }
  function draw(){
@@ -2632,19 +3248,32 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  const byTask=new Map();
  for(const x of rest)for(const k of x.gg)byTask.set(k,1+(byTask.get(k)||0));
  const extra=rest.filter(x=>!x.gg.length).length;
- const choices=[['','All tasks ('+rest.length+')'],...[...byTask].map(([k,n])=>[k,guides[k][0]+' ('+n+')']).sort((a,b)=>a[1].localeCompare(b[1]))];
- if(extra)choices.push(['unmapped','Cases without a comparison guide ('+extra+')']);
- if(S.k&&!choices.some(([k])=>k===S.k))choices.push([S.k,(task?task[0]:'Cases without a comparison guide')+' (0)']);
- $('moreTasks').innerHTML='<label>Browse all tasks <select id="allTasks">'+options(choices,S.k)+'</select></label>';
+ const taskLabel=k=>k==='unmapped'?'Other recruiting tasks':guides[k][0];
+ const ranked=[...byTask];
+ if(taskFirst()){
+   if(extra)ranked.push(['unmapped',extra]);
+   ranked.sort(([a,n],[b,m])=>m-n||taskLabel(a).localeCompare(taskLabel(b)));
+ }
+ const taskOptions=ranked.map(([k,n])=>[k,taskLabel(k)+' ('+n+')']);
+ if(!taskFirst()){
+   taskOptions.sort((a,b)=>a[1].localeCompare(b[1]));
+   if(extra)taskOptions.push(['unmapped','Cases without a comparison guide ('+extra+')']);
+ }
+ const choices=[['','All tasks ('+rest.length+')'],...taskOptions];
+ if(S.k&&!choices.some(([k])=>k===S.k))choices.push([S.k,(taskFirst()?taskLabel(S.k):task?task[0]:'Cases without a comparison guide')+' (0)']);
+ if(taskFirst()){
+   $('moreTasks').innerHTML='<label for="allTasks">Explore a task</label><div class="pickerField"><select id="allTasks">'+options(choices,S.k)+'</select>'+down+'</div>';
+   $('rankedTasks').innerHTML=ranked.filter(([k])=>k!=='unmapped').slice(0,4).map(([k,n])=>'<button data-key="'+esc(k)+'" aria-pressed="'+(k===S.k)+'">'+esc(guides[k][0])+'<span class="taskCount">'+num(n)+'<span class="srOnly"> '+(n===1?'case':'cases')+'</span></span></button>').join('');
+ }else $('moreTasks').innerHTML='<label>Browse all tasks <select id="allTasks">'+options(choices,S.k)+'</select></label>';
  $('allTasks').onchange=()=>{chooseTask($('allTasks').value,'#allTasks')};
  }
  const chip=(k,v)=>'<button class="pill" data-drop="'+k+'" aria-label="Remove '+esc(v)+'">'+esc(v)+' ×</button>';
  if(S.collection)filters.push(chip('collection',collections[S.collection].name));
- if(S.a>=0)filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',org?'Employer · '+displayName(org)+(searchIntent(S.q).term?' · '+searchIntent(S.q).term:''):S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
- $('chips').innerHTML=filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
+ if(S.a>=0&&!taskFirst())filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',org?'Employer · '+displayName(org)+(searchIntent(S.q).term?' · '+searchIntent(S.q).term:''):S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
+ $('chips').innerHTML=taskFirst()?(S.domain?chip('domain',S.domain):''):filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
  let h='';
- if(S.k==='unmapped')h+='<div class="notice">These cases have employer evidence but no matching guide in Tools by task.</div>';
- if(task)h+='<div class="notice spread"><p><b>'+esc(task[0])+'</b><br>'+esc(task[2])+'</p><button data-guide="'+esc(S.k)+'">Compare tools for this task →</button></div>';
+ if(S.k==='unmapped'&&!taskFirst())h+='<div class="notice">These cases have employer evidence but no matching guide in Tools by task.</div>';
+ if(task)h+='<div class="notice spread"><p>'+(taskFirst()?'':'<b>'+esc(task[0])+'</b><br>')+esc(task[2])+'</p><button data-guide="'+esc(S.k)+'">Compare tools for this task →</button></div>';
  const total=qty(hits.length)+' · '+qty(new Set(hits.map(x=>x.org)).size,'employer');
  const countUse=hits.filter(x=>confirmedAI(x.raw)).length;
  const label=org?(hits.length===0?'':countUse===0?types.other:countUse===hits.length?types.yes:num(countUse)+' confirmed · '+num(hits.length-countUse)+' unclear'):types[S.e]+(S.e==='yes'&&hits.some(x=>x.stage==='pilot')?' including pilots':'');
@@ -2652,7 +3281,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    const vendor=caseVendors.get(norm(org))||caseVendors.get(norm(S.q));
    h+='<div class="spread"><button class="link" data-company="'+esc(org)+'">View '+esc(displayName(org))+' profile →</button>'+(vendor?'<button class="link" data-tech="'+esc(vendor)+'">Explore '+esc(T[vendor].name)+' tools →</button>':'')+'</div>';
  }
- h+='<div class="spread totals"><b>'+total+'</b><span class="small muted">'+label+'</span></div>';
+ h+='<div class="spread totals"><b>'+total+'</b>'+(taskFirst()&&countUse===hits.length?'':'<span class="small muted">'+label+'</span>')+(taskFirst()&&filters.length?'<button class="link" data-reset>Reset filters</button>':'')+'</div>';
  if(/\b(pay|paycheck|payroll)\b/.test(norm(S.q))&&/\b(errors?|mistakes?|anomal(y|ies)|discrepanc(y|ies))\b/.test(norm(S.q))&&hits.length)h+='<p class="small muted" style="margin-bottom:15px">Includes potential errors, unusual changes, and missing payroll inputs.</p>';
  if(org&&hits.length<caseCounts.get(org)){
    h+='<button class="link" data-find-employer="'+esc(org)+'">Show all '+qty(caseCounts.get(org))+' for '+esc(displayName(org))+' →</button>';
@@ -2719,11 +3348,14 @@ function chooseTask(k,selector){
  rememberPage();
  S.k=k;S.n=10;draw();syncURL(true);
  main.querySelector(selector)?.focus({preventScroll:true});
- if(innerWidth<810)$('chips').scrollIntoView({block:'start'});
+ if(innerWidth<810)$(taskFirst()?'out':'chips').scrollIntoView({block:'start'});
 }
 function click(b){
  const d=b.dataset,has=k=>Object.hasOwn(d,k);
- if(d.findEmployer&&caseCounts.has(d.findEmployer))return navigate({q:d.findEmployer});
+ if(d.findEmployer&&caseCounts.has(d.findEmployer)){
+   if(!landing&&taskFirst()&&b.closest('#employerChoices'))return navigate({...S,q:d.findEmployer,n:10});
+   return navigate({q:d.findEmployer});
+ }
  if(has('step')){
    slide=(slide+Number(d.step)+quick.length)%quick.length;
    $('feature').querySelectorAll('.featureSlide').forEach((panel,i)=>panel.toggleAttribute('inert',i!==slide));
@@ -2735,7 +3367,7 @@ function click(b){
    return;
  }
  if(has('browse'))return navigate({});
- if(has('reset'))return navigate({e:S.e});
+ if(has('reset'))return navigate(taskFirst()?{a:S.a}:{e:S.e});
  if(has('all'))return navigate({e:'all'});
  if(has('jump'))return navigate({a:+d.jump,k:d.key});
  if(has('collection')&&Object.hasOwn(collections,d.collection))return navigate({collection:d.collection});
