@@ -1164,6 +1164,13 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
 .hero.dispatch h1{margin-top:0}
 .dispatch .briefDate{display:block;margin-top:12px;font-size:.86rem;color:var(--dim)}
 @media(min-width:1021px){.mast nav{margin-left:24px}.mast .headtools{margin-left:auto}}
+.tools.employerFilters{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,25%) auto}
+.employerFilters .searchbox,.employerFilters .searchbox input,.tools.employerFilters select{min-width:0;width:100%}
+.employerFilters+#results{margin-top:16px}
+@media(max-width:740px){
+ .tools.employerFilters{grid-template-columns:minmax(0,1fr) auto}
+ .employerFilters .searchbox{grid-column:1/-1}
+}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -1824,15 +1831,20 @@ function profileMatches(q){
     hits.slice(0,4).map(n=>'<button class="chip" data-company="'+H(n)+'">'+H(displayName(n))+'</button>').join('')+
     (hits.length>4?'<button data-act="allEmployers" class="link">Search employers</button>':'')+'</div>';
 }
-function employerRows(hits,q,industry,domain,status){
-  const covered=status==='pending'?[]:unique(hits.map(c=>c.company));
-  const unreviewed=domain||(status&&status!=='pending')?[]:pending.filter(n=>
-    (!industry||R[n]===industry)&&pendingSearch.get(n).includes(q));
-  return covered.concat(unreviewed);
+// Filter the roster by employer name, display name, or alias. Cases supply card content only.
+const rosterLabels=new Map([...employerNames].map(([n,labels])=>[n,labels.map(norm)]));
+const casesByEmployer=new Map(tracked.map(n=>[n,[]]));
+for(const c of C)casesByEmployer.get(c.company).push(c);
+function employerRows(q,industry){
+  const rows=[...names,...pending].filter(n=>(!industry||R[n]===industry)&&
+    (!q||rosterLabels.get(n).some(label=>label.includes(q))));
+  const exact=employerLookup.get(q);
+  if(exact&&rows.includes(exact))return [exact,...rows.filter(n=>n!==exact)];
+  return rows;
 }
 function pendingMatches(q){
   if(!q)return '';
-  const hits=employerRows([],q,'','','pending');
+  const hits=pending.filter(n=>pendingSearch.get(n).includes(q));
   if(!hits.length)return '';
   return '<h3 class="space">Tracked employers without a reviewed case</h3><div class="links">'+
     hits.slice(0,4).map(n=>'<button class="chip" data-company="'+H(n)+'">'+H(displayName(n))+'</button>').join('')+
@@ -2471,22 +2483,19 @@ const landscape=(()=>{
 })();
 
 function browse(){
-  const filters=page==='tech'?select('area','All HR functions',unique(Object.values(T).flatMap(t=>t.functions)))+select('industry','All industries',unique(C.map(c=>c.industry))):select('industry','All industries',unique(page==='companies'?Object.values(R):C.map(c=>c.industry)))+select('domain','All HR areas',unique(C.flatMap(directory.areasFor)))+select('status','All evidence',[...evidenceGroups,...(page==='companies'?[['pending','No reviewed case yet']]:[])]);
-  const toggle=filters?'<button id="filtersToggle" class="outline filtersToggle" data-act="filters" aria-expanded="false" aria-controls="filterGroup">Filters (0)</button><div id="filterGroup" class="filterGroup">'+filters+'</div>':'';
+  const industry=select('industry','All industries',unique(page==='companies'?tracked.map(n=>R[n]):C.map(c=>c.industry)));
+  const filters=page==='companies'?industry:page==='tech'?select('area','All HR functions',unique(Object.values(T).flatMap(t=>t.functions)))+industry:
+    industry+select('domain','All HR areas',unique(C.flatMap(directory.areasFor)))+select('status','All evidence',evidenceGroups);
+  const toggle=page==='companies'?industry:'<button id="filtersToggle" class="outline filtersToggle" data-act="filters" aria-expanded="false" aria-controls="filterGroup">Filters (0)</button><div id="filterGroup" class="filterGroup">'+filters+'</div>';
   const shortcuts=page==='tech'?'<button class="link crosslink" data-go="tasks">Compare tools by task →</button><button class="link crosslink" data-go="industries">Compare industries →</button>':'';
   const request=page==='companies'?requestButton('company'):page==='tech'?requestButton('tech'):'';
   return (page==='updates'?pageIntro('Research update','Cases reviewed through '+when(through(updateIssue)),windowNote(updateIssue))+'<div class="links"><button class="link" data-issue="'+updateIssue.id+'">Read this brief</button><button class="link" data-go="cases" data-entire>Browse the entire collection</button></div>':page==='tech'?'':pageIntro(...intro[page]))+(page==='tech'?'<div class="switcher"><button data-level="tools" aria-pressed="true">All technologies</button><button data-level="vendors" aria-pressed="false">Vendor overviews</button><input type="hidden" id="level" value="tools"></div>':'')+
-  '<div class="tools'+(page==='tech'?' techFilters':'')+'">'+searchBox('q',page==='tech'?'Find a vendor or product':'Search cases or employers')+toggle+'<button data-act="clear" class="link">Reset</button></div>'+
-  (page==='tech'?'<div id="functionCoverage"></div>':'<div class="count meta" id="count" role="status"></div>')+'<div id="results"></div><div id="more"></div>'+
+  '<div class="tools'+(page==='tech'?' techFilters':page==='companies'?' employerFilters':'')+'">'+searchBox('q',page==='tech'?'Find a vendor or product':page==='companies'?'Search employers':'Search cases or employers')+toggle+'<button data-act="clear" class="link">Reset</button></div>'+
+  (page==='tech'?'<div id="functionCoverage"></div>':page==='companies'?'':'<div class="count meta" id="count" role="status"></div>')+'<div id="results"></div><div id="more"></div>'+
   '<div class="srOnly" role="status" id="pageStatus"></div><div class="browseAfter">'+request+shortcuts+'</div>'}
 const getval=id=>$('#'+id)?.value||'';
 let limit=18;
-function list(){let q=norm(getval('q')),i=getval('industry'),d=getval('domain'),s=getval('status'),area=getval('area'),rows,render,unit;
-if(page==='companies'){
-  $('#domain').disabled=s==='pending';
-  if(s==='pending')$('#domain').value=d='';
-}
-let hits=(page==='updates'?period(updateIssue):C).filter(c=>(!i||c.industry===i)&&(!d||directory.areasFor(c).includes(d))&&(!s||(directory.evidenceKind(c)===s))&&hay(c).includes(q)&&(page!=='saved'||saved.has(c.id)));
+function list(){let q=norm(getval('q')),i=getval('industry'),d=getval('domain'),s=getval('status'),area=getval('area'),rows,render;
 if(page==='tech'){
   const vendorMode=getval('level')==='vendors';
   const base=vendorMode?vendorEntries:toolKeys;
@@ -2499,16 +2508,20 @@ if(page==='tech'){
   }).sort((a,b)=>totals[b]-totals[a]||techName(a).localeCompare(techName(b)));
   render=k=>techCard(k,i,area);
 }
-else if(page==='companies'){rows=employerRows(hits,q,i,d,s);unit='employers';render=n=>{let a=hits.filter(c=>c.company===n);
+else if(page==='companies'){rows=employerRows(q,i);render=n=>{const a=casesByEmployer.get(n);
 if(!a.length)return '<button class="card" data-company="'+H(n)+'"><div class="row">'+nameplate(n)+'<div><h3>'+H(displayName(n))+'</h3><div class="meta">'+H(R[n])+'</div></div></div><p>No reviewed case yet</p><span class="link">View research status</span></button>';
 return '<button class="card" data-company="'+H(n)+'"><div class="row">'+nameplate(n)+'<div><h3>'+H(displayName(n))+'</h3><div class="meta">'+H(a[0].industry)+'</div></div></div><p>'+H(a[0].title)+(a.length>1?' · '+(a.length-1)+' more':'')+'</p>'+evidenceSummary(a)+'<span class="link">View profile</span></button>'}}
-else{rows=hits.sort((a,b)=>a.company.localeCompare(b.company));unit='cases';render=entry}
+else{
+  rows=(page==='updates'?period(updateIssue):C).filter(c=>(!i||c.industry===i)&&(!d||directory.areasFor(c).includes(d))&&(!s||directory.evidenceKind(c)===s)&&hay(c).includes(q)&&(page!=='saved'||saved.has(c.id))).sort((a,b)=>a.company.localeCompare(b.company));
+  render=entry;
+}
 if(page==='tech'){
   $('#functionCoverage').innerHTML=area&&getval('level')!=='vendors'?coverageNote(rows,i,area):'';
   $('#pageStatus').textContent=numberOf(rows.length,getval('level')==='vendors'?'vendor':'tool');
+}else if(page==='companies'){
+  $('#pageStatus').textContent=numberOf(rows.length,'employer');
 }else{
-  const singular={cases:'case',employers:'employer'};
-  $('#count').textContent=rows.length+' '+(rows.length===1?singular[unit]:unit)+' · '+(page==='companies'?rows.filter(n=>names.includes(n)).length+' with reviewed cases':page==='updates'?'Filtered research update':page==='saved'&&!persistent?'This session only':'Reviewed through '+when(reviewThrough));
+  $('#count').textContent=numberOf(rows.length,'case')+' · '+(page==='updates'?'Filtered research update':page==='saved'&&!persistent?'This session only':'Reviewed through '+when(reviewThrough));
 }
 const filterButton=$('#filtersToggle');
 if(filterButton){
