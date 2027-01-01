@@ -1130,7 +1130,7 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
 .compareLinks .switcher{margin:0}
 @media(max-width:740px){
  .compareHeading .compareTitles>*{font-size:2rem}
- .compareLinks .switcher{display:grid;grid-template-columns:1fr 1fr 1.2fr;width:100%}
+ .compareLinks .switcher{display:grid;grid-template-columns:1fr 1.5fr 1.2fr;width:100%}
  .compareLinks .switcher button{min-width:0;overflow-wrap:anywhere;padding:8px 2px}
 }
 .techFilters~#results{margin-top:16px}
@@ -1218,6 +1218,26 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
 @media(max-width:760px){
  .lxToolbar .lxToggle[aria-expanded="false"]+#lxAdvanced{display:none}
  .lxToolbar #lxAdvanced:not([hidden]){grid-column:1/-1;order:10;margin:0}
+}
+/* Keep the collection figures aligned, including with enlarged text. */
+.strip{container-type:inline-size}
+.strip .stat{flex-wrap:nowrap;gap:clamp(8px,1cqi,14px);padding-inline:min(1.7cqi,22px)}
+.strip .stat:first-child{padding-left:0}
+.strip .stat:last-child{padding-right:0}
+.strip .stat b{flex:none}
+@container (max-width:65rem){
+ .strip .stat .symbol{display:none}
+}
+@container (max-width:52rem){
+ .strip .stat b{font-size:2rem}
+}
+@container (max-width:44rem){
+ .strip .stat{flex-direction:column;align-items:flex-start;gap:4px;padding-block:10px}
+ .strip .stat span{max-width:none}
+}
+@media(max-width:740px){
+ .strip .stat:nth-child(odd){padding-left:0}
+ .strip .stat:nth-child(even){padding-left:12px}
 }
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
@@ -1847,7 +1867,7 @@ function home(){
     '<div class="homegrid"><section class="explore" aria-labelledby="exploreTitle"><div class="between sectiontitle"><h2 id="exploreTitle">Explore the evidence</h2><button id="homeCompare" class="link" data-go="tasks">Compare tools by task →</button></div>'+
     '<div class="links" role="group" aria-label="Filter evidence by topic" id="quick">'+filtersHome.map(([k,label])=>'<button class="chip" aria-controls="front" data-quick="'+H(k)+'" aria-pressed="'+(k===quick)+'">'+H(label)+'</button>').join('')+'</div>'+
     searchBox('homeSearch','Search these cases')+'<div class="srOnly" id="frontStatus" role="status" aria-atomic="true"></div><div id="front"></div></section></div>'+
-'<div class="eyebrow space">Full research collection</div><div class="strip">'+[['company',names.length,'Employers reviewed','companies'],['pulse',C.filter(confirmedAI).length,evidenceLabels.use,'live'],['box',toolKeys.length,'Directory entries','tech'],['book',C.length,'Cases reviewed','cases']].map(([ic,n,label,go])=>'<button data-go="'+go+'" class="stat"><i class="symbol">'+icon(ic,26)+'</i><b>'+n+'</b><span>'+label+'</span></button>').join('')+'</div>'}
+'<div class="eyebrow space">Full research collection</div><div class="strip">'+[['company',names.length,'Employers reviewed','companies'],['pulse',C.filter(confirmedAI).length,evidenceLabels.use,'live'],['box',toolKeys.length,'Tools','tech'],['book',C.length,'Cases reviewed','cases']].map(([ic,n,label,go])=>'<button data-go="'+go+'" class="stat"><i class="symbol">'+icon(ic,26)+'</i><b>'+n+'</b><span>'+label+'</span></button>').join('')+'</div>'}
 const stories=[
 {topic:'Coaching',title:'How Delta moved beyond annual reviews',id:'delta-coach',text:'Delta Air Lines first tried Nadia to help managers prepare performance feedback. Valence describes a second use that lasts beyond review season. Managers can revisit goals with the coach during the year.',take:'When you evaluate coaching software, ask how many managers return between review cycles. A busy December can hide a tool that goes unused the rest of the year.'},
 {topic:'Employee support',title:'How State Farm answers benefits questions',id:'state-farm-ask-hr',text:'State Farm built Ask HR in Microsoft Copilot Studio. Employees can take policy and benefits questions to the agent.',take:'Ask your service team to sample the questions that still need a person. Separate missing content from cases where a specialist needs to exercise judgment.'},
@@ -4793,7 +4813,7 @@ function showTask(key,first='',second='',example=''){
   if(example)params.set('example',example);
   route('tasks',params.toString());
 }
-const compareTabs=()=>'<div class="switcher"><button data-go="compare" aria-pressed="'+(page==='compare')+'">Employers</button><button data-go="industries" aria-pressed="'+(page==='industries')+'">Industries</button><button data-go="tasks" aria-pressed="'+(page==='tasks')+'">Tools by task</button></div>';
+const compareTabs=()=>'<div class="switcher"><button data-go="tasks" aria-pressed="'+(page==='tasks')+'">Tools</button><button data-go="compare" aria-pressed="'+(page==='compare')+'">Employers</button><button data-go="industries" aria-pressed="'+(page==='industries')+'">Industry</button></div>';
 const compareViews={
   compare:['Employer comparison','Compare the work behind the tools'],
   industries:['Industry comparison','Which tools show up in both industries?'],
@@ -5237,7 +5257,7 @@ function go(p,query='',domain='',returnToList=false){
   if(p==='updates')updateIssue=lastReview(issue);
   const employer=resolveEmployer(params.get('employer'));
   const reading=['brief','archive','updates'].includes(p),profile=p==='profile';
-  if(modal.open)modal.close();page=p==='live'?'cases':p;limit=18;quick=leadFocus.key;frontLimit=frontBatch;$('nav').innerHTML=Object.entries(nav).filter(([k])=>k!=='home').map(([k,v])=>'<button data-go="'+k+'" '+((page===k||(profile&&k==='companies')||(['tasks','industries'].includes(page)&&k==='compare'))?'class="on" aria-current="page"':'')+'>'+v+'</button>').join('');
+  if(modal.open)modal.close();page=p==='live'?'cases':p;limit=18;quick=leadFocus.key;frontLimit=frontBatch;$('nav').innerHTML=Object.entries(nav).filter(([k])=>k!=='home').map(([k,v])=>'<button data-go="'+(k==='compare'?'tasks':k)+'" '+((page===k||(profile&&k==='companies')||(['tasks','industries'].includes(page)&&k==='compare'))?'class="on" aria-current="page"':'')+'>'+v+'</button>').join('');
 main.innerHTML=page==='cases'?'<div id="adoption"></div><div class="srOnly" id="adoptionStatus" role="status"></div>':profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():page==='tech'?landscape.pageHTML(query):browse();
 if(page==='tasks'&&$('#taskBrowser'))taskBrowser.mount();
 if(page==='updates'){
@@ -5312,14 +5332,20 @@ function route(p,q='',d=''){
   }
   go(p,q,d,returnToList);
   focusTitle();
-  const hash=(['cases','tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?(q.startsWith('?view=')?q:'?tool='+encodeURIComponent(q)):'')+'#'+page;
+  // Compare opens on Tools. Keep explicit employer and task links addressable.
+  const target=page==='compare'?'compare-employers':page==='tasks'&&!q?'compare':page;
+  const hash=(['cases','tasks','brief','updates','profile'].includes(page)&&q?'?'+q:page==='tech'&&q?(q.startsWith('?view=')?q:'?tool='+encodeURIComponent(q)):'')+'#'+target;
   try{
     if(location.search+location.hash!==hash)history.pushState(next,'',location.pathname+hash);
     else history.replaceState(next,'',location.pathname+hash);
   }catch{}
 }
 function startSearch(){if(initial()==='tech'&&location.search.startsWith('?view='))return location.search;return ['cases','brief','updates','tasks','profile'].includes(initial())?location.search.slice(1):new URLSearchParams(location.search).get('tool')||''}
-function initial(){let k=location.hash.slice(1);return [...Object.keys(nav),'saved','method','industries','tasks','brief','archive','updates','profile'].includes(k)?k:'home'}
+function initial(){
+  const k=location.hash.slice(1);
+  if(k==='compare')return 'tasks';
+  if(k==='compare-employers')return 'compare';
+  return [...Object.keys(nav),'saved','method','industries','tasks','brief','archive','updates','profile'].includes(k)?k:'home'}
 window.addEventListener('popstate',ev=>restorePage(ev.state));
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 $('.skip').addEventListener('click',e=>{e.preventDefault();const start=main.firstElementChild;start.tabIndex=-1;start.focus();start.scrollIntoView()});
