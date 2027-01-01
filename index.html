@@ -128,7 +128,7 @@
 .taskExample .links{gap:18px}
 @media(max-width:740px){.taskBrief{grid-template-columns:1fr;gap:14px;margin:18px 0}.taskBar{padding:13px;gap:10px}.taskPick select{font-size:.91rem;padding-left:9px}.switcher button{font-size:.86rem;padding:8px 10px}.taskExample .links{gap:12px}}
 @media(max-width:520px){.taskBar{grid-template-columns:minmax(0,1fr)}.switcher{flex-wrap:wrap}}
-.dispatch{grid-template-columns:1fr 1.04fr;gap:5%;padding:42px 0}
+.dispatch{grid-template-columns:1fr 1.04fr;gap:5%;padding:42px 0;align-items:start}
 .dispatch h1{font-size:clamp(2.55rem,4.7vw,4rem);text-wrap:balance;line-height:1.04}
 .dispatch .meta,.feature time{font-size:.9rem}
 .flowDemo{background:linear-gradient(125deg,#eeeaff,#e3ddfc);color:var(--ink);border:1px solid #dcd5f7;border-radius:17px;padding:24px 30px}
@@ -1166,6 +1166,7 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
  #adoption .matchGroup+.matchGroup{border-top:0;border-left:1px solid var(--rule)}
 }
 .hero.dispatch h1{margin-top:0}
+@media(min-width:781px){.hero.dispatch h1{text-box-trim:trim-start;text-box-edge:cap alphabetic}}
 .dispatch .briefDate{display:block;margin-top:12px;font-size:.86rem;color:var(--dim)}
 @media(min-width:1021px){.mast nav{margin-left:24px}.mast .headtools{margin-left:auto}}
 .tools.employerFilters{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,25%) auto}
