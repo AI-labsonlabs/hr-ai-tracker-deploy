@@ -1006,6 +1006,68 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 #adoption .record.combined .recSources{margin:0}
 #adoption .record.combined .resultBrief{margin-top:auto}
 @container(max-width:25rem){.inside .pcList .pcAt{display:block;margin-top:.1rem}.inside .pcList .pcTitle{font-size:1.045rem}.inside .pcList .pcByline{font-size:.95rem}}
+.employerProfile{padding:1.55rem 0 2.5rem;overflow-wrap:anywhere}
+.employerProfile .emActions,.employerProfile .emFoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1.25rem}
+.emActions .link{font-size:.96rem;min-height:2.4rem;display:inline-flex;gap:.45rem;align-items:center}
+.emActions [data-go="companies"]:before,.emActions [data-act="returnList"]:before{content:"";width:.45rem;height:.45rem;transform:rotate(45deg);border-left:2px solid;border-bottom:2px solid;margin-left:.25rem}
+.employerProfile h1{font:760 clamp(2.15rem,4.25vw,3.15rem)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.05em;margin:1.05rem 0 .4rem}
+.employerProfile .emIntro{color:var(--dim);font-size:1.07rem;margin:0}
+.emGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin-top:1.65rem}
+.emCase{border:1px solid var(--rule);background:white;border-radius:16px;padding:clamp(1.15rem,2.05vw,1.65rem);display:flex;flex-direction:column}
+.emCase .emHead{display:flex;align-items:flex-start;justify-content:space-between;gap:.35rem}
+.emCase .emHead .icon{flex:none;margin:-.37rem -.45rem 0 0}
+.emCase h2{min-width:0;margin:0;font:720 1.38rem/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.036em;text-wrap:pretty}
+.emHead .emBy{display:block;margin-top:.36rem;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--dim);line-height:1.4}
+.emHead .toolName{font-weight:650;letter-spacing:-.012em;color:#086657;text-decoration:underline;text-decoration-color:#acd2c8;text-underline-offset:3px;text-align:left;max-width:100%;vertical-align:baseline}
+.emHead .toolName:hover,.emHead .toolName:focus-visible{text-decoration-color:currentColor}
+.emCase p{margin:1rem 0 .65rem;line-height:1.55;font-size:1.03rem;color:#41415b;text-wrap:pretty}
+.emDate{margin:0 0 1.15rem;color:var(--dim);font-size:.9rem}
+.emCase .resultBrief{margin:auto 0 0;padding:.93rem 1.05rem;line-height:1.42}
+.emCase .resultBrief strong{font-size:1.1rem;letter-spacing:-.015em;margin:.15rem 0 .2rem;text-wrap:pretty}
+.emCase .resultBrief span{display:block;font-size:.91rem}
+.emFoot{padding-top:1rem;font-size:.94rem}
+.emFoot .recSources{border:0;padding:0;margin:0}
+.emFoot .recSources a.cite{font-size:.94rem;min-height:2.4rem;display:inline-flex;align-items:center;gap:.3rem}
+.emFoot summary{font-weight:450;cursor:pointer}
+.emFoot details[open]{flex-basis:100%}
+.emFoot details button{display:block;margin:.6rem 0;font-size:.94rem}
+@media(max-width:850px){.emGrid{grid-template-columns:1fr;gap:1rem;margin-top:1.15rem}.employerProfile{padding:1rem 0 1.75rem}.emCase h2{font-size:1.24rem}.emHead .emBy{font-size:.97rem}.emCase p{font-size:1rem;margin-top:.8rem}.emDate{margin-bottom:.88rem}.employerProfile h1{margin-top:.75rem}.employerProfile .emIntro{font-size:1rem}.emActions .link{font-size:.9rem}.emHead .withWord{position:absolute;clip-path:inset(50%)}.emCase .resultBrief{padding:.8rem}.emCase .resultBrief strong{font-size:1.05rem}}
+@media(max-width:380px){.emActions .link svg{display:none}.employerProfile .emActions{gap:0 .5rem}.emActions .link{font-size:.845rem}}
+.employerProfile .emIntro .link{font-size:inherit}
+.emFoot summary::marker{font-size:.85em}
+.emHead .toolName{overflow-wrap:anywhere}
+.emCase .resultBrief strong{text-wrap:balance}
+.employerProfile{container-type:inline-size}
+.employerProfile [hidden]{display:none!important}
+.employerProfile .emNav{margin:1.15rem 0 0}
+.employerProfile .emNav button{min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
+.emPane .emGrid{margin-top:1.25rem}
+.emBlock+.emBlock{margin-top:1.4rem}
+.emGrid .emCase:last-child:nth-child(odd){grid-column:1/-1}
+.emPane:has(.emCase:only-child):not(:has(.emBlock+.emBlock)) .emGrid{max-width:50rem}
+.emHead .emTask{font:inherit;text-align:left;letter-spacing:inherit;overflow-wrap:anywhere;max-width:100%;text-wrap:pretty}
+.emTask:hover,.emTask:focus-visible{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.emScope{font-size:.9rem;color:var(--dim);margin:0 0 .55rem}
+.emCase .emBy .toolName{font-size:inherit;line-height:inherit}
+.emCase .recSources{padding:0;border:0;margin:0}
+.emCase .emResult{margin-top:auto;padding-top:.8rem}
+.emCase .emResult .resultTo{display:inline}
+.emCase .emMore{font-size:.9rem;margin-top:.5rem}
+.emCase .resultNote{margin:.28rem 0 0}
+.employerProfile a.cite:after{content:none}
+.employerProfile .emRef{max-width:100%;color:var(--dim);font-size:.93rem;line-height:1.48}
+.emRef .cite{display:inline;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#bcb3f3;font-size:inherit;font-weight:650}
+.emRef .cite:hover{text-decoration-color:currentColor}
+.emFoot .recSources a.cite{display:inline;min-height:0}
+.emFoot>details,.emFoot>.caseCorrection{margin-left:auto}
+.emFoot details[open]{flex-basis:auto;max-width:100%}
+.emFoot details[open] summary{text-align:right}
+.emFoot details[open] button{margin-left:auto;text-align:right}
+.emFoot details[open] button:hover{text-decoration:underline}
+.emBriefs{border-top:1px solid var(--rule);padding:1.45rem 0;margin-top:1.25rem}
+.emBriefs h2{font-size:1.25rem;margin-bottom:.8rem}
+@container(max-width:47rem){.emGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.emFoot details[open]{flex-basis:100%}.emFoot details[open] summary,.emFoot details[open] button{text-align:left;margin-left:0}.emFoot .recSources{flex-basis:100%}.emFoot>details,.emFoot>.caseCorrection{margin-left:0}.employerProfile .emNav{gap:1.1rem}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -4197,11 +4259,8 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  "humana-process": "Multiple tools listed",
  "griffin-notes": "Multiple tools listed"
 };
- function functionRecord(x,scope){
+ function caseProduct(x,employer=false){
    const confirmed=confirmedAI(x.raw);
-   const label=confirmed?'':evidenceBadge(x.raw);
-
-   const task=taskHeading(x.raw);
    const techButton=(key,name)=>'<button class="toolName" data-tech="'+esc(key)+'" aria-haspopup="dialog" aria-label="'+esc(name+' technology profile')+'">'+esc(name)+'</button>';
    const context=functionContext[x.id]||'Tool not specified';
    const links={
@@ -4221,9 +4280,21 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
         contextText='Built with '+techButton(key,techName(key));
       }
    }
-   if(!confirmed)contextText=Object.keys(x.raw.products).map(key=>techButton(key,techName(key))).join(', ');
+   if(!confirmed){
+     const keys=Object.keys(x.raw.products);
+     if(employer&&keys.length===1&&x.raw.products[keys[0]]==='workflow technology')return '<span class="withWord">with </span>'+techButton(keys[0],techName(keys[0]));
+     contextText=keys.map(key=>techButton(key,techName(key))).join(', ');
+   }
    const contextLabel=contextText?'<span class="recProduct toolContext">'+(confirmed?'':'Related technology · ')+contextText+'</span> ':'';
    const product=x.actor?'<span class="recProduct"><span class="withWord">with </span>'+techButton(x.raw.aiProduct,x.actor)+'</span> ':contextLabel;
+   return product;
+ }
+ function functionRecord(x,scope){
+   const confirmed=confirmedAI(x.raw);
+   const label=confirmed?'':evidenceBadge(x.raw);
+
+   const task=taskHeading(x.raw);
+   const product=caseProduct(x);
    const org='<button class="orgName" data-company="'+esc(x.org)+'" aria-label="View '+esc(x.co)+' profile"><span class="atSign">@&nbsp;</span>'+esc(x.co)+'</button>';
    return '<article class="record combined" data-record="'+esc(x.id)+'">'+((scope||label)?'<div class="line tight">'+label+scope+'</div>':'')+
     '<div class="recHeading"><h3><span class="taskTitle">'+esc(task)+'</span> <span class="attribution">'+product+org+'</span></h3>'+bookmark(x.id)+'</div>'+
@@ -4390,7 +4461,9 @@ function related(c){
  const links=idx.get(c.id).fn.map(i=>'<button class="chip" data-related-function="'+functionSlug(F[i])+'">'+esc(F[i][1])+' →</button>');
  return links.length?'<h3>Explore related cases</h3><div class="links">'+links.join('')+'</div>':'';
 }
-return {mount,snapshot,click,query,related,summary:c=>functionCopy[c.id]||c.story,outcome:functionOutcome,context:c=>functionContext[c.id]};
+return {mount,snapshot,click,query,related,
+  functionsFor:c=>idx.get(c.id).fn.map(i=>({name:F[i][1],slug:functionSlug(F[i])})),
+  productFor:c=>caseProduct(idx.get(c.id),true),summary:c=>functionCopy[c.id]||c.story,outcome:functionOutcome,context:c=>functionContext[c.id]};
 })();
 
 function taskCompare(query){
@@ -4711,6 +4784,136 @@ function profileGroups(rows){
 function evidenceSummary(rows){
   return '<div class="proofStrip">'+profileGroups(rows).map(([,label,a])=>'<span>'+label+' · '+a.length+'</span>').join('')+'</div>';
 }
+// Group by the exact article URL within the visible category. A publisher can
+// have several different articles, and a case can belong to several articles.
+function employerGroups(items){
+  const uses=new Map();
+  for(const c of items)for(const url of c.sources){
+    if(!uses.has(url))uses.set(url,[]);
+    uses.get(url).push(c);
+  }
+  const pending=new Set(items),blocks=[],singles=[];
+  for(const c of items){
+    if(!pending.delete(c))continue;
+    const members=new Set([c]),shared=new Set();
+    for(const row of members)for(const url of row.sources){
+      if(uses.get(url).length<2)continue;
+      shared.add(url);
+      for(const peer of uses.get(url))if(pending.delete(peer))members.add(peer);
+    }
+    if(shared.size)blocks.push({rows:items.filter(row=>members.has(row)),shared:[...shared]});
+    else singles.push(c);
+  }
+  if(singles.length)blocks.push({rows:singles,shared:[]});
+  return {uses,blocks};
+}
+function employerPublisher(url){
+  const {hostname,pathname}=new URL(url),host=hostname.replace(/^www[.]/,'');
+  if(host==='itpro.com'&&pathname.endsWith('how-anew-healths-hr-is-cutting-through-the-noise-with-workday-ai-agents'))return 'IT Pro interview';
+  if(host==='microsoft.com'&&pathname.includes('/insidetrack/'))return 'Microsoft Inside Track';
+  const names={'microsoft.com':'Microsoft','techcommunity.microsoft.com':'Microsoft Tech Community','careers.microsoft.com':'Microsoft Careers','gpstrategies.com':'GP Strategies','accenture.com':'Accenture','rethinkq.adp.com':'ADP ReThink Quarterly','paradox.ai':'Paradox','workday.com':'Workday','leena.ai':'Leena AI','netradyne.com':'Netradyne','phenom.com':'Phenom','eightfold.ai':'Eightfold','brighthire.com':'BrightHire','oracle.com':'Oracle','metaview.ai':'Metaview','hibob.com':'HiBob','blog.workday.com':'Workday Blog','linkedin.com':'LinkedIn','avante.ai':'Avante','rippling.com':'Rippling','resources.fatiguescience.com':'Fatigue Science','builtin.com':'Built In','paylocity.com':'Paylocity','voxelai.com':'Voxel','qooper.io':'Qooper','adp.com':'ADP','workhuman.com':'Workhuman','valence.co':'Valence','sap.com':'SAP','samsara.com':'Samsara','ashbyhq.com':'Ashby','news.sap.com':'SAP News','ibm.com':'IBM','coursera.org':'Coursera','ltts.com':'L&T Technology Services','investors.larsentoubro.com':'Larsen & Toubro','play.google.com':'Google Play','corporate.walmart.com':'Walmart','aboutamazon.com':'About Amazon','press.aboutamazon.com':'Amazon','amazon.jobs':'Amazon Jobs','aws.amazon.com':'AWS','strongarmtech.com':'StrongArm','fastcompany.com':'Fast Company','vice.com':'VICE','hothardware.com':'HotHardware'};
+  return names[host]||host;
+}
+function employerLinks(urls,coverage){
+  if(!urls.length)return '';
+  const labels=urls.map(employerPublisher);
+  return '<div class="recSources">'+urls.map((url,i)=>{
+    const name=labels[i],note=coverage?coverage(url):'';
+    const label=name+(labels.filter(x=>x===name).length>1?' '+labels.slice(0,i+1).filter(x=>x===name).length:'');
+    return '<span class="emRef"><a class="cite" href="'+H(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+H(label)+' (opens in a new tab)">'+H(label)+'</a>'+(note?' <span class="emCoverage">('+H(note)+')</span>':'')+'</span>';
+  }).join('')+'</div>';
+}
+// Only shorten wording where the specific interpretation has been reviewed.
+const employerCopy={
+ 'anew-screen':['Reviewing résumés','The agent groups résumés by how closely they match the job requirements. Recruiters can review every group and give feedback.','May 2026'],
+ 'anew-schedule':['Scheduling interviews','Once a recruiter selects a candidate, the agent contacts them by text and email to schedule an interview.','July 2025'],
+ 'ms-policy-support':['Finding local HR policies','Employees ask questions in Microsoft 365 Copilot. The agent uses their location and role to tailor its answers.'],
+ 'ms-family-leave':['Requesting parental leave','Employees start a leave request in Copilot. The agent draws on policies for their location and role. They can also ask a person for help.'],
+ 'ms-learning-discovery':['Finding relevant training','The agent recommends learning materials for the skills employees want to develop alongside courses available in Viva Learning.'],
+ 'ms-return-guidance':['Preparing return-to-office guidance','The assistant combines verified HR guidance in one document. The team gives it to the Employee Self-Service Agent ahead of a policy announcement.'],
+ 'microsoft-careers-profile':['Building a profile from a résumé','The system extracts contact details, education, and work history and infers skills from experience. Candidates can sign in to correct those details and edit their skills.'],
+ 'microsoft-careers-jobs':['Matching job seekers to openings'],
+ 'microsoft-prospect-match':['Scoring matches before candidates apply'],
+ 'ms-china-networks':['Tracking work relationships after a shift to remote work','In 2020, the team used Workplace Analytics to study how employees in China stayed connected. About two thirds had networks within 30% of their previous size. Some networks grew.'],
+ 'ms-first-week':['Studying early contact with managers','The team combines anonymous calendar and email data with survey responses from about 3,000 new hires. Those who meet their manager in week one tend to have larger networks and report a stronger sense of belonging within 90 days.'],
+ 'microsoft-workload':['Reviewing meeting hours and after-hours work','Managers compare meeting hours, after-hours work, and multitasking with peer teams and discuss whether schedules need to change.'],
+ 'microsoft-core':['Maintaining employee records','HR combines core employee records with information from other systems for workforce reports.'],
+ 'microsoft-ats':['Tracking applicants','Recruiters track applicants separately from employee records kept in Employee Central.'],
+ 'ms-hr-measures':['Reporting on recruiting and workforce trends','The team combines HR data to track recruiting, headcount, engagement, and learning in one reporting environment.'],
+ 'ms-contract-check':['Checking contractor details during onboarding','Services on Azure verify background checks, supplier details, and purchase orders against partner systems.'],
+ 'ms-survey-data':['Comparing survey feedback with workforce trends','The people analytics team removes identifying details and compares group survey responses with attrition and diversity measures.'],
+ 'f100-pay-ms-pay':['Upgrading payroll tools','The project updated employee self-service and the tools HR teams use for payroll.'],
+ 'f100-delivery-ms-one':['Coordinating payroll across 88 countries','By January 2018, the OnePayroll program served more than 43,000 employees and handled about 2,900 employee questions a month.'],
+ 'f100-delivery-ms-advance':['Arranging advance pay in Ukraine','The payroll team worked with its local partner to pay employees in advance during a crisis.']
+};
+function employerResult(c){
+  const items=caseResults(c);
+  if(!items.length)return '';
+  const example={
+    'anew-screen':['For one opening','10 candidates prioritized for review','The recruiter previously worked through 50 screens.'],
+    'anew-schedule':['Across the entire hiring process','90% of openings filled in under 30 days','The team fills about 100 positions a month.']
+  }[c.id];
+  if(example)return '<div class="resultBrief"><span>'+H(example[0])+'</span><strong>'+H(example[1])+'</strong><span>'+H(example[2])+'</span></div>';
+  const more=items.length>1?'<button class="emMore link" data-case="'+H(c.id)+'">View all '+items.length+' results</button>':'';
+  return '<div class="emResult">'+adoption.outcome(c)+more+'</div>';
+}
+function employerTask(c){return employerCopy[c.id]?.[0]||taskHeading(c)}
+function employerCard(c,urls,common,ordinal){
+  const ai=confirmedAI(c),task=employerTask(c),copy=employerCopy[c.id];
+  const functions=common?'':adoption.functionsFor(c).map(f=>H(f.name)).join(' · ');
+  const scope=[ordinal?'Case '+ordinal:'',functions,c.unit&&c.unit!==displayName(c.company)?H(c.unit):'',c.stage==='pilot'?'Pilot':''].filter(Boolean).join(' · ');
+  const tool=adoption.productFor(c);
+  const story=copy?.[1]||(ai?adoption.summary(c):c.story);
+  return '<article class="emCase" data-em-case="'+H(c.id)+'">'+
+    (scope?'<div class="emScope">'+scope+'</div>':'')+
+    '<div class="emHead"><h2><button class="emTask" data-case="'+H(c.id)+'" aria-haspopup="dialog">'+H(task)+'</button>'+
+    (tool?'<span class="emBy">'+tool+'</span>':'')+'</h2>'+bookmark(c.id)+'</div><p>'+H(story)+'</p>'+
+    (copy?.[2]?'<div class="emDate">Introduced in '+H(copy[2])+'</div>':'')+employerLinks(urls)+employerResult(c)+'</article>';
+}
+function employerPane(items,common){
+  const {uses,blocks}=employerGroups(items);
+  const numbered=blocks.some(g=>g.shared.some(u=>uses.get(u).length!==g.rows.length));
+  const order=blocks.flatMap(g=>g.rows);
+  const number=c=>order.indexOf(c)+1;
+  const corrections=order.map(c=>'<button class="'+(order.length===1?'caseCorrection':'link')+'" data-request="flag" data-item="'+H(c.id)+'">'+(order.length===1?'Suggest a correction':H(employerTask(c))+(c.unit?' · '+H(c.unit):''))+'</button>').join('');
+  const flag=order.length===1?corrections:'<details><summary class="caseCorrection">Suggest a correction</summary>'+corrections+'</details>';
+  const content=blocks.map(({rows,shared},i)=>{
+    const coverage=url=>{
+      const members=uses.get(url);
+      if(members.length===items.length)return items.length===2?'covers both cases':'covers all '+items.length+' cases';
+      if(!numbered)return members.length===2?'covers both cases above':'covers the '+members.length+' cases above';
+      const positions=members.map(number).sort((a,b)=>a-b);
+      const last=positions.pop();
+      return 'covers cases '+positions.join(', ')+(positions.length>1?',':'')+' and '+last;
+    };
+    const links=employerLinks(shared,coverage);
+    return '<div class="emBlock"><div class="emGrid">'+rows.map(c=>employerCard(c,c.sources.filter(u=>uses.get(u).length===1),common,numbered?number(c):0)).join('')+'</div>'+
+      (links||i===blocks.length-1?'<div class="emFoot">'+links+(i===blocks.length-1?flag:'')+'</div>':'')+'</div>';
+  }).join('');
+  return content;
+}
+function employerProfile(n,rows,back){
+  const groups=profileGroups(rows),mixed=groups.length>1;
+  const functions=Array.from(new Map(rows.flatMap(c=>adoption.functionsFor(c)).map(f=>[f.slug,f])).values());
+  const common=functions.length===1?functions[0]:null;
+  const category=groups[0][0]==='use'?'confirmed AI':'HR technology';
+  const quantity=mixed?numberOf(rows.length,'case'):rows.length+' '+category+' '+(rows.length===1?'case':'cases');
+  const intro=quantity+(common?' in <button class="link" data-related-function="'+H(common.slug)+'">'+H(common.name)+'</button>':functions.length?' across '+functions.length+' HR functions':'');
+  const industry=rows[0].industry;
+  const briefs=linkedBriefs(rows);
+  const tabs=mixed?'<div class="toolNav emNav" role="group" aria-label="Employer cases">'+groups.map(([kind,label,items],i)=>
+    '<button data-em-tab="'+kind+'" aria-pressed="'+(!i)+'" aria-controls="em-'+kind+'">'+H(label)+' <span>'+items.length+'</span></button>').join('')+'</div>':'';
+  return '<section class="employerProfile"><div class="emActions">'+back+'<button class="link" data-pair="'+H(n)+'">'+icon('compare',17)+'Compare employers</button></div>'+
+    '<h1>'+H(displayName(n))+'</h1><p class="emIntro">'+(industry&&industry!=='Other'?H(industry)+' · ':'')+intro+'</p>'+tabs+
+    groups.map(([kind,label,items],i)=>'<div class="emPane" data-evidence="'+kind+'" id="em-'+kind+'" aria-label="'+H(label)+'"'+(i?' hidden':'')+'>'+employerPane(items,common)+'</div>').join('')+
+    (briefs.length?'<div class="emBriefs"><h2>In the weekly brief</h2>'+issueList(null,briefs)+'</div>':'')+'</section>';
+}
+function switchEmployerPane(kind){
+  const btn=main.querySelector('[data-em-tab="'+kind+'"]');
+  if(!btn)return;
+  for(const option of main.querySelectorAll('[data-em-tab]'))option.setAttribute('aria-pressed',option===btn);
+  for(const pane of main.querySelectorAll('.emPane'))pane.hidden=pane.dataset.evidence!==kind;
+}
 function profilePage(n){
   n=resolveEmployer(n);
   const rows=C.filter(c=>c.company===n),back='<button class="link" data-go="companies">All employers</button>';
@@ -4722,14 +4925,7 @@ function profilePage(n){
       (peers.length?'<h3 class="space">Reviewed employers in '+H(R[n])+'</h3><div class="links ten">'+peers.map(other=>'<button class="chip" data-company="'+H(other)+'">'+H(displayName(other))+'</button>').join('')+'</div>':'')+'</section>';
   }
   if(!rows.length)return '<div class="top">'+back+'<h1>Employer unavailable</h1><p>Choose a reviewed employer from the directory.</p></div>';
-  const briefs=linkedBriefs(rows),latest=rows.map(c=>c.reviewed_at).sort().at(-1);
-  const chapters=profileGroups(rows).map(([kind,label,items])=>'<section data-evidence="'+kind+'"><h2>'+H(label)+'</h2>'+
-    items.map(c=>evidence(c,'profile')).join('')+'</section>').join('');
-  return '<div class="profileHead">'+back+'<div class="row">'+nameplate(n)+'<div><div class="eyebrow">'+H(rows[0].industry)+'</div><h1>'+H(displayName(n))+'</h1>'+
-    '<div class="meta">'+numberOf(rows.length,'case')+' · Last reviewed '+when(latest)+'</div></div></div></div>'+
-    '<div class="profileLayout"><aside class="readingSide">'+reach(n)+'<button class="soft" data-pair="'+H(n)+'">'+icon('compare')+'Compare employers</button>'+
-    (briefs.length?'<h2>In the weekly brief</h2>'+issueList(null,briefs):'')+
-    '<div class="meta"><button class="link" data-go="method">Methodology</button></div></aside><div class="profileBody">'+chapters+'</div></div>';
+  return employerProfile(n,rows,back);
 }
 
 function story(i){let a=stories[i];openPanel(a.topic+' · Field note','<h2>'+a.title+'</h2><p class="intro">'+a.text+'</p><div class="legend">'+a.take+'</div>'+entry(byId(a.id))+byId(a.id).sources.map(url=>source(url)).join(''))}
@@ -4783,7 +4979,7 @@ function rememberPage(){
   const el=modal.open?previousControl:(actionControl||document.activeElement);
   const fields=Object.fromEntries(browseFields.filter(k=>$('#'+k)).map(k=>[k,getval(k)]));
   const focus=Array.from(main.querySelectorAll('button,input,select,a,summary')).indexOf(el);
-  const view={fields,focus,y:window.scrollY,limit,quick,frontLimit,peers:[$('#peer0')?.value,$('#peer1')?.value],
+  const view={fields,focus,emPane:main.querySelector('[data-em-tab][aria-pressed=true]')?.dataset.emTab,y:window.scrollY,limit,quick,frontLimit,peers:[$('#peer0')?.value,$('#peer1')?.value],
     expanded:$('#filtersToggle')?.getAttribute('aria-expanded')==='true',
     details:Array.from(main.querySelectorAll('details'),el=>el.open)};
   try{history.replaceState({p:page,q:startSearch(),...history.state,...(page==='cases'?{d:adoption.snapshot()}:{}),view},'')}catch{}
@@ -4801,6 +4997,7 @@ function restorePage(state){
   restoreView(view);
 }
 function restoreView(view){
+  if(page==='profile'&&['use','technology'].includes(view.emPane))switchEmployerPane(view.emPane);
   limit=view.limit;
   for(const [key,value] of Object.entries(view.fields))if(browseFields.includes(key)&&$('#'+key))$('#'+key).value=value;
   if(page==='cases'&&$('#caseSearch')&&$('#out'))$('#caseSearch').dispatchEvent(new Event('change'));
@@ -4872,6 +5069,7 @@ document.addEventListener('change',e=>{
   if(e.target.matches('.tools select')){limit=18;list()}if(e.target.id.startsWith('peer')){peers[+e.target.id.slice(-1)]=e.target.value;compareBody()}});
 document.addEventListener('input',e=>{if(e.target.matches('.profileFilter input'))filterTechCases(e.target.closest('.toolCases'))});
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;actionControl=b;queueMicrotask(()=>actionControl=null);let x=b.dataset;
+if(x.emTab)return switchEmployerPane(x.emTab);
 if(x.techPane)return switchTechPane(b);
 if(x.clearProfile!==undefined){
   const pane=b.closest('.toolCases');
