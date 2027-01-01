@@ -319,11 +319,12 @@ summary{cursor:pointer}
 @media(max-width:970px){.compareRow{grid-template-columns:1fr 1fr;gap:9px 18px}.compareRow .link{grid-column:1/-1;font-size:1.07rem}}
 @media(max-width:1150px){.flowNames:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}.flowNames button{text-align:center}}
 @media(max-width:400px){.flowNames button{font-size:.85rem;padding:8px 4px}.leadline{flex-wrap:wrap;gap:6px}.leadline .meta{font-size:.78rem}}
-dialog:has(.caseHeader) .dialogbar{border:0;gap:.55rem;align-items:flex-start;padding:1.15rem 1.6rem .5rem 2rem}
-dialog:has(.caseHeader) #dt{font:inherit;font-size:1.45rem;line-height:1.2;letter-spacing:-.035em;font-weight:720;text-transform:none;overflow-wrap:anywhere;color:var(--ink);flex:1;min-width:0;text-wrap:pretty}
-dialog:has(.caseHeader) .inside{padding:0 2rem 1.65rem}
-dialog:has(.caseHeader) #close{flex:none;margin-top:-.3rem}
-dialog:has(.caseHeader) #back{flex:none}
+.dialogbar #dt{margin:0}
+dialog:has(.caseHeader,.techView) .dialogbar{border:0;gap:.55rem;align-items:flex-start;padding:1.15rem 1.6rem .5rem 2rem}
+dialog:has(.caseHeader,.techView) #dt{font:inherit;font-size:1.45rem;line-height:1.2;letter-spacing:-.035em;font-weight:720;text-transform:none;overflow-wrap:anywhere;color:var(--ink);flex:1;min-width:0;text-wrap:pretty}
+dialog:has(.caseHeader,.techView) .inside{padding:0 2rem 1.65rem}
+dialog:has(.caseHeader,.techView) #close{flex:none;margin-top:-.3rem}
+dialog:has(.caseHeader,.techView) #back{flex:none}
 .caseHeader{align-items:flex-start;margin:0 0 .65rem}
 .caseHeader .icon{margin-top:-.28rem;flex:none}
 .caseHeader+.caseRecord{padding-top:0;border-top:0}
@@ -342,10 +343,10 @@ dialog:has(.caseHeader) #back{flex:none}
  .mast nav{display:flex;justify-content:space-between;gap:0;overflow:visible}
  .mast nav button{min-height:42px;white-space:normal}
  @container(max-width:20.5rem){.mast nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
- dialog:has(.caseHeader) .dialogbar{padding:1rem 1rem .38rem 1.25rem;position:static;flex-wrap:wrap}
- dialog:has(.caseHeader) #dt{font-size:1.28rem}
- dialog:has(.caseHeader) #back:not([hidden]){flex-basis:100%}
- dialog:has(.caseHeader) .inside{padding:0 1.25rem 1.3rem}
+ dialog:has(.caseHeader,.techView) .dialogbar{padding:1rem 1rem .38rem 1.25rem;position:static;flex-wrap:wrap}
+ dialog:has(.caseHeader,.techView) #dt{font-size:1.28rem}
+ dialog:has(.caseHeader,.techView) #back:not([hidden]){flex-basis:100%}
+ dialog:has(.caseHeader,.techView) .inside{padding:0 1.25rem 1.3rem}
  .caseHeader .icon{margin-right:-.25rem}
 }
 .caseRecord{overflow-wrap:anywhere}
@@ -913,7 +914,8 @@ button.lxRow>span:nth-child(3){color:#056650}
 /* Keep the top edge and tab widths stable as the profile changes height. */
 dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;overflow-anchor:none}
 .techView{overflow-wrap:anywhere;--teal:#086657}
-.inside .techView h2{font:750 clamp(1.45rem,3vw,1.9rem)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em;margin:0 0 .55rem;text-wrap:pretty}
+dialog:has(.techView) #dt{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:750}
+dialog:has(.techView) #back{margin-right:.45rem}
 .techView .toolSummary{color:#46465f;line-height:1.5;text-wrap:pretty;font-size:1rem;margin:0 0 .75rem}
 .techView .toolCount{font-size:.93rem;line-height:1.45;margin:.55rem 0 1.05rem;color:var(--dim)}
 .toolCount b{color:var(--teal)}
@@ -1243,7 +1245,7 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
 <main class="wrap main"></main><footer><div class="wrap between"><span class="meta">HR AI Tracker &nbsp; · &nbsp; Public evidence</span><span class="meta">Last updated <time id="trackerUpdated"></time></span><div class="requestLinks"><button data-go="method" class="link">FAQs &amp; methodology</button></div></div></footer>
-<dialog aria-labelledby="dt"><div class="between dialogbar"><span id="dt" class="eyebrow"></span><button class="icon" data-act="close" id="close" aria-label="Close"></button></div><div class="inside"></div></dialog>
+<dialog aria-labelledby="dt"><div class="between dialogbar"><h2 id="dt" class="eyebrow"></h2><button class="icon" data-act="close" id="close" aria-label="Close"></button></div><div class="inside"></div></dialog>
 <template id="art"><svg viewBox="0 0 600 398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two abstract profiles face a sound wave and a transcript">
 <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M0 0V6" stroke="#342476" stroke-width="2"/></pattern><clipPath id="frame"><rect width="600" height="398" rx="14"/></clipPath>
@@ -1674,7 +1676,7 @@ function tech(key,industry='',fn=''){
   const active=panes[0][0];
   const controls=panes.length===1?'':'<div class="toolNav" role="group" aria-label="Profile sections">'+panes.map(([id,title,count])=>
     '<button data-tech-pane="'+id+'" aria-controls="tech-'+id+'" aria-pressed="'+(id===active)+'">'+title+(count?' <span>'+count+'</span>':'')+'</button>').join('')+'</div>';
-  openPanel(t.overview?labelFor(t):'Technology profile','<div class="techView"><h2>'+H(techName(k))+'</h2>'+
+  openPanel(techName(k),'<div class="techView">'+
     '<p class="toolSummary">'+H(t.description)+'</p>'+(scopes?'<div class="scopeLine">'+scopes+'</div>':'')+
     controls+
     panes.map(([id,title,count,content])=>'<div class="'+(id==='details'?'profileInfo':'caseList toolCases pcList')+'" id="tech-'+id+'" data-tech-body="'+id+'" aria-label="'+title+'"'+(id!==active?' hidden':'')+'>'+content+'</div>').join('')+'</div>');
@@ -2130,7 +2132,7 @@ const capabilityCatalog=(()=>{
    return '<div class="acProfile"><h3>AI capabilities</h3>'+sections+'</div>';
  }
  function open(k,f){
-   openPanel('Technology profile','<h2>'+H(techName(k))+'</h2>'+profile(k,f,true)+'<button class="link" data-tech="'+H(k)+'">Full tool profile →</button>');
+   openPanel(techName(k),'<div class="techView">'+profile(k,f,true)+'<button class="link" data-tech="'+H(k)+'">Full tool profile →</button></div>');
  }
  function preview(k,f){
    const rows=relevant(k,f);
@@ -4815,7 +4817,7 @@ function showTask(key,first='',second='',example=''){
 }
 const compareTabs=()=>'<div class="switcher"><button data-go="tasks" aria-pressed="'+(page==='tasks')+'">Tools</button><button data-go="compare" aria-pressed="'+(page==='compare')+'">Employers</button><button data-go="industries" aria-pressed="'+(page==='industries')+'">Industry</button></div>';
 const compareViews={
-  compare:['Employer comparison','Compare the work behind the tools'],
+  compare:['Employer comparison','Compare the employers using the tools'],
   industries:['Industry comparison','Which tools show up in both industries?'],
   tasks:['Tool comparison','Compare tools by HR task']
 };
