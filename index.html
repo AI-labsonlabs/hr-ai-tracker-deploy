@@ -1227,7 +1227,7 @@ function tech(key,industry='',mode='all',fn=''){
       }).join('')+'</section>';
   }).join('');
   const tasks=unique(t.rows.map(c=>c.task));
-  const controls=t.employers.length>=4?'<div class="exampleFilters">'+
+  const controls=!related&&t.employers.length>=4?'<div class="exampleFilters">'+
     (tasks.length>1?'<label>Filter examples by task'+select('exampleTask','All tasks',tasks)+'</label>':'')+
     '<label>Jump to an employer'+select('exampleEmployer','Choose employer',t.employers.map(n=>[n,displayName(n)]))+'</label></div>':'';
   const family=t.overview&&t.children.length?'<details class="productList"><summary>Explore '+numberOf(t.children.length,'directory item')+'</summary><div class="links ten">'+t.children.map(id=>productLink(id,techName(id),industry)).join('')+'</div></details>':'';
@@ -1236,7 +1236,7 @@ function tech(key,industry='',mode='all',fn=''){
   if(related){
     openPanel('Technology directory','<div class="recToolPanel"><h2>'+H(techName(key))+'</h2>'+
       '<p class="intro">'+H(T[key]?.description||t.description)+'</p><button class="link ten" data-tech="'+H(key)+'">Full technology profile →</button>'+
-      '<h3 class="space">Recruiting cases</h3>'+evidence+'</div>');
+      evidence+'</div>');
     return;
   }
   const modes={ai:evidenceLabels.use,product:t.overview?'Employers where a listed '+techName(k)+' product supplied the AI':'Confirmed AI use of '+techName(k)};
