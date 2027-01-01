@@ -805,8 +805,6 @@ button.lxRow>span:nth-child(3){color:#056650}
 }
 
 /* Function task picker */
-#adoption .withinFunction{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.87rem;font-weight:600;margin-top:.7rem}
-#adoption .withinFunction select{font-size:1rem;font-weight:400;max-width:100%;width:auto}
 #adoption .functionSwitch h1{min-width:0;line-height:1.13;text-wrap:balance}
 #adoption .rankedTasks button{min-width:0;overflow-wrap:anywhere}
 #adoption .taskFilters>div{min-width:0}
@@ -1213,11 +1211,11 @@ function functionSources(c){
    return '<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer" class="cite" aria-label="'+H(host+suffix+' for '+displayName(c.company)+' · '+c.title+' (opens in a new tab)')+'">'+H(host+suffix)+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>';
  }).join('')+'</div>';
 }
-function tech(key,industry='',mode='all',fn='',collection=''){
+function tech(key,industry='',mode='all',fn=''){
   const related=mode==='function-cases';
-  const k=directory.group(key), t=directory.get(k,industry,related?'product':mode,fn);
+  const k=directory.group(key), t=directory.get(k,industry,related?'product':mode,related?'':fn);
   if(related){
-    t.rows=t.rows.filter(c=>c.aiProduct===key&&(!collection||adoption.includesCase(collection,c.id)));
+    t.rows=t.rows.filter(c=>c.aiProduct===key&&adoption.includesCase(fn,c.id));
     t.employers=t.employers.filter(n=>t.rows.some(c=>c.company===n));
   }
   if(Object.hasOwn(directory.items,k))countUsage('Tool:'+k);
@@ -2495,23 +2493,21 @@ const adoption=(()=>{
  ["Talent mobility and skills","Talent mobility & skills","Find internal jobs, projects, and mentors.",["mobility","projects","skills","mentors"],["amgen-projects","merck-inferred-skills","unilever-flex"],"M3 18l7-7 4 4 7-9m-7 0h7v7"],
  ["Workforce management","Workforce management","Plan shifts and manage time off.",["shift-planning","staffing","time-off","clock-in"],["hca-scheduling","key-forecast","hrpath-time-off"],"M4 5h16v15H4zM8 3v4m8-4v4M4 10h16M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"]
  ];
- // Numeric keys keep the existing function filters and bookmarks stable.
- // String keys are curated shortcuts across functions, never extra cases.
- const collections={
-   'internal-moves':{"name":"Plan internal moves","description":"Match people to new teams or roles.","ids":["airbus-redeploy","medtronic-redeployment","trusco-transfers","shibuya-placements","tmb-matches","woori-placements","kosme-moves","idemitsu-moves","mufg-transfer","nri-transfers","panasonic-posts","nri-roles","kb-placements","shinhan-placements","kepco-match","seagate-redeploy","japan-posts"],"icon":"M4 7h16m-5-5 5 5-5 5M20 17H4m5 5-5-5 5-5"},
-   'job-changes':{"name":"Process job changes","description":"Handle transfers, promotions, and relocations.","ids":["danone-changes","ibm-askhr","providence-transfers","info-transfers","osu-job","ibm-structure","prompting-department","hardrock-tax","ibm-promotion","ibm-hiro-approvals","pearson-visas","rackspace-relocation","akamai-relocation","mhc-housing"],"icon":"M4 21h16V5h-5M9 5H4v16M9 3h6v5H9zM8 14l3 3 5-6"},
-   'offboarding':{"name":"Exits & offboarding","description":"Collect exit feedback and pass on expertise.","ids":["phmx-exit","ltm-offboard","grid-mentor","brf-exit","millet-letter","eua-specs","claro-exit","cornerstone-letter","shepley-interviews","tf-handoff","sbd-training","abinbev-brewery-training"],"icon":"M11 4H4v16h7M9 12h12m-5-5 5 5-5 5"}
- };
+ // These functions use reviewed case IDs for membership. The last field also recognizes legacy bookmarked links.
+ F.push(["Plan internal moves", "Plan internal moves", "Match people to new teams or roles.", [], ["airbus-redeploy", "medtronic-redeployment", "trusco-transfers", "shibuya-placements", "tmb-matches", "woori-placements", "kosme-moves", "idemitsu-moves", "mufg-transfer", "nri-transfers", "panasonic-posts", "nri-roles", "kb-placements", "shinhan-placements", "kepco-match", "seagate-redeploy", "japan-posts"], "M4 7h16m-5-5 5 5-5 5M20 17H4m5 5-5-5 5-5", "internal-moves"],
+   ["Process job changes", "Process job changes", "Handle transfers, promotions, and relocations.", [], ["danone-changes", "ibm-askhr", "providence-transfers", "info-transfers", "osu-job", "ibm-structure", "prompting-department", "hardrock-tax", "ibm-promotion", "ibm-hiro-approvals", "pearson-visas", "rackspace-relocation", "akamai-relocation", "mhc-housing"], "M4 21h16V5h-5M9 5H4v16M9 3h6v5H9zM8 14l3 3 5-6", "job-changes"],
+   ["Exits & offboarding", "Exits & offboarding", "Collect exit feedback and pass on expertise.", [], ["phmx-exit", "ltm-offboard", "grid-mentor", "brf-exit", "millet-letter", "eua-specs", "claro-exit", "cornerstone-letter", "shepley-interviews", "tf-handoff", "sbd-training", "abinbev-brewery-training"], "M11 4H4v16h7M9 12h12m-5-5 5 5-5 5", "offboarding"]);
+ const caseFunctions=F.map((v,i)=>[i,v]).filter(([,v])=>v[6]);
+ const functionSlug=f=>f[6]||slug(f[1]);
  const B=[
    ["Hire & onboard", [12, 8, 2]],
    ["Support daily work", [6, 14, 3]],
    ["Pay & benefits", [9, 1, 0]],
    ["Develop & advance", [7, 11, 13]],
    ["Engage & retain", [4, 5, 10]],
-   ["Transfers & exits", ["internal-moves", "job-changes", "offboarding"]]
+   ["Transfers & exits", [15, 16, 17]]
  ];
  function destination(key){
-   if(typeof key==='string')return {...collections[key],filter:{collection:key},attr:'data-collection="'+key+'"'};
    const f=F[key];
    return {name:f[1],description:f[2],icon:f[5],filter:{a:key},attr:'data-area="'+key+'"'};
  }
@@ -3738,7 +3734,7 @@ const adoption=(()=>{
    actor:c.aiProduct&&confirmedAI(c)?techName(c.aiProduct):"",shortStory:functionCopy[c.id],
    id:c.id,raw:c,co:displayName(c.company),org:c.company,industry:c.industry,title:c.title,story:c.story,
    date:c.reviewed_at,stage:!confirmedAI(c)?'other':c.stage==='pilot'?'pilot':'live',
-   tools:Object.keys(c.products).map(techName),fn:c.functions.map(f=>F.findIndex(a=>a[0]===f)).filter(i=>i>=0),
+   tools:Object.keys(c.products).map(techName),fn:F.flatMap((f,i)=>(f[6]?f[4].includes(c.id):c.functions.includes(f[0]))?[i]:[]),
    gg:byGuide.get(c.id)||[]
  }));
  const idx=new Map(D.map(x=>[x.id,x]));
@@ -3763,12 +3759,11 @@ const aliases={'payroll-review':'payroll checks pay anomalies payroll errors pay
        ...Object.keys(c.products).flatMap(k=>[T[k].name,techName(k),T[k].aliases,T[k].terms,techName(directory.group(k))])].join(' '));
      x.link=norm([...x.fn.flatMap(i=>F[i].slice(0,2)),...x.gg.flatMap(k=>[guides[k][0],guides[k][1],aliases[k]||'']),x.industry].join(' '));
      x.text=norm([x.story,...caseResults(c).flatMap(r=>[r.metric,r.context,r.population,r.baseline?resultAmount(r.baseline):'',resultAmount(r.result)])].join(' '));
-     const groupWords=Object.values(collections).filter(item=>item.ids.includes(x.id)).map(item=>item.name).join(' ');
-     x.words=x.near+' '+x.link+' '+x.text+' '+norm(groupWords);
+     x.words=x.near+' '+x.link+' '+x.text;
    }
    indexed=true;
  }
- const defaultState=()=>({a:-1,collection:'',k:'',q:'',ind:'',domain:'',e:'yes',n:10});
+ const defaultState=()=>({a:-1,k:'',q:'',ind:'',domain:'',e:'yes',n:10});
  let S=defaultState(),slide=0,landing=true;
  // Resolve employers independently of the evidence filter and full-text index.
  const caseEmployers=new Map(),compactNames=new Map(),caseCounts=new Map();
@@ -3824,9 +3819,7 @@ const aliases={'payroll-review':'payroll checks pay anomalies payroll errors pay
  function employerFor(q){return searchIntent(q).org}
  const caseVendors=new Map(Object.entries(T).filter(([k,t])=>t.kind==='vendor'&&directory.items[k]).map(([k,t])=>[norm(t.name),k]));
  function base(s,org=employerFor(s.q)){
-   const collection=collections[s.collection];
-   return D.filter(x=>(!collection||(confirmedAI(x.raw)&&collection.ids.includes(x.id)))&&
-     (s.a<0||x.fn.includes(s.a))&&(!s.ind||x.industry===s.ind)&&
+   return D.filter(x=>(s.a<0||x.fn.includes(s.a))&&(!s.ind||x.industry===s.ind)&&
      (!s.domain||directory.areasFor(x.raw).includes(s.domain))&&
      (org?x.org===org:s.e==='all'||(s.e==='yes')===confirmedAI(x.raw)));
  }
@@ -3844,7 +3837,7 @@ const aliases={'payroll-review':'payroll checks pay anomalies payroll errors pay
  return 1+(x.near.includes(q)?100:0)+(x.link.includes(q)?18:0)+tokens.filter(w=>hit(w,x.near)).length*7+tokens.filter(w=>hit(w,x.text)).length*2;
 }
 function filtered(s){
- const pins=s.collection?collections[s.collection].ids:s.a>=0?F[s.a][4]:['bayer-case-summary','cardinal-pay-errors','anew-schedule','abinbev-comments','dcm-tickets','clubmed-payroll'];
+ const pins=s.a>=0?F[s.a][4]:['bayer-case-summary','cardinal-pay-errors','anew-schedule','abinbev-comments','dcm-tickets','clubmed-payroll'];
  const {org,term:q}=searchIntent(s.q);if(q)indexText();
  return base(s,org).filter(x=>(!s.k||(s.k==='unmapped'?!x.gg.length:x.gg.includes(s.k)))).map(x=>[x,match(x,q),pins.includes(x.id)?pins.length-pins.indexOf(x.id):0]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]||b[2]-a[2]||Number(a[0].stage==='other')-Number(b[0].stage==='other')||b[0].date.localeCompare(a[0].date)||a[0].title.localeCompare(b[0].title)).map(r=>r[0])
 }
@@ -3904,8 +3897,9 @@ function queryState(q){
  if(employerFor(q))return {q};
  const key=norm(q.replace(/&/g,' and '));
  const a=F.findIndex(f=>f.slice(0,2).some(v=>norm(v.replace(/&/g,' and '))===key));
- const shortcut=Object.keys(collections).find(k=>norm(collections[k].name.replace(/&/g,' and '))===key||norm(k)===key);
- return a>=0?{a}:shortcut?{collection:shortcut}:{q}
+ const match=caseFunctions.find(([,f])=>f[6]===key);
+ return a>=0?{a}:match?{a:match[0]}:{q}
+
 }
 function home(){
  $('adoption').innerHTML='<section class="hero"><div><div class="eyebrow">AI adoption</div><h1>What is AI doing in HR?</h1><p>Explore '+num(counts.use)+' confirmed examples from '+num(counts.employers)+' employers, including '+num(counts.pilot)+' pilots. Choose a function or task to see how employers use AI in their daily work.</p>'+search(true)+'<div class="line try"><span class="muted small">Try</span>'+prompts.map(([v,a,k])=>'<button class="chip" data-jump="'+a+'" data-key="'+k+'">'+v+'</button>').join('')+'</div><select aria-label="Jump to a function or task" id="jump"><option value="">Jump to a function or task…</option>'+groupOptions()+'</select></div><aside id="feature" class="feature" aria-live="polite">'+feature()+'</aside></section>'+
@@ -3914,35 +3908,29 @@ function home(){
  bindSearch(true);
  $('jump').onchange=()=>{
    const value=$('jump').value;
-   if(value)navigate(destination(Object.hasOwn(collections,value)?value:Number(value)).filter);
+   if(value)navigate(destination(Number(value)).filter);
  };
 }
 function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(String(k)===String(value)?' selected':'')+'>'+esc(v)+'</option>').join('')}
 
- const taskFirst=()=>!!(S.collection||F[S.a]);
+ const taskFirst=()=>!!F[S.a];
  const down=svg('m5 9 7 7 7-7',19);
- function functionHeader(title,functions,subset){
+ function functionHeader(title,functions){
    return '<div class="taskIntroRow"><div class="line crumb"><button data-home>← All HR functions</button></div>'+
     '<div class="functionSwitch"><h1 tabindex="-1" id="caseTitle">'+esc(title)+'</h1>'+svg('m5 9 7 7 7-7',24)+
     '<select aria-label="Change HR function" id="a">'+functions+'</select></div>'+
-    (subset?'<label class="withinFunction">HR function<select id="withinFunction">'+subset+'</select></label>':'')+'</div>'+
+    '</div>'+
     '<div class="taskFilters"><div id="moreTasks"></div>'+
     '<div class="rankedTasks" id="rankedTasks" role="group" aria-label="Tasks with the most cases"></div>'+
     '<div class="taskSearch"><label for="caseSearch">Search</label>'+search()+'</div>'+
     '<div class="taskIndustry"><label for="ind">Industry</label><div class="pickerField"><select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select>'+down+'</div></div></div>';
  }
  function view(){
-   const collection=collections[S.collection],area=S.a<0?null:F[S.a];
-   const title=collection?.name||area?.[1];
-   const areas=F.map((v,i)=>[i,v[1]]);
-   const functions=options([[-1,'All functions'],...areas],collection?'':S.a)+
-     (taskFirst()?'<optgroup label="Transfers &amp; exits">'+options(Object.entries(collections).map(([key,c])=>[key,c.name]),S.collection)+'</optgroup>':'');
-   let h,subset='';
-   if(collection){
-     const pool=base({...defaultState(),collection:S.collection});
-     subset=options([[-1,'All functions'],...areas.filter(([i])=>i===S.a||pool.some(x=>x.fn.includes(i)))],S.a);
-   }
-   if(taskFirst())h=functionHeader(title,functions,subset);
+   const title=F[S.a]?.[1];
+   const areas=F.map((v,i)=>[i,v[1]]).sort((a,b)=>a[1].localeCompare(b[1]));
+   const functions=options([[-1,'All functions'],...areas],S.a);
+   let h;
+   if(taskFirst())h=functionHeader(title,functions);
    else{
    h='<div class="line crumb"><button data-home>← All HR functions</button></div>'+
      '<div class="titleBlock"><h1 tabindex="-1" id="caseTitle">Browse cases</h1><p class="muted">Choose an HR function or search across all functions.</p></div>';
@@ -3956,13 +3944,11 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    for(const id of ['a','ind'])$(id).onchange=()=>{
      const value=$(id).value;
      if(id==='a'){
-       const group=Object.hasOwn(collections,value);
-       return navigate({...S,a:group?-1:+value,collection:group?value:'',e:group?'yes':S.e,k:'',domain:'',n:10});
+       return navigate({...S,a:+value,k:'',domain:'',n:10});
      }
      S[id]=value;
      S.n=10;draw();syncURL();
    };
-   if(collection)$('withinFunction').onchange=()=>navigate({...S,a:+$('withinFunction').value,k:'',domain:'',n:10});
    draw();
  }
  const functionContext={
@@ -4009,8 +3995,8 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    const label=confirmed?'':evidenceBadge(x.raw);
 
    const task=({ 'cnh-coach':'Rehearsing conversations', 'cbts-profiles':'Update employee profiles' })[x.id]||x.title.replace(/ (?:with (?:Olivia|Claude|Metaview|Phenom|LinkedIn Hiring Assistant)|at (?:GSD&M|Hippo))$/,'');
-   const fn=F[S.a]?.[0]||'',viewName=collections[S.collection]?.name||F[S.a]?.[1];
-   const techButton=(key,name,related=false)=>'<button class="toolName" data-tech="'+esc(key)+'"'+(related?' data-mode="function-cases" data-function="'+esc(fn)+'" data-list-key="'+esc(S.collection)+'"':'')+' aria-haspopup="dialog" aria-label="'+esc(name+(related?' cases in '+viewName:' technology profile'))+'">'+esc(name)+'</button>';
+   const fn=F[S.a]?.[0]||'',viewName=F[S.a]?.[1];
+   const techButton=(key,name,related=false)=>'<button class="toolName" data-tech="'+esc(key)+'"'+(related?' data-mode="function-cases" data-function="'+esc(fn)+'"':'')+' aria-haspopup="dialog" aria-label="'+esc(name+(related?' cases in '+viewName:' technology profile'))+'">'+esc(name)+'</button>';
    const context=functionContext[x.id]||'Tool not specified';
    const links={
       'sace-hr':[["Azure AI","azure"],["Copilot","ms-copilot"]],
@@ -4079,7 +4065,6 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  $('allTasks').onchange=()=>{chooseTask($('allTasks').value,'#allTasks')};
  }
  const chip=(k,v)=>'<button class="pill" data-drop="'+k+'" aria-label="Remove '+esc(v)+'">'+esc(v)+' ×</button>';
- if(S.collection&&S.a>=0)filters.push(chip('a',F[S.a][1]));
  if(S.a>=0&&!taskFirst())filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',org?'Employer · '+displayName(org)+(searchIntent(S.q).term?' · '+searchIntent(S.q).term:''):S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
  $('chips').innerHTML=taskFirst()?(S.domain?chip('domain',S.domain):''):filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
  let h='';
@@ -4113,21 +4098,19 @@ function fromQuery(query){
  const s=defaultState();
  const employer=exactEmployer(params.get('employer')||'');
  if(employer)s.q=employer;
- s.a=F.findIndex(f=>slug(f[1])===params.get('function'));
+ const legacy=caseFunctions.find(([,f])=>f[6]===params.get('collection'));
+ s.a=legacy?legacy[0]:F.findIndex(f=>functionSlug(f)===params.get('function')||slug(f[1])===params.get('function'));
  const k=params.get('task');
  if(k==='unmapped'||Object.hasOwn(guides,k))s.k=k;
- const collection=params.get('collection');
- if(Object.hasOwn(collections,collection))s.collection=collection;
  if(industries.includes(params.get('industry')))s.ind=params.get('industry');
- if(!s.collection&&Object.hasOwn(types,params.get('evidence')))s.e=params.get('evidence');
+ if(Object.hasOwn(types,params.get('evidence')))s.e=params.get('evidence');
  if(params.has('area')&&C.some(c=>directory.areasFor(c).includes(params.get('area'))))s.domain=params.get('area');
  return s;
 }
 function query(){
  if(landing)return '';
  const p=new URLSearchParams();
- if(S.collection)p.set('collection',S.collection);
- if(S.a>=0)p.set('function',slug(F[S.a][1]));
+ if(S.a>=0)p.set('function',functionSlug(F[S.a]));
  if(S.k)p.set('task',S.k);
  if(S.ind)p.set('industry',S.ind);
  if(S.domain)p.set('area',S.domain);
@@ -4137,7 +4120,9 @@ function query(){
 }
 function mount(q,context){
  const local=context&&typeof context==='object'?context:null;
- S={...fromQuery(q),...local?.state};
+  S={...fromQuery(q),...local?.state};
+ const legacy=caseFunctions.find(([,f])=>f[6]===S.collection);
+ if(legacy){S.a=legacy[0];delete S.collection}
  landing=!q&&!local?.state;
  slide=local?.slide||0;
  if(landing)home();else view();
@@ -4173,18 +4158,17 @@ function click(b){
    return;
  }
  if(has('home')){
-   const key=S.collection||S.a;navigate(null);
+   const key=S.a;navigate(null);
    if(key!==-1){const target=main.querySelector('['+destination(key).attr+']');target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'})}
    return;
  }
  if(has('browse'))return navigate({});
- if(has('reset'))return navigate(taskFirst()?{collection:S.collection,a:S.collection?-1:S.a,e:S.e}:{e:S.e});
+ if(has('reset'))return navigate(taskFirst()?{a:S.a,e:S.e}:{e:S.e});
  if(has('all'))return navigate({e:'all'});
  if(has('jump'))return navigate({a:+d.jump,k:d.key});
- if(has('collection')&&Object.hasOwn(collections,d.collection))return navigate({collection:d.collection});
  if(has('area'))return navigate({a:+d.area});
  if(has('key'))return chooseTask(!d.key||S.k===d.key?'':d.key,'[data-key="'+d.key+'"]');
- if(d.drop)return navigate({...S,[d.drop]:defaultState()[d.drop],k:['a','k','collection'].includes(d.drop)?'':S.k,n:10});
+ if(d.drop)return navigate({...S,[d.drop]:defaultState()[d.drop],k:['a','k'].includes(d.drop)?'':S.k,n:10});
  if(has('other'))return navigate({...S,e:'other',n:10});
  if(has('more')){
    const at=S.n;S.n+=10;draw();
@@ -4193,10 +4177,10 @@ function click(b){
  }
 }
 function related(c){
- const links=idx.get(c.id).fn.map(i=>'<button class="chip" data-related-function="'+slug(F[i][1])+'">'+esc(F[i][1])+' →</button>');
+ const links=idx.get(c.id).fn.map(i=>'<button class="chip" data-related-function="'+functionSlug(F[i])+'">'+esc(F[i][1])+' →</button>');
  return links.length?'<h3>Explore related cases</h3><div class="links">'+links.join('')+'</div>':'';
 }
-return {mount,snapshot,click,query,related,includesCase:(key,id)=>collections[key]?.ids.includes(id)};
+return {mount,snapshot,click,query,related,includesCase:(fn,id)=>!fn||idx.get(id)?.fn.some(i=>F[i][0]===fn)};
 })();
 
 function taskCompare(query){
@@ -4714,7 +4698,7 @@ else if(page==='cases'&&b.closest('#adoption')&&!x.save&&!x.case&&!x.company&&!x
     filterExamples();
     start.scrollIntoView({block:'start'});
   }
-  else tech(x.tech,x.scope,x.mode,x.function,x.listKey);
+  else tech(x.tech,x.scope,x.mode,x.function);
 }else if(x.story!==undefined)story(+x.story);else if(x.suggest){$('#allq').value=x.suggest;$('#allq').focus();suggest()}
 else if(x.job)route('jobs',x.job);else if(x.pair){let [a,b]=x.pair.split('|');peers=[a,b||(a==='SoFi'?'Toast':'SoFi')];route('compare')}
 else if(x.quick){quick=x.quick;frontLimit=5;front()}
