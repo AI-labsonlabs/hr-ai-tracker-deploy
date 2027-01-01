@@ -6860,5 +6860,53 @@
     "date_event": "2026-04-15",
     "date_found": "2026-12-31",
     "summary": "Disclosed continued use of an AI-based leadership-coaching platform for managers. Its 2026 responsibility report also documented companywide MillsChat availability and an AI Academy used by more than 4,000 employees."
+  },
+  {
+    "company_name": "Genesys",
+    "HR_domain": "HR Service Delivery",
+    "signal_type": "A",
+    "source_type": "news article",
+    "source_urls": [
+      "https://me.peoplemattersglobal.com/article/ai-and-emerging-tech/3-priorities-shaping-genesys-ai-first-people-strategy-according-to-its-cpo-54081?utm_source=openai"
+    ],
+    "date_event": "2026-12-22",
+    "date_found": "2027-01-01",
+    "summary": "Genesys deployed AI in its People function to answer routine HR inquiries, allowing HR staff to focus on cases requiring empathy and human judgment."
+  },
+  {
+    "company_name": "Giant Eagle",
+    "HR_domain": "Talent Development",
+    "signal_type": "B",
+    "source_type": "vendor case study",
+    "source_urls": [
+      "https://www.phenom.com/blog/grocery-retailer-career-path-visibility-frontline-workers?utm_source=openai"
+    ],
+    "date_event": "2026-07-14",
+    "date_found": "2027-01-01",
+    "summary": "Giant Eagle implemented Phenom's AI- and automation-enabled talent marketplace and career-pathing capabilities for frontline internal mobility. After six months, internal career-site visits increased 28%, alongside growth in targeted internal pipelines and frontline-to-corporate placements."
+  },
+  {
+    "company_name": "Goldman Sachs",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "podcast",
+    "source_urls": [
+      "https://www.goldmansachs.com/insights/goldman-sachs-exchanges/how-ai-is-reshaping-the-workplace-at-goldman-sachs"
+    ],
+    "date_event": "2026-12-02",
+    "date_found": "2027-01-01",
+    "summary": "Goldman Sachs reported providing practical, role-specific AI training and responsible-use education across the firm. Its GS AI Assistant was available to every employee, with most employees using it weekly or daily."
+  },
+  {
+    "company_name": "Government of Fujairah",
+    "HR_domain": "Talent Development",
+    "signal_type": "A",
+    "source_type": "press release",
+    "source_urls": [
+      "https://news.sap.com/mena/2026/07/fujairah-government-partners-with-sap-to-empower-employees-with-advanced-ai-skills/"
+    ],
+    "date_event": "2026-07-21",
+    "date_found": "2027-01-01",
+    "summary": "The Government of Fujairah launched an ongoing SAP AI training and certification program for employees across multiple government entities; the first cohort began intensive training on 2026-05-18."
   }
 ]
