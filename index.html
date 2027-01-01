@@ -76,29 +76,34 @@
 @media(max-width:359px){.figures{grid-template-columns:1fr}}
 .switcher{display:inline-flex;gap:4px;background:var(--light);padding:4px;border-radius:10px;margin-bottom:16px;max-width:100%}.switcher button{font-weight:600;color:var(--dim);padding:9px 14px;border-radius:7px;font-size:.93rem;text-align:center}.switcher [aria-pressed=true]{color:white;background:var(--ink)}
 .crosslink{margin:0 0 16px 22px}
-.sectorControls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:var(--light);padding:20px;border:1px solid #e4dffc;border-radius:14px}
-.sectorControls label{font-size:.9rem;font-weight:650;min-width:0}
-.sectorControls select{display:block;width:100%;font-weight:400;margin-top:6px;text-overflow:ellipsis}
-.aiOnly{display:flex;align-items:center;gap:9px;font-size:.97rem;cursor:pointer;margin:15px 0 23px}
-.aiOnly input{width:18px;height:18px;accent-color:var(--purple);flex-shrink:0}
-.sectorSummary h2{font-size:1.5rem;margin-bottom:8px}
-.sectorSummary p{max-width:830px;margin-top:5px}
-.industryMatrix{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:18px 0 12px;background:white}
-.industryMatrix table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
-.industryMatrix thead{background:#f6f6fb}
-.industryMatrix th,.industryMatrix td{padding:14px 20px;overflow-wrap:anywhere;vertical-align:middle}
-.industryMatrix th:first-child{width:30%}
-.industryMatrix tbody tr{border-top:1px solid var(--rule)}
-.industryMatrix td,.industryMatrix thead th+th{border-left:1px solid var(--rule)}
-.industryMatrix small{display:block;font-size:.87rem;color:var(--dim);font-weight:400;margin-top:3px}
-.industryMatrix td:has(button):hover{background:var(--light)}
-.sectorHit{width:100%;display:block}
-.barCount{display:flex;align-items:center;gap:10px;color:var(--purple);font-size:1.18rem}
-.barCount i{height:8px;border-radius:3px;background:#725bd7}
-td:last-child .barCount i{background:#16806e}
-.noCase{font-size:.86rem;color:var(--dim)}
-@media(max-width:850px){.sectorControls{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:10px}.industryMatrix td,.industryMatrix th{padding:10px;font-size:.93rem}}
-@media(max-width:580px){.crosslink{display:block;margin:0 0 15px}.industryMatrix td,.industryMatrix th{padding:10px 6px;font-size:.84rem;line-height:1.35}.industryMatrix small,.noCase{font-size:.78rem}.sectorControls select{font-size:.87rem;padding-left:7px}.barCount{gap:5px}.sectorControls{padding:10px;gap:8px}.barCount i{max-width:65%}}
+.sectorControls{display:flex;align-items:end;flex-wrap:wrap;gap:.8rem 1rem}
+.sectorControls label{font-size:.92rem;font-weight:650;min-width:0;flex:1 1 13rem}
+.sectorControls select{display:block;width:100%;font-size:1rem;font-weight:500;margin-top:6px;text-overflow:ellipsis;height:3rem}
+.sectorControls .aiOnly{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:3rem;flex:0 0 auto;padding-inline:.45rem}
+.aiOnly input{width:18px;height:18px;accent-color:var(--purple);margin:0}
+.sectorGuide{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font-size:.91rem;color:var(--dim);margin:1.05rem 0}
+.sectorGuide summary{color:var(--purple);cursor:pointer;font-weight:630}
+.sectorGuide details[open]{flex-basis:100%}
+.sectorGuide p{margin:.4rem 0;max-width:85ch}
+.rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.rankGrid[data-size="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rankGrid[data-size="1"]{grid-template-columns:minmax(0,36rem)}
+.rankCard{border:1px solid var(--rule);border-radius:14px;background:white;overflow:hidden;line-height:1.35;overflow-wrap:anywhere}
+.rankCard h2{background:var(--light);padding:.88rem 1.12rem;font:inherit;font-weight:720;font-size:1.16rem;letter-spacing:-.026em}
+.rankTier{margin:0 1.12rem;padding:.88rem 0}
+.rankTier+.rankTier{border-top:1px solid var(--rule)}
+.rankMeta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.18rem .5rem;font-size:.89rem;color:var(--dim)}
+.rankMeta strong{color:#086657}
+.rankTier+.rankTier strong{color:var(--dim)}
+.rankNames{margin-top:.25rem;font-size:1.04rem;font-weight:670;letter-spacing:-.015em;color:var(--purple)}
+.rankNames button{vertical-align:baseline;display:inline;max-width:100%;letter-spacing:inherit;padding-block:.14rem;overflow-wrap:anywhere}
+.rankNames span{color:#aaa6bb;font-weight:400}
+.rankNames button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.rankEmpty{font-size:.94rem;margin:1.15rem 0;color:var(--dim)}
+.rankCard p{padding:0 1.12rem}
+@media(max-width:980px){.rankGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.sectorControls label:first-child{flex-basis:100%}.sectorControls .aiOnly{padding:0}.rankGrid,.rankGrid[data-size="2"]{grid-template-columns:minmax(0,1fr)}.rankNames button{padding-block:.32rem}.sectorControls{gap:.6rem}.sectorGuide{margin:.7rem 0 1rem}}
+@media(max-width:580px){.crosslink{display:block;margin:0 0 15px}}
 .sectiontitle{flex-wrap:wrap;gap:8px}.taskBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:19px 21px;background:var(--light);border:1px solid #e1dbfa;border-radius:14px}
 .taskPick{font-size:.91rem;font-weight:650;min-width:0}
 .taskPick select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis;font-weight:450;font-size:1rem}
@@ -438,11 +443,16 @@ dialog:has(.caseHeader,.techView) #back{flex:none}
 #adoption h1,#adoption h2,#adoption h3,#adoption p{margin:0}#adoption h1,#adoption h2,#adoption h3{line-height:1.16;text-wrap:balance}#adoption h1{font-size:clamp(32px,3.6vw,48px);letter-spacing:-1.8px;margin:7px 0 0.75rem}#adoption h2{font-size:1.5rem;letter-spacing:-.75px}#adoption h3{font-size:1.125rem;letter-spacing:-.35px}#adoption p{line-height:1.55}#adoption .muted,#adoption small{color:var(--mut)}#adoption .small,#adoption small{font-size:0.875rem}#adoption .micro{font-size:0.78125rem}#adoption .hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:5.5%;align-items:center}#adoption .hero>div>p{color:var(--mut);max-width:64ch}#adoption .search{border:1px solid #b4accf;box-shadow:0 2px 6px #39288908;border-radius:0.75rem;padding:0 0.875rem;background:white;color:var(--p);margin:1.25rem 0 0.75rem}#adoption .search:focus-within{box-shadow:0 0 0 3px #cfc7fd}#adoption .search input{flex:1;min-width:0;outline:none;border:none;background:none;padding:0.9375rem 0;color:var(--ink)}#adoption .search input::placeholder{color:#717087}#adoption .search button{padding:8px}#adoption .chip{display:inline-flex;gap:6px;align-items:center;background:white;border:1px solid var(--line);border-radius:1.25rem;padding:6px 0.75rem;font-size:0.8125rem;color:var(--p);font-weight:570}#adoption .chip:hover,#adoption .pill:hover{background:var(--wash);border-color:var(--p);text-decoration:none}#adoption .try{gap:7px}#adoption .feature{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:0.75rem;overflow-wrap:anywhere;background:#eeecfb;border-radius:1.125rem;padding:1.4375rem 26px;border:1px solid #e0dbf8;position:relative}#adoption .feature h2{font-size:1.4375rem;font-size:clamp(1.0625rem,9.5cqi,1.4375rem);line-height:1.21}#adoption .feature p{font-size:0.9375rem;color:#42415c}/* Shared rows reserve space for the longest text at the current width and font size. */
 #adoption .featureSlide{display:contents}
 #adoption .featureSlide[inert]{visibility:hidden}
-#adoption .featureSlide .eyebrow{grid-area:1/1;align-self:center}
-/* Keep even the shorter highlights on two balanced lines in their shared row. */
-#adoption .featureSlide h2{grid-area:2/1/3/-1;max-inline-size:11em;text-wrap:balance;align-self:end}
-#adoption .featureSlide p{grid-area:3/1/4/-1}
-#adoption .featureSlide .link{grid-area:4/1/5/-1;justify-self:start;text-align:left}#adoption .feature .link{font-size:0.875rem}#adoption .mini{background:white;border:1px solid #d9d4f2;border-radius:50%;display:grid;place-items:center;width:33px;height:33px}#adoption .mini:hover{background:#e4defe;text-decoration:none}#adoption .step{gap:5px}#adoption .heading{margin:36px 0 1.0625rem}#adoption .heading span{font-size:0.875rem}#adoption .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.125rem}#adoption .column{display:grid;grid-template-rows:auto repeat(3,1fr);grid-template-columns:minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:0.875rem;overflow:hidden}#adoption .column h3{font-size:1.08rem;background:#f0eefc;color:var(--ink);padding:.9rem 1rem;letter-spacing:-.025em}
+/* The slides share tracks so the controls and case links stay in place. */
+#adoption .featureSlide h2{grid-area:1/1;align-self:center;min-width:0;text-wrap:balance}
+#adoption .featureSlide p{grid-area:2/1/3/-1}
+#adoption .featureSlide .link{grid-area:3/1/4/-1;justify-self:start;text-align:left}
+@container (max-width:19rem){
+ #adoption .featureSlide h2{grid-column:1/-1}
+ #adoption .featureSlide .link{grid-column:1;align-self:stretch;text-wrap:balance;line-height:1.3}
+ #adoption .feature .step{grid-row:3}
+}
+#adoption .feature .link{font-size:0.875rem}#adoption .mini{background:white;border:1px solid #d9d4f2;border-radius:50%;display:grid;place-items:center;width:33px;height:33px}#adoption .mini:hover{background:#e4defe;text-decoration:none}#adoption .step{gap:5px}#adoption .heading{margin:36px 0 1.0625rem}#adoption .heading span{font-size:0.875rem}#adoption .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.125rem}#adoption .column{display:grid;grid-template-rows:auto repeat(3,1fr);grid-template-columns:minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:0.875rem;overflow:hidden}#adoption .column h3{font-size:1.08rem;background:#f0eefc;color:var(--ink);padding:.9rem 1rem;letter-spacing:-.025em}
 #adoption .column .area{overflow-wrap:anywhere;min-height:5rem;padding:.9rem}
 #adoption .column .area small{font-size:.875rem}
 #adoption .column .area .num{font-size:.83rem;font-weight:600;color:var(--p)}
@@ -463,7 +473,6 @@ dialog:has(.caseHeader,.techView) #back{flex:none}
 #adoption .cardTop{align-items:flex-start}
 #adoption .record .icon{flex-shrink:0}
 #adoption .record .employer{display:inline;text-align:left}
-#adoption .hero .feature .eyebrow{font-size:.72rem;letter-spacing:.09em}
 #adoption .actions{grid-template-columns:repeat(4,minmax(0,1fr))}
 #adoption #chips{scroll-margin-top:1rem}
 #adoption .notice button{min-height:38px}
@@ -1126,12 +1135,11 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
 @media(max-width:780px){main.main{--section-space:20px}}
 .compareHeading.top{padding-bottom:0}
 .compareTitles{display:grid;grid-template-columns:minmax(0,1fr);margin:7px 0 1.25rem}
-.compareHeading .compareTitles>*{grid-area:1/1;margin:0;align-self:start;overflow-wrap:anywhere;font:500 clamp(2.25rem,4.2vw,3.9rem)/1.06 Georgia,serif;letter-spacing:-.055em;text-wrap:balance}
+.compareHeading .compareTitles>*{grid-area:1/1;margin:0;align-self:start;overflow-wrap:anywhere;}
 .compareTitles [aria-hidden]{visibility:hidden;pointer-events:none;user-select:none}
 .compareLinks{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;margin-bottom:1rem}
 .compareLinks .switcher{margin:0}
 @media(max-width:740px){
- .compareHeading .compareTitles>*{font-size:2rem}
  .compareLinks .switcher{display:grid;grid-template-columns:1fr 1.5fr 1.2fr;width:100%}
  .compareLinks .switcher button{min-width:0;overflow-wrap:anywhere;padding:8px 2px}
 }
@@ -1240,6 +1248,11 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
 @media(max-width:740px){
  .strip .stat:nth-child(odd){padding-left:0}
  .strip .stat:nth-child(even){padding-left:12px}
+}
+/* Use the same metrics for every page title and the Compare sizing text. */
+main.main h1,main.main #adoption h1,main.main .compareTitles>[aria-hidden]{
+ font:760 clamp(2rem,3.6vw,2.85rem)/1.12 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere
 }
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
@@ -4461,8 +4474,8 @@ function bindSearch(home){
 function feature(){
  if(!quick.length)return '';
  const arrows='<div class="flex step"><button aria-label="Previous example" data-step="-1" class="mini">'+back+'</button><button aria-label="Next example" class="mini" data-step="1">'+next+'</button></div>';
- return arrows+quick.map(([id,fn,h,p],i)=>
-   '<div class="featureSlide"'+(i===slide?'':' inert')+'><div class="eyebrow">In practice · '+esc(fn)+'</div>'+
+ return arrows+quick.map(([id,,h,p],i)=>
+   '<div class="featureSlide"'+(i===slide?'':' inert')+'>'+
    '<h2>'+esc(h)+'</h2><p>'+esc(p)+'</p><button data-case="'+esc(id)+'" class="link">Read the '+esc(idx.get(id).co)+' case →</button></div>'
  ).join('');
 }
@@ -4818,7 +4831,7 @@ function showTask(key,first='',second='',example=''){
 const compareTabs=()=>'<div class="switcher"><button data-go="tasks" aria-pressed="'+(page==='tasks')+'">Tools</button><button data-go="compare" aria-pressed="'+(page==='compare')+'">Employers</button><button data-go="industries" aria-pressed="'+(page==='industries')+'">Industry</button></div>';
 const compareViews={
   compare:['Employer comparison','Compare the employers using the tools'],
-  industries:['Industry comparison','Which tools show up in both industries?'],
+  industries:['Industry comparison','Which tools lead in each industry?'],
   tasks:['Tool comparison','Compare tools by HR task']
 };
 function compareHeading(view,task){
@@ -4835,60 +4848,101 @@ function compare(){
     '<div id="sharedTasks" class="sharedTasks" role="status" aria-atomic="true"></div>'+
     '<div class="compare">'+[0,1].map(i=>'<section class="card" id="comp'+i+'"></section>').join('')+'</div>';
 }
+// Count distinct employers for a task-specific family. Grouping a feature does
+// not assert a separate installation of the parent product or its vendor's suite.
+const familyLinks={'brighthire-interviewer':'brighthire'};
+function industryFamily(id){
+  if(directory.isInternal(id))return '';
+  let k=directory.group(id);
+  const seen=new Set();
+  while(!seen.has(k)){
+    seen.add(k);
+    const parent=familyLinks[k]||T[k].parent;
+    if(!parent||!T[parent]||directory.isInternal(parent)||T[k].portfolio!==T[parent].portfolio)break;
+    k=directory.group(parent);
+  }
+  // Paradox is a distinct recruiting family within Workday. Don't fold it
+  // into the Workday portfolio or resolve a generic vendor to a product.
+  if(isVendorEntry(k)&&k!=='paradox')return T[id].kind==='vendor'?'':directory.group(id);
+  return k;
+}
+const supportingRoles=new Set(['connected HR system','connected payroll system','supporting HR system','channel','access point','data source','recognition data source','knowledge source','employee records','job data','data store','infrastructure','AI infrastructure','connector','conversation channel','underlying AI','internal model','model platform','technology partner','system supported','source of messages','source of team updates','example provider','host','named in recruitment','process context','requisition data','linked platform','salary band source','skills data','survey data','payroll destination']);
+function industryRanks(fn,ai){
+ const sectors=new Map();
+ for(const c of C){
+   if(c.industry==='Other'||!c.functions.includes(fn))continue;
+   const ids=ai?(confirmedAI(c)&&c.aiProduct&&Object.hasOwn(c.products,c.aiProduct)?[c.aiProduct]:[]):Object.keys(c.products);
+   const keys=new Set(ids.filter(id=>!supportingRoles.has(c.products[id])).map(industryFamily).filter(Boolean));
+   for(const key of keys){
+     if(!sectors.has(c.industry))sectors.set(c.industry,new Map());
+     const tools=sectors.get(c.industry);
+     if(!tools.has(key))tools.set(key,{key,name:key==='paradox'?'Paradox':techName(key),employers:new Set(),rows:[]});
+     const tool=tools.get(key);
+     tool.employers.add(c.company);
+     tool.rows.push(c);
+   }
+ }
+ return industryNames.filter(i=>i!=='Other').map(industry=>{
+   const tools=[...(sectors.get(industry)?.values()||[])].filter(t=>t.employers.size>=2)
+     .sort((a,b)=>b.employers.size-a.employers.size||a.name.localeCompare(b.name));
+   const counts=[...new Set(tools.map(t=>t.employers.size))].sort((a,b)=>b-a);
+   return {industry,leaders:tools.filter(t=>t.employers.size===counts[0]),challengers:tools.filter(t=>t.employers.size===counts[1])};
+ });
+}
+const sectorNames=industryNames.filter(i=>i!=='Other');
+const sectorState={fn:'Recruiting',first:'',second:'',ai:false};
 let industryResult;
-const sectors=unique(C.map(c=>c.industry));
-const selectedSectors=['Financial Services','Healthcare'];
-function sectorSelect(i){
-  const label=i?'Second industry':'First industry';
-  return '<label>'+label+'<select aria-label="'+label+'" id="sector'+i+'">'+sectors.map(n=>'<option '+(n===selectedSectors[i]?'selected':'')+'>'+H(n)+'</option>').join('')+'</select></label>';
+function sectorOptions(values,selected){
+  return values.map(value=>'<option value="'+H(value)+'"'+(value===selected?' selected':'')+'>'+H(value)+'</option>').join('');
 }
 function industries(){
+  const functions=unique(C.flatMap(c=>c.functions));
   return compareHeading('industries')+
-    '<section class="sectorControls">'+sectorSelect(0)+sectorSelect(1)+
-   '<label>HR area'+select('sectorDomain','All HR areas',unique(C.flatMap(directory.areasFor)))+'</label>'+
-   '<label>Group by'+select('sectorLevel','Vendor',[['product','Product or named tool']])+'</label></section>'+
-   '<label class="aiOnly"><input type="checkbox" id="sectorAI"> Show only tools with AI use</label>'+
-   '<div id="sectorResults"></div>';
+    '<section class="sectorControls" aria-label="Industry filters">'+
+    '<label>HR function<select id="sectorFn">'+sectorOptions(functions,sectorState.fn)+'</select></label>'+
+    '<label>Industry<select id="sectorFirst"><option value="">All industries</option>'+sectorOptions(sectorNames,sectorState.first)+'</select></label>'+
+    '<label id="sectorPair" hidden>Compare with<select id="sectorSecond"></select></label>'+
+    '<label class="aiOnly"><input type="checkbox" id="sectorAI"'+(sectorState.ai?' checked':'')+'> AI use only</label></section>'+
+    '<div class="sectorGuide"><span>Ranked by employer count in the tracker (at least two per tool).</span>'+
+    '<details><summary>How we rank tools</summary>'+rankNote()+'</details></div>'+
+    '<div id="sectorStatus" class="srOnly" role="status"></div><div id="sectorResults"></div>';
+}
+function rankNote(){
+  return '<p>Within each industry and HR function, leaders appear at the most employers. Challengers have the next highest count. Ties share a rank. A missing rank means too few examples.</p>'+
+    '<p>Related features and editions count as one tool family per employer. We exclude vendor-only references, private tools, and systems listed only as connections. The AI use filter counts only tools that employers used or tested for AI.</p>'+
+    '<p>These counts reflect the examples in the tracker. They don’t measure usage volume or market share.</p>';
 }
 function drawIndustries(){
-  for(let i=0;i<2;i++)for(const o of $('#sector'+i).options)o.disabled=o.value===selectedSectors[1-i];
-  const ai=$('#sectorAI').checked, level=getval('sectorLevel')||'vendor';
-  industryResult=directory.compareIndustries(selectedSectors,{level,ai,domain:getval('sectorDomain')});
-  const {columns,rows,shared}=industryResult;
-  const label=level==='vendor'?'Vendor':'Product or named tool';
-  const scale=Math.max(1,...rows.flatMap(r=>r.cells.map(c=>c.employers.length)));
-  const countName=level==='vendor'?'vendor':'tool';
-  const summary=!rows.length?'No matching cases in either industry':
-    columns.some(c=>!c.shown.length)?'Only '+columns.find(c=>c.shown.length).sector+' has matching examples':
-    shared?numberOf(shared,countName)+' in both industries':'No shared '+countName+'s in these examples';
-  const headers=columns.map((col,j)=>'<th scope="col">'+H(col.sector)+'<small>'+
-    (col.shown.length?'<button class="link" data-sector="'+j+'">'+numberOf(col.shown.length,'employer')+' shown</button>':'No matching employers')+
-    ' · '+col.pool.length+' tracked</small></th>').join('');
-  const body=rows.map((r,i)=>'<tr><th scope="row">'+H(r.name)+
-    (level==='vendor'?'':directory.isInternal(r.key)?'<small>Internal tool</small>':directory.items[r.key].overview?'<small>Vendor name only</small>':'')+'</th>'+
-    r.cells.map((cell,j)=>{
-      const n=cell.employers.length;
-      if(!n)return '<td><span class="noCase">No example</span></td>';
-      const hint=cell.employers.slice(0,2).map(displayName).join(', ')+(n>2?' +'+(n-2):'');
-      return '<td><button class="sectorHit" data-sector="'+j+'" data-row="'+i+'" aria-label="'+H(r.name+', '+columns[j].sector+', '+numberOf(n,'employer')+', view cases')+'"><span class="barCount"><b>'+n+'</b><i style="width:'+n/scale*75+'%"></i></span><small>'+H(hint)+'</small></button></td>';
-    }).join('')+'</tr>').join('');
-  const subtitle=level==='vendor'?'Each vendor counts an employer once across its products. To include tools built for an employer’s own use, choose “Product or named tool”.':'This view includes internal tools. Each product needs its own evidence. Rows labeled “Vendor name only” lack a specific product.';
-  $('#sectorResults').innerHTML='<div class="sectorSummary"><h2 aria-live="polite">'+H(summary)+'</h2>'+
-    '<p>'+subtitle+' Select a count to open its sources. “No example” means we haven’t verified a match with these filters.</p>'+
-    '<p class="small">'+(ai?'Includes adoption and documented tests of the named AI product.':'Includes both AI adoption and HR technology cases.')+'</p></div>'+
-    '<div class="industryMatrix"><table><thead><tr><th scope="col">'+label+'</th>'+headers+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
-    '<p class="small ten">We count each employer once per row. Select an industry’s employer count to see all matching cases. <button class="link" data-go="method">How we count</button></p>';
+  const s=sectorState;
+  s.fn=getval('sectorFn');s.ai=$('#sectorAI').checked;s.first=getval('sectorFirst');
+  const next=$('#sectorSecond');
+  if(next.options.length)s.second=next.value;
+  if(!s.first||s.second===s.first)s.second='';
+  $('#sectorPair').hidden=!s.first;
+  next.innerHTML='<option value="">Choose an industry</option>'+sectorOptions(sectorNames.filter(i=>i!==s.first),s.second);
+  const all=industryRanks(s.fn,s.ai);
+  const selected=s.first?[s.first,s.second].filter(Boolean).map(i=>all.find(r=>r.industry===i)):all;
+  industryResult=selected.filter(r=>s.first||r.leaders.length);
+  const missing=selected.filter(r=>!r.leaders.length).map(r=>r.industry);
+  const tier=(list,title,i)=>{
+    if(!list.length)return '';
+    const count=list[0].employers.size;
+    return '<div class="rankTier"><div class="rankMeta"><strong>'+title+(list.length>1?'s':'')+'</strong><span>'+count+' employers'+(list.length>1?' each':'')+'</span></div>'+
+      '<div class="rankNames">'+list.map(t=>'<button data-sector="'+i+'" data-row="'+H(t.key)+'" aria-haspopup="dialog" aria-label="'+H(t.name+', '+industryResult[i].industry+', '+count+' employers, view cases')+'">'+H(t.name)+'</button>').join('<span aria-hidden="true"> · </span>')+'</div></div>';
+  };
+  const cards=industryResult.map((r,i)=>'<section class="rankCard"><h2>'+H(r.industry)+'</h2>'+
+    (r.leaders.length?tier(r.leaders,'Leader',i)+tier(r.challengers,'Challenger',i):'<p class="rankEmpty">No tool appears at two or more employers for these filters.</p>')+'</section>');
+  const count=selected.length-missing.length;
+  $('#sectorStatus').textContent=s.fn+' · '+count+(count===1?' industry':' industries')+' with rankings';
+  $('#sectorResults').innerHTML='<div class="rankGrid" data-size="'+cards.length+'">'+cards.join('')+'</div>'+
+    (!s.first&&missing.length?'<p class="rankEmpty">'+(!cards.length?'No tool appears at two or more employers in any industry for these filters.':'Too few examples to rank tools in '+H(new Intl.ListFormat('en').format(missing))+'.')+'</p>':'');
 }
-function openSector(colIndex,rowIndex){
-  const col=industryResult.columns[colIndex], row=industryResult.rows[rowIndex];
-  const cell=row?row.cells[colIndex]:{rows:col.rows,employers:col.shown};
-  const title=row?row.name:'Employers shown';
-  const list=cell.employers.map(name=>'<section class="companyGroup"><h3>'+H(displayName(name))+'</h3>'+
-    cell.rows.filter(c=>c.company===name).map(c=>'<div class="example"><button class="link ten" data-case="'+H(c.id)+'">'+H(c.title)+'</button><p>'+H(c.story)+'</p>'+resultPreview(c)+
-    '<p class="small">'+productText(c)+'</p>'+
-    (directory.active(c)?'<p class="small">'+(c.aiProduct?(c.adoptionOnly?'Adopted ':'AI performed by ')+H(techName(c.aiProduct))+'.':'AI tool unspecified.')+'</p>':'')+
-    '<div class="tags">'+stage(c)+source(resultSource(c))+'</div></div>').join('')+'</section>').join('');
-  openPanel('Industry comparison','<div class="eyebrow">'+H(col.sector)+'</div><h2>'+H(title)+'</h2><p>'+numberOf(cell.employers.length,'employer')+' · '+numberOf(cell.rows.length,'case')+'</p>'+list);
+function openSector(index,key){
+  const rank=industryResult[index];
+  const tool=[...rank.leaders,...rank.challengers].find(t=>t.key===key);
+  const rows=[...tool.rows].sort((a,b)=>displayName(a.company).localeCompare(displayName(b.company)));
+  openPanel(tool.name,'<div class="techView"><p class="toolSummary">'+H(rank.industry)+' · '+H(sectorState.fn)+' · '+numberOf(tool.employers.size,'employer')+'</p>'+
+    '<div class="pcList">'+rows.map(c=>profileCase(c,tool.key,rank.industry)).join('')+'</div></div>');
 }
 function reach(name){
   const {used,areas,technology}=directory.employerEvidence(name);
@@ -4937,9 +4991,7 @@ function method(){
       ['How are employer cases linked to agents?',
         '<p>We link a case when it documents AI use for the same HR function and identifies the agent doing the work. If several agents share a product name, we review the task against the vendor’s documentation before linking it.</p>'+
         '<p>Each case counts once per entry. An employer can have several cases for different tasks.</p>'],
-      ['How do industry comparisons count employers?',
-        '<p>We start with all published cases in each industry. The number shown counts employers with a named vendor or tool that matches your filters. Each employer counts once per row, even if several cases feature the same tool.</p>'+
-        '<p>Choose <strong>Product or named tool</strong> to include internal tools. Select <strong>Show only tools with AI use</strong> to see named AI products that employers adopted or tested in HR.</p>'],
+      ['How do industry comparisons count employers?',rankNote()],
       ['Do higher counts mean greater adoption or market share?',
         '<p>No. The counts show how much public evidence we found. A company that publishes more can have more cases than a company with wider internal use. Use the comparisons to find examples. They can’t tell you which employer leads an industry or which tool has the largest market share.</p>'],
       ['How do you compare custom assistants and product editions?',
@@ -5369,10 +5421,7 @@ document.addEventListener('change',e=>{
     return;
   }
   if(page==='tech'&&e.target.matches('#lxBody select[id^=lx]'))landscape.change(e.target);
-  if(page==='industries'&&e.target.id.startsWith('sector')){
-    if(/^sector[01]$/.test(e.target.id))selectedSectors[+e.target.id.slice(-1)]=e.target.value;
-    drawIndustries();
-  }
+  if(page==='industries'&&e.target.closest('.sectorControls'))drawIndustries();
   if(e.target.matches('.profileFilter select'))filterTechCases(e.target.closest('.toolCases'));
   if(page==='updates'&&e.target.id==='status'){
     const q='issue='+updateIssue.id+(e.target.value?'&kind='+e.target.value:'');
