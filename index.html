@@ -2250,7 +2250,8 @@ const landscape=(()=>{
  const functions=[...new Set(['Recruiting','Core HR and workforce administration','Payroll','Learning and development','Benefits','HR service delivery',...unique(C.flatMap(c=>c.functions))])];
  const [recruit,core,pay,learn]=functions;
  const label=f=>f===core?'Core HR':f===learn?'Learning':f;
- const tool=k=>T[k]?.name||directory.items[k].name;
+ // Use the current brand for renamed tools while keeping short product names elsewhere.
+ const tool=k=>T[k]?.label?.includes('(formerly ')?techName(k):T[k]?.name||directory.items[k].name;
  const keyOf=directory.group;
  const ids=c=>[...new Set(Object.keys(c.products).map(keyOf))];
  const direct=c=>confirmedAI(c)&&c.aiProduct&&Object.hasOwn(c.products,c.aiProduct)?keyOf(c.aiProduct):'';
@@ -2352,7 +2353,7 @@ const landscape=(()=>{
    if(!q){box.hidden=true;box.innerHTML='';return}
    const rank=name=>{const n=norm(name);return n===q?0:n.startsWith(q)?1:n.includes(' '+q)?2:n.includes(q)?3:9};
    const people=names.map(n=>({name:displayName(n),k:n,kind:'Employer',rank:Math.min(...(employerNames.get(n)||[n]).map(rank))}));
-   const matches=tools.map(k=>({name:tool(k),k,kind:directory.items[k].overview?'Vendor':'Tool',rank:Math.min(rank(tool(k)),rank(directory.items[k].label||''),...(T[k]?.aliases||'').split(';').map(x=>rank(x.trim())))}));
+   const matches=tools.map(k=>({name:tool(k),k,kind:directory.items[k].overview?'Vendor':'Tool',rank:Math.min(rank(tool(k)),rank(T[k]?.name||''),rank(directory.items[k].label||''),...(T[k]?.aliases||'').split(';').map(x=>rank(x.trim())))}));
    const best=a=>a.filter(x=>x.rank<9).sort((a,b)=>a.rank-b.rank||a.name.length-b.name.length).slice(0,4);
    let results=[...best(people),...best(matches)].sort((a,b)=>a.rank-b.rank);
    box.innerHTML=results.map(x=>'<button '+(x.kind==='Employer'?'data-lx="find" data-value':'data-tech')+'="'+H(x.k)+'"><strong>'+H(x.name)+'</strong><span class="meta">'+x.kind+'</span></button>').join('')+
