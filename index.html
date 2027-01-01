@@ -131,7 +131,8 @@ td:last-child .barCount i{background:#16806e}
 .flowDemo{background:linear-gradient(125deg,#eeeaff,#e3ddfc);color:var(--ink);border:1px solid #dcd5f7;border-radius:17px;padding:24px 30px}
 .flowNames{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 18px}
 .flowNames button{padding:7px 13px;font-size:.94rem;font-weight:600;border:1px solid #c7bee8;border-radius:22px}
-.flowNames [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.flowNames button[aria-pressed=true],.flowNames button[aria-pressed=true]:hover{background:#fff;color:var(--ink);border-color:#9d90d6;box-shadow:0 1px 3px #3924851a}
+.flowNames button{-webkit-tap-highlight-color:transparent}
 /* All workflows size the same tracks, even while inactive. Reflow only when the available space changes. */
 #flowBody{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
 .flowPanel{display:contents}
@@ -320,9 +321,35 @@ summary{cursor:pointer}
 @media(max-width:970px){.compareRow{grid-template-columns:1fr 1fr;gap:9px 18px}.compareRow .link{grid-column:1/-1;font-size:1.07rem}}
 @media(max-width:1150px){.flowNames:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}.flowNames button{text-align:center}}
 @media(max-width:400px){.flowNames button{font-size:.85rem;padding:8px 4px}.leadline{flex-wrap:wrap;gap:6px}.leadline .meta{font-size:.78rem}}
-.caseHeader{padding-bottom:10px}
-.caseHeader>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-.caseHeader button.link{font-size:1rem}
+dialog:has(.caseHeader) .dialogbar{border:0;gap:.55rem;align-items:flex-start;padding:1.15rem 1.6rem .5rem 2rem}
+dialog:has(.caseHeader) #dt{font:inherit;font-size:1.45rem;line-height:1.2;letter-spacing:-.035em;font-weight:720;text-transform:none;overflow-wrap:anywhere;color:var(--ink);flex:1;min-width:0;text-wrap:pretty}
+dialog:has(.caseHeader) .inside{padding:0 2rem 1.65rem}
+dialog:has(.caseHeader) #close{flex:none;margin-top:-.3rem}
+dialog:has(.caseHeader) #back{flex:none}
+.caseHeader{align-items:flex-start;margin:0 0 .65rem}
+.caseHeader .icon{margin-top:-.28rem;flex:none}
+.caseHeader+.caseRecord{padding-top:0;border-top:0}
+.caseByline,#adoption .record .caseByline{line-height:1.5;font-size:.99rem;font-weight:400;letter-spacing:normal;color:#606079;text-align:left;min-width:0;overflow-wrap:anywhere}
+.caseByline .toolName,.caseByline .orgName,#adoption .caseByline button{display:inline;vertical-align:baseline;font:inherit;font-weight:650;letter-spacing:inherit;max-width:100%;overflow-wrap:anywhere}
+.caseByline .toolName,#adoption .caseByline .toolName{color:#086657;text-decoration:underline;text-decoration-color:#a3cfc4;text-underline-offset:.18em}
+.caseByline .orgName,#adoption .caseByline .orgName{color:var(--purple)}
+.caseByline button:hover,.caseByline button:focus-visible{text-decoration:underline;text-decoration-color:currentColor}
+.caseByline .caseContext{font-size:.92rem}
+.entry .caseByline{margin:.22rem 0}
+.entry .title{max-width:100%;overflow-wrap:anywhere}
+#adoption .record .caseHeading{align-items:flex-start}
+#adoption .caseHeading h3{min-width:0;margin:0}
+@media(max-width:740px){
+ .mast .wrap{container-type:inline-size}
+ .mast nav{display:flex;justify-content:space-between;gap:0;overflow:visible}
+ .mast nav button{min-height:42px;white-space:normal}
+ @container(max-width:20.5rem){.mast nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+ dialog:has(.caseHeader) .dialogbar{padding:1rem 1rem .38rem 1.25rem;position:static;flex-wrap:wrap}
+ dialog:has(.caseHeader) #dt{font-size:1.28rem}
+ dialog:has(.caseHeader) #back:not([hidden]){flex-basis:100%}
+ dialog:has(.caseHeader) .inside{padding:0 1.25rem 1.3rem}
+ .caseHeader .icon{margin-right:-.25rem}
+}
 .caseRecord{overflow-wrap:anywhere}
 .caseRecord h3{font-size:1.32rem;line-height:1.25;letter-spacing:-.03em;margin:12px 0 8px}
 .caseRecord p{margin:8px 0;color:#42425a}
@@ -330,8 +357,6 @@ summary{cursor:pointer}
 .caseSources{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 20px;margin-bottom:2px}
 .caseSources>div{display:flex;flex-wrap:wrap;gap:0 14px;min-width:0}
 .caseSources .cite{font-weight:650;line-height:1.5;padding:4px 0}
-.caseCorrection{font-size:.84rem;color:var(--dim);padding:5px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
-.caseCorrection:hover{text-decoration-color:currentColor}
 .caseRelated{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px 20px;background:#f6f6fb;border-radius:10px;padding:14px 16px;margin:18px 0 0}
 .caseRelated dt{font-size:.86rem;color:var(--dim);font-weight:600}
 .caseRelated dd{margin:0;display:grid;gap:5px}
@@ -779,21 +804,23 @@ button.lxRow>span:nth-child(3){color:#056650}
 .reportedResults a.cite{font-size:.85rem;white-space:normal;font-weight:600;line-height:1.5}
 .reportedResults .resultDetail{margin-top:.6rem}
 .reportedResults .resultDetail+.resultDetail{border-top:1px solid #dbd6f1;margin-top:.85rem;padding-top:.75rem}
-.resultKind{display:inline-block;margin:0 0 .25rem;color:#544299;background:#eae6ff;padding:.12rem .45rem;font-size:.78rem;font-weight:650;border-radius:5px}
-.reportedResults .resultMetric{font-weight:600;font-size:.975rem}
-.reportedResults dl.resultPair{margin:.6rem 0 .35rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1rem}
-.reportedResults .resultPair>div+div{padding-left:1rem;border-left:1px solid #d2cbea}
-.reportedResults .resultPair dt{color:#56536b;font-size:.84rem;font-weight:500}
-.reportedResults .resultPair dd,.reportedResults .resultSingle{display:block;font-size:1.24rem;font-weight:720;letter-spacing:-.025em;margin:.12rem 0 0;color:var(--purple);line-height:1.23}
-.reportedResults .resultPair>div:first-child dd{color:#37334d}
+.resultKind,.emCase .resultBrief .resultKind{display:block;color:var(--dim);font-size:.81rem;font-weight:550;margin:.35rem 0 0}
+.reportedResults .resultMetric{font-weight:600;font-size:.975rem;line-height:1.4}
+.resultPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .7rem;margin:0 0 .4rem}
+.resultPair>div+div{padding-left:.65rem;border-left:1px solid #d2cbea}
+.resultPair>div>span{color:#56536b;font-size:.84rem;line-height:1.3;display:block}
+.reportedResults strong,.resultBrief .resultPair strong{display:block;font-size:1.24rem;font-weight:720;letter-spacing:-.025em;margin:0 0 .24rem;color:var(--purple);line-height:1.23}
+.resultPair>div:first-child strong{color:#37334d}
 .reportedResults .resultContext{font-size:.9rem;margin-top:.45rem;line-height:1.5;color:#48465e}
 .resultBrief{padding:.6rem .85rem;font-size:.88rem;line-height:1.4;color:#504971}
-.resultBrief strong{display:block;font-size:1.03rem;color:#4533a0;margin:.12rem 0 0;font-weight:700}
+.resultBrief strong{display:block;font-size:1.18rem;color:#4533a0;margin:0 0 .2rem;font-weight:700;line-height:1.25}
 .resultBrief .resultTo{font-weight:450;color:#56536b}
+ .resultBrief,.resultDetail{container-type:inline-size}
+.resultBrief .resultTo,.reportedResults .resultTo,.emCase .resultBrief strong .resultTo{display:inline;font-size:.9em;font-weight:450;color:#595773}
 @container (max-width:15rem){
- .reportedResults dl.resultPair{grid-template-columns:1fr;gap:.45rem}
- .reportedResults .resultPair>div+div{padding-left:0;border:0}
- .reportedResults .resultPair dd,.reportedResults .resultSingle{font-size:1.125rem}
+ .resultPair{grid-template-columns:1fr;row-gap:.5rem}
+ .resultPair>div+div{padding-left:0;border:0}
+ .resultPair>div>strong{font-size:1.06rem}
 }
 
 /* Function task picker */
@@ -873,7 +900,7 @@ button.lxRow>span:nth-child(3){color:#056650}
 @container (max-width:24rem){
  #adoption .combined .attribution{margin-top:.4rem;line-height:1.4}
  #adoption .combined .recProduct{display:block;text-wrap:pretty;font-size:.9375rem}
- #adoption .combined .withWord{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
  #adoption .combined h3 button.orgName{display:block;margin-top:.12rem}
 }
 #adoption .combined h3 .taskTitle{font-size:1.1875rem;font-weight:700;color:var(--ink);letter-spacing:-.35px}
@@ -1023,7 +1050,7 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 .emFoot summary{font-weight:450;cursor:pointer}
 .emFoot details[open]{flex-basis:100%}
 .emFoot details button{display:block;margin:.6rem 0;font-size:.94rem}
-@media(max-width:850px){.emGrid{gap:1rem}.employerProfile{padding:1rem 0 1.75rem}.emCase :is(h2,h3){font-size:1.24rem}.emHead .emBy{font-size:.97rem}.emCase p{font-size:1rem;margin-top:.8rem}.emDate{margin-bottom:.88rem}.employerProfile h1{margin-top:.75rem}.employerProfile .emIntro{font-size:1rem}.emActions .link{font-size:.9rem}.emHead .withWord{position:absolute;clip-path:inset(50%)}.emCase .resultBrief{padding:.8rem}.emCase .resultBrief strong{font-size:1.05rem}}
+@media(max-width:850px){.emGrid{gap:1rem}.employerProfile{padding:1rem 0 1.75rem}.emCase :is(h2,h3){font-size:1.24rem}.emHead .emBy{font-size:.97rem}.emCase p{font-size:1rem;margin-top:.8rem}.emDate{margin-bottom:.88rem}.employerProfile h1{margin-top:.75rem}.employerProfile .emIntro{font-size:1rem}.emActions .link{font-size:.9rem}.emCase .resultBrief{padding:.8rem}.emCase .resultBrief strong{font-size:1.05rem}}
 @media(max-width:380px){.emActions .link svg{display:none}.employerProfile .emActions{gap:0 .5rem}.emActions .link{font-size:.845rem}}
 .employerProfile .emIntro .link{font-size:inherit}
 .emFoot summary::marker{font-size:.85em}
@@ -1055,9 +1082,12 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 .emResultGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .emResultGrid .resultBrief{margin:0;padding:.75rem}
 @supports(grid-template-rows:subgrid){
- .emResultGrid .resultBrief{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+ .emResultGrid .resultBrief{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
 }
-.emResultGrid .resultBrief strong{font-size:1.04rem}
+.emCase .resultBrief strong{font-size:1.22rem;margin:0 0 .24rem;line-height:1.25}
+.emResultGrid .resultMetric{grid-row:2}
+.emResultGrid .resultKind{grid-row:3}
+.emResultGrid .resultNote{grid-row:4}
 .emResultGrid .resultBrief span,.emResultCaption{font-size:.88rem}
 .emResultCaption{line-height:1.45;color:var(--dim);margin:0 0 .55rem}
 @container (max-width:20rem){.emResultGrid{grid-template-columns:1fr}}
@@ -1067,7 +1097,7 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
 .emRef .cite{display:inline;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#bcb3f3;font-size:inherit;font-weight:650}
 .emRef .cite:hover{text-decoration-color:currentColor}
 .emFoot .recSources a.cite{display:inline;min-height:0}
-.emFoot>details,.emFoot>.caseCorrection{margin-left:auto}
+
 .emFoot details[open]{flex-basis:auto;max-width:100%}
 .emFoot details[open] summary{text-align:right}
 .emFoot details[open] button{margin-left:auto;text-align:right}
@@ -1079,9 +1109,17 @@ dialog:has(.techView){top:4.5dvh;margin-block:0 auto;scrollbar-gutter:stable;ove
  .emFunction{font-size:1.42rem;margin-bottom:.7rem}
  .emBlock+.emBlock{margin-top:1.65rem}
 }
-@media(max-width:620px){.emFoot details[open]{flex-basis:100%}.emFoot details[open] summary,.emFoot details[open] button{text-align:left;margin-left:0}.emFoot .recSources{flex-basis:100%}.emFoot>details,.emFoot>.caseCorrection{margin-left:0}.employerProfile .emNav{gap:1.1rem}}
+@media(max-width:620px){.emFoot details[open]{flex-basis:100%}.emFoot details[open] summary,.emFoot details[open] button{text-align:left;margin-left:0}.emFoot .recSources{flex-basis:100%}.employerProfile .emNav{gap:1.1rem}}
+/* Keep introductory words next to long, wrapping names. */
+.caseByline .recProduct:has(.withWord),.emHead .recProduct:has(.withWord),
+#adoption .combined .recProduct:has(.withWord),.caseByline .caseOrg,
+#adoption .combined h3 button.orgName{display:inline-flex;max-width:100%;align-items:baseline;vertical-align:baseline;column-gap:.24em}
+.withWord,.caseOrg>span{flex:none}
+.caseByline .toolName,.caseByline .orgName,.emHead .toolName,#adoption .combined .toolName{min-width:0}
+@media(max-width:740px){.caseByline .caseOrg{display:flex}.caseByline .caseOrg:only-child{width:auto}}
+@container(max-width:24rem){#adoption .combined h3 button.orgName{display:flex}}
 </style></head>
-<body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
+<body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
 <main class="wrap main"></main><footer><div class="wrap between"><span class="meta">HR AI Tracker &nbsp; · &nbsp; Public evidence</span><span class="meta">Last updated <time id="trackerUpdated"></time></span><div class="requestLinks"><button data-go="method" class="link">FAQs &amp; methodology</button></div></div></footer>
 <dialog aria-labelledby="dt"><div class="between dialogbar"><span id="dt" class="eyebrow"></span><button class="icon" data-act="close" id="close" aria-label="Close"></button></div><div class="inside"></div></dialog>
@@ -1373,6 +1411,7 @@ function insightSections(k,i,fn=''){
 // about an integration, a builder, or a suite, so prefer the credited product.
 function taskHeading(c){
   const titles={
+   'maclean-coaching':'Preparing for development conversations',
    'pan-recruit':'Recruiting candidates','ochsner-linkedin':'Recruiting candidates','rockwell-paradox':'Introducing a recruiting platform',
    'three-m-paradox':'Identifying the recruiting platform','cognizant-skillspring':'Rolling out an internal learning platform',
    'atento-orbio':'Recruiting frontline employees','cnh-coach':'Rehearsing conversations',
@@ -1555,10 +1594,16 @@ let saved=new Set(),persistent=true;try{saved=new Set(JSON.parse(localStorage.ge
 function savedHeader(){$('#saved').innerHTML=icon('mark',19,saved.size>0)+'<span>Saved</span><em>'+saved.size+'</em>'}
 function bookmark(id){return '<button class="icon" data-save="'+id+'" aria-label="Save '+H(byId(id).company+' '+byId(id).workflow)+'" aria-pressed="'+saved.has(id)+'">'+icon('mark',20,saved.has(id))+'</button>'}
 function save(id){if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('tracker.saved.v1',JSON.stringify([...saved]))}catch(e){persistent=false}savedHeader();document.querySelectorAll('[data-save="'+id+'"]').forEach(b=>{b.innerHTML=icon('mark',20,saved.has(id));b.setAttribute('aria-pressed',saved.has(id))});if(page==='saved')list()}
+function caseByline(c){
+  const product=adoption.productFor(c);
+  const direct=product.includes('withWord');
+  return '<div class="caseByline">'+(direct?product+' ':'')+
+    '<span class="caseOrg"><span>at </span><button class="orgName" data-company="'+H(c.company)+'">'+H(displayName(c.company))+'</button></span>'+
+    (!direct&&product?'<div class="caseContext">'+product+'</div>':'')+'</div>';
+}
 function entry(c,view){
-  const onHome=view==='home';
-  const tools=onHome?'<strong>Technology:</strong> '+H(products(c).join(' · ')||'Not specified'):productText(c);
-  return '<div class="entry">'+nameplate(c.company)+'<div class="content"><button class="title" data-case="'+c.id+'">'+H(displayName(c.company))+' · '+H(c.title)+'</button><p>'+tools+'</p>'+(onHome?'':'<div class="tags">'+stage(c)+'<span class="meta">'+H(directory.areasFor(c).join(' · '))+'</span></div>')+'</div>'+bookmark(c.id)+'</div>';
+  const tag=(view!=='home'&&!confirmedAI(c))?evidenceBadge(c):'';
+  return '<div class="entry">'+nameplate(c.company)+'<div class="content"><button class="title" data-case="'+c.id+'">'+H(taskHeading(c))+'</button>'+caseByline(c)+tag+'</div>'+bookmark(c.id)+'</div>';
 }
 const current=B[0];
 const reviewThrough=C.map(c=>c.reviewed_at).sort().at(-1);
@@ -1641,7 +1686,7 @@ function briefPage(b){
   const selected=[...new Set(b.sections.map(s=>options.find(t=>t.rows.some(c=>c.id===s.case))?.id).filter(Boolean))];
   const comparison=b.sections.every(s=>s.compare)?'<button class="primary" data-go="home">Explore more cases</button>':b.task?'<button class="primary" data-guide="'+H(b.task)+'" data-anchor="'+H(selected[0]||'')+'" data-second="'+H(selected[1]||'')+'">Compare tools for this task</button>':
     '<button class="primary" data-pair="'+H(b.pair.join('|'))+'">Compare '+H(b.pair.join(' and '))+'</button>';
-  return '<div class="reading"><article class="feature"><button class="link" data-go="home">Back to overview</button>'+dateline(b)+'<h1>'+H(b.title)+'</h1><p class="standfirst">'+H(b.lead)+'</p><p>'+H(b.finding)+'</p>'+
+  return '<div class="reading"><article class="feature"><button class="link" data-go="home">Back to home</button>'+dateline(b)+'<h1>'+H(b.title)+'</h1><p class="standfirst">'+H(b.lead)+'</p><p>'+H(b.finding)+'</p>'+
     comparisonSummary(b)+examples+'<div class="practice"><h2>'+H(b.takeaway)+'</h2><p>'+H(b.action)+'</p><p>'+H(b.measure)+'</p><div class="actions">'+comparison+'</div></div></article>'+
     '<aside class="readingSide">'+(b.id==='job-interviews'?'<div class="heroart">'+$('#art').innerHTML+'</div>':'')+
     '<h2>About this brief</h2><p>'+numberOf(b.sections.length,'case')+' from '+numberOf(unique(b.sections.map(s=>byId(s.case).company)).length,'employer')+'. The issue date reflects editorial review. The sources may describe earlier tests or rollouts.</p><button class="link" data-go="method">How we review evidence</button>'+
@@ -2453,54 +2498,83 @@ function resultAmount(v){
   const unit=v.unit==='%'?'%':v.unit==='rating'?' out of '+v.denominator:' '+v.unit;
   return (v.qualifier?v.qualifier+' ':'')+(v.unit==='fraction'?'one third':number+unit);
 }
+const resultKinds={estimate:'Estimate',trial:'Trial',survey:'Survey',qualitative:'Qualitative',example:'Individual example',simulation:'Simulation',preliminary:'Preliminary',cohorts:'Group comparison','different releases':'Release comparison'};
+function resultDescription(r){
+  const labels={
+    'Lower likelihood of opening a ticket':'less likely to open a ticket',
+    'Higher likelihood of receiving a correct answer':'more likely to get a correct answer',
+    'Average time saved per month':'saved per month on average',
+    'Candidates on a vetted shortlist':'on a vetted shortlist',
+    'Participants reporting progress on a goal':'reported progress on a goal',
+    'Participants reporting better team performance':'of respondents reported better team performance',
+    'People reached by the rollout':'given access to the agent',
+    'AI case summaries created each week':'generated with AI each week',
+    'Openings filled in under 30 days':'of openings filled in under 30 days',
+    'Candidates a recruiter focuses on for one opening':'prioritized for one opening',
+    'Satisfaction with return-to-office answers':'satisfaction with return-to-office answers'
+  };
+  if(Object.hasOwn(labels,r.metric))return labels[r.metric];
+  const unit=r.result.unit;
+  if(!r.baseline&&/^[a-z]+s$/.test(unit)&&r.metric.toLowerCase().startsWith(unit+' '))return r.metric.slice(unit.length+1);
+  if(/^(Reduction|Increase|Improvement|Decrease|Decline|Drop|Growth|Change) in /.test(r.metric))return r.metric[0].toLowerCase()+r.metric.slice(1);
+  return r.metric;
+}
+function resultStat(r){
+  const amount=v=>H(resultAmount(v));
+  if(!r.baseline)return '<strong class="resultSingle">'+amount(r.result)+'</strong>';
+  if(!r.labels)return '<strong class="resultSingle">'+amount(r.baseline)+' <span class="resultTo">to</span> '+amount(r.result)+'</strong>';
+  // Groups and different time periods are not interchangeable with a change over time.
+  return '<div class="resultPair">'+[r.baseline,r.result].map((v,i)=>'<div><strong>'+amount(v)+'</strong><span>'+H(r.labels[i])+'</span></div>').join('')+'</div>';
+}
+function renderResult(r,note='',omitKind=false,full=false){
+  const label=omitKind||(r.kind==='estimate'&&/^Estimat/i.test(r.metric))?'':resultKinds[r.kind];
+  return '<div class="'+(full?'resultDetail':'resultBrief')+'">'+resultStat(r)+
+    '<div class="resultMetric">'+H(resultDescription(r))+'</div>'+
+    (label?'<span class="resultKind">'+H(label)+'</span>':'')+
+    (note?'<div class="'+(full?'resultContext':'resultNote')+'">'+H(note)+'</div>':'')+'</div>';
+}
 function resultPreview(c){
   const r=caseResults(c)[0];
-  if(!r||r.kind==='workflow'||r.kind==='simulation'||r.kind==='different releases'||r.kind==='cohorts'||r.kind==='preliminary')return '';
-  const label=({estimate:'Estimate',trial:'Trial',example:'Example',survey:'Survey',qualitative:'Qualitative'})[r.kind]||'Reported';
-  return '<div class="resultBrief"><span>'+H(label)+' · '+H(r.metric)+'</span><strong>'+
-    (r.baseline?H(resultAmount(r.baseline))+' <span class="resultTo">to</span> ':'')+H(resultAmount(r.result))+'</strong></div>';
+  if(!r||['workflow','simulation','different releases','cohorts','preliminary'].includes(r.kind))return '';
+  return renderResult(r);
+}
+function casePublisher(c,i){
+  const labels=c.sources.map(employerPublisher),name=labels[i];
+  const index=labels.slice(0,i+1).filter(x=>x===name).length;
+  return labels.filter(x=>x===name).length>1?name+' '+index:name;
 }
 function reportResults(c){
   const items=caseResults(c);
   if(!items.length)return '';
-  const label={estimate:'Estimate',trial:'Trial',survey:'Survey',qualitative:'Qualitative',example:'Individual example',simulation:'Simulation',preliminary:'Preliminary',workflow:'Wider rollout',cohorts:'Group comparison','different releases':'Release comparison'};
   const sources=[...new Set(items.map(r=>r.sourceIndex))];
-  const cite=i=>source(c.sources[i], new URL(c.sources[i]).hostname.replace(/^www\./,''));
-  const value=(heading,v)=>'<div>'+(heading?'<dt>'+H(heading)+'</dt>':'')+'<dd>'+H(resultAmount(v))+'</dd></div>';
-  return '<section class="reportedResults" aria-label="Reported results"><div class="resultHead"><h4>Reported results</h4>'+
-    (sources.length===1?cite(sources[0]):'')+'</div>'+items.map(r=>{
-      const [a,b]=r.labels||['Before','After'];
-      return '<div class="resultDetail">'+(label[r.kind]?'<span class="resultKind">'+H(label[r.kind])+'</span>':'')+
-        '<div class="resultMetric">'+H(r.metric)+'</div>'+
-        (r.baseline?'<dl class="resultPair">'+value(a,r.baseline)+value(b,r.result)+'</dl>':'<strong class="resultSingle">'+H(resultAmount(r.result))+'</strong>')+
-        '<div class="resultContext">'+H(r.context)+'</div>'+(sources.length>1?cite(r.sourceIndex):'')+'</div>';
-    }).join('')+'</section>';
+  const cite=i=>source(c.sources[i],casePublisher(c,i));
+  const sharedStudy=c.id==='ms-family-leave'&&items.length===2;
+  return '<section class="reportedResults" aria-label="Reported results"><div class="resultHead"><h4>'+(sharedStudy?'Survey results':'Reported results')+'</h4>'+
+    (sources.length===1?cite(sources[0]):'')+'</div>'+(sharedStudy?'<div class="resultContext">'+H(items[0].context)+'</div>':'')+items.map(r=>renderResult(r,sharedStudy?'':r.context,sharedStudy,true)+
+      (sources.length>1?cite(r.sourceIndex):'')).join('')+'</section>';
 }
 
 function evidence(c,view='compare'){
-  const profile=view==='profile';
-  const dates=['Reviewed '+when(caseResults(c)[0]?.verified||c.reviewed_at)];
-  if(c.event_date)dates.push('Event dated '+when(c.event_date));
+  const panel=view==='panel';
   const resultRefs=new Set(caseResults(c).map(r=>r.sourceIndex));
   const citations=c.sources.map((url,i)=>{
     if(resultRefs.has(i))return '';
-    const publisher=new URL(url).hostname.replace(/^www[.]/,'');
-    const label=c.sources.length===1?'Source':(i===c.reviewSource?'Reviewed source ':'Source ')+(i+1);
-    return source(url,publisher);
+    return source(url,casePublisher(c,i));
   }).join('');
-  const products=Object.entries(c.products).map(([id,role])=>
+  const direct=panel&&(confirmedAI(c)?c.aiProduct:Object.keys(c.products).length===1&&Object.values(c.products)[0]==='workflow technology'?Object.keys(c.products)[0]:null);
+  const products=Object.entries(c.products).filter(([id])=>id!==direct).map(([id,role])=>
     '<div><button class="link" data-tech="'+H(id)+'">'+H(techName(id))+'</button> <span class="meta">· '+H(role)+'</span></div>').join('');
   const tasks=view==='compare'?'':taskLinks([c]);
   const related=(products?'<dt>Technology</dt><dd>'+products+'</dd>':'')+
     (tasks?'<dt>Compare tools</dt><dd>'+tasks+'</dd>':'');
+  const context=[c.unit,c.stage==='pilot'?'Pilot':''].filter(Boolean);
+  const qualifier=(!confirmedAI(c)?evidenceBadge(c):'')+(context.length?'<span class="meta">'+H(context.join(' · '))+'</span>':'');
   return '<article class="item caseRecord">'+
-    '<div class="between"><div class="tags">'+stage(c)+'<span class="meta">'+H(directory.areasFor(c).join(' · '))+'</span></div>'+(profile?bookmark(c.id):'')+'</div>'+
-    '<h3>'+H(c.title)+'</h3><p>'+H(c.story)+'</p>'+milestoneList(c)+
+    (qualifier?'<div class="tags">'+qualifier+'</div>':'')+
+    (panel?'':'<h3>'+H(taskHeading(c))+'</h3>')+'<p>'+H(c.story)+'</p>'+milestoneList(c)+
     (resultRefs.size?reportResults(c):'<p class="scope"><b>What the evidence covers</b>'+H(c.scope)+'</p>')+
-    '<div class="caseSources">'+(citations?'<div>'+citations+'</div>':'')+'<button class="caseCorrection" data-request="flag" data-item="'+H(c.id)+'">Suggest a correction</button></div>'+
-    '<div class="meta">'+dates.join(' · ')+'</div>'+
-    (related?'<dl class="caseRelated">'+related+'</dl>':'')+
-    (profile?'<button class="link ten" data-case="'+H(c.id)+'">Full case</button>':'')+'</article>';
+    (citations?'<div class="caseSources"><div>'+citations+'</div></div>':'')+
+    (related?'<dl class="caseRelated">'+related+'</dl>':'')+'</article>';
 }
 function taskOptions(key){
   return directory.taskOptions(G[key]);
@@ -4282,7 +4356,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    }
    if(!confirmed){
      const keys=Object.keys(x.raw.products);
-     if(employer&&keys.length===1&&x.raw.products[keys[0]]==='workflow technology')return '<span class="withWord">with </span>'+techButton(keys[0],techName(keys[0]));
+     if(employer&&keys.length===1&&x.raw.products[keys[0]]==='workflow technology')return '<span class="recProduct"><span class="withWord">with </span>'+techButton(keys[0],techName(keys[0]))+'</span> ';
      contextText=keys.map(key=>techButton(key,techName(key))).join(', ');
    }
    const contextLabel=contextText?'<span class="recProduct toolContext">'+(confirmed?'':'Related technology · ')+contextText+'</span> ':'';
@@ -4295,7 +4369,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
 
    const task=taskHeading(x.raw);
    const product=caseProduct(x);
-   const org='<button class="orgName" data-company="'+esc(x.org)+'" aria-label="View '+esc(x.co)+' profile"><span class="atSign">@&nbsp;</span>'+esc(x.co)+'</button>';
+   const org='<button class="orgName" data-company="'+esc(x.org)+'" aria-label="View '+esc(x.co)+' profile"><span class="atSign">at </span>'+esc(x.co)+'</button>';
    return '<article class="record combined" data-record="'+esc(x.id)+'">'+((scope||label)?'<div class="line tight">'+label+scope+'</div>':'')+
     '<div class="recHeading"><h3><span class="taskTitle">'+esc(task)+'</span> <span class="attribution">'+product+org+'</span></h3>'+bookmark(x.id)+'</div>'+
     '<p>'+esc(x.shortStory||x.story)+'</p>'+functionSources(x.raw)+functionOutcome(x.raw)+'</article>';
@@ -4303,22 +4377,17 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  function functionOutcome(c){
    const r=caseResults(c)[0];
    if(!r)return '';
-   if(c.id==='anew-schedule')return '<div class="resultBrief"><span>Across the entire hiring process</span><strong>90% of openings filled in under 30 days</strong></div>';
-   if(r.kind!=='workflow'&&c.id!=='bethany-sourcing'){
-     const preview=resultPreview(c);
-     if(preview)return preview;
-     const label=({simulation:'Simulation',cohorts:'Group comparison',preliminary:'Preliminary', 'different releases':'Release comparison'})[r.kind]||'Reported';
-     return '<div class="resultBrief"><span>'+label+' · '+H(r.metric)+'</span><div class="resultNote">'+H(r.context)+'</div></div>';
-   }
-   const [a,b]=r.labels||['Before','After'];
-   const stat=r.baseline?(r.labels?H(a)+' '+H(resultAmount(r.baseline))+' · '+H(b)+' '+H(resultAmount(r.result)):H(resultAmount(r.baseline))+' <span class="resultTo">to</span> '+H(resultAmount(r.result))):H(resultAmount(r.result));
-   return '<div class="resultBrief"><span>'+(c.id==='bethany-sourcing'?'Hiring process':'Wider rollout')+' · '+H(r.metric)+'</span><strong>'+stat+'</strong><div class="resultNote">'+H(r.context)+'</div></div>';
+   if(c.id==='anew-schedule')return renderResult(r,'Across the entire hiring process.');
+   return resultPreview(c)||renderResult(r,r.context);
  }
  function record(x){
    const scope=x.raw.stage==='pilot'?'<span class="meta">Pilot</span>':'';
    if(taskFirst())return functionRecord(x,scope);
-   return '<article class="record"><div class="cardTop"><div class="line tight">'+evidenceBadge(x.raw)+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
-    '<h3><button data-case="'+x.id+'">'+esc(x.title)+'</button></h3><p>'+esc(x.story)+'</p>'+resultPreview(x.raw)+'<div class="bottom spread"><small>'+esc(x.tools.slice(0,2).join(' · ')||'Tool unspecified')+(x.tools.length>2?' +'+(x.tools.length-2):'')+'</small><button data-case="'+x.id+'" aria-label="Evidence for '+esc(x.co+' '+x.title)+'">Evidence '+next+'</button></div></article>';
+   const tag=confirmedAI(x.raw)?'':evidenceBadge(x.raw);
+   return '<article class="record">'+((tag||scope)?'<div class="line tight">'+tag+scope+'</div>':'')+
+     '<div class="between caseHeading"><h3><button data-case="'+x.id+'">'+esc(taskHeading(x.raw))+'</button></h3>'+bookmark(x.id)+'</div>'+
+     caseByline(x.raw)+'<p>'+esc(x.shortStory||x.story)+'</p>'+resultPreview(x.raw)+
+     '<div class="bottom"><button data-case="'+x.id+'" aria-label="Evidence for '+esc(x.co+' '+x.title)+'">Evidence '+next+'</button></div></article>';
  }
  function draw(){
  const org=employerFor(S.q),hits=filtered(S),task=S.k?guides[S.k]:null,rest=S.k?filtered({...S,k:''}):hits,filters=[];
@@ -4457,11 +4526,7 @@ function click(b){
    el?.focus({preventScroll:true});el?.scrollIntoView({block:'nearest'});
  }
 }
-function related(c){
- const links=idx.get(c.id).fn.map(i=>'<button class="chip" data-related-function="'+functionSlug(F[i])+'">'+esc(F[i][1])+' →</button>');
- return links.length?'<h3>Explore related cases</h3><div class="links">'+links.join('')+'</div>':'';
-}
-return {mount,snapshot,click,query,related,
+return {mount,snapshot,click,query,
   primaryFunction(c){
     const f=F.find(f=>f[0]===c.functions[0]);
     return {name:f[1],slug:functionSlug(f)};
@@ -4608,9 +4673,8 @@ function method(){
   const groups=[
     ['Reading the evidence',[
       ['Where can I check a source or a date?',
-        '<p>Open a case and look below <strong>What the evidence covers</strong>. The source links take you to the original publishers. Employer accounts and vendor stories may highlight successes, so check who reported each result and which employees it covers.</p>'+
-        '<p><strong>Reviewed</strong> is when we checked the evidence. A launch or event date describes when something happened. Older examples may no longer be in use. A rollout figure tells you who had access. A usage figure tells you who actually used it.</p>'+
-        '<p>We’ve reviewed cases through '+when(reviewThrough)+'.</p>'],
+        '<p>Open the publisher link in a case to check the original date and details. For cases with results, the link appears beside the figures.</p>'+
+        '<p>Older examples may no longer be in use. A rollout figure tells you who had access. A usage figure tells you who actually used it.</p>'],
       ['Why can’t I find a company or tool?',
         '<p>Some employers share very little about internal HR work. A missing result means we haven’t verified a matching example. Try the parent company, a previous product name, or the underlying platform.</p>'+
         '<p>Use <button class="link" data-act="search">Search research</button> to search across topics or request an employer or technology.</p>'],
@@ -4639,8 +4703,8 @@ function method(){
     ['Using the tracker',[
       ['How do I save a case for later?',
         '<p>Select the bookmark beside a case, then open <button class="link" data-go="saved">Saved</button>. Select the bookmark again to remove it. Your list stays in this browser and may disappear if you clear site data or use private browsing.</p>'],
-      ['How can I suggest a correction or request coverage?',
-        '<p>Open the case and select <strong>Suggest a correction</strong>. Include a public source if you have one. For missing coverage, use <strong>Request an employer</strong> or <strong>Request a technology</strong>.</p>'+
+      ['How can I request coverage?',
+        '<p>Choose <strong>Request an employer</strong> or <strong>Request a technology</strong> to suggest an addition.</p>'+
         '<p><strong>Submissions are public on GitHub.</strong> Leave out personal and confidential information.</p><div class="links">'+requestButton('company')+requestButton('tech')+'</div>'],
       ['Why is the weekly brief older than some cases?',
         '<p>We add cases between briefs. A new brief appears when the evidence raises a different question or changes a finding. The archive shows the original publication date. We mark revised briefs with their update date.</p><button class="link" data-go="archive">Browse briefs →</button>']
@@ -4659,20 +4723,12 @@ function requestClient(release, location, send) {
   const live = release && location.origin === 'https://ai-labsonlabs.github.io' &&
     /^\/hr-ai-tracker-deploy\/(index\.html)?$/.test(location.pathname);
   const base = 'https://hr-tracker-proxy.hr-ai.workers.dev/';
-  const reasons = ['Incorrect employer', 'Incorrect task or AI attribution', 'Outdated or broken source', 'Other correction'];
   function field(text, limit, min=0){
     const value=String(text??'').trim();
     if(value.length<min || value.length>limit)throw Error('Enter between '+min+' and '+limit+' characters.');
     return value;
   }
-  function prepare(kind, values, item){
-    if(kind==='flag'){
-      if(!item || !reasons.includes(values.reason))throw Error('Choose a reason for the correction.');
-      const note=field(values.details,1200);
-      const context=[item.title, item.domain, item.sources[item.reviewSource??0], note].filter(Boolean).join('\n');
-      return ['flag',{signal_id:field(item.id,200,1),company_name:field(item.company,200,1),
-        reason:values.reason,details:field(context,2000)}];
-    }
+  function prepare(kind, values){
     if(kind!=='company' && kind!=='tech')throw Error('Unknown request type.');
     const name=field(values.name,200,2);
     if(/<[^>]+>|(https?:\/\/.+){2,}/i.test(name))throw Error('Enter a name without links or markup.');
@@ -4681,8 +4737,8 @@ function requestClient(release, location, send) {
     return kind==='company'?['company-request',{name,website_or_ticker:site,page_query:''}]:
       ['tech-request',{name,website:site,vendor:field(values.vendor,200),page_query:''}];
   }
-  async function submit(kind, values, item){
-    const [path,payload]=prepare(kind, values, item);
+  async function submit(kind, values){
+    const [path,payload]=prepare(kind, values);
     if(!live)return 'Preview complete. Nothing was sent.';
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
     try{
@@ -4697,7 +4753,7 @@ function requestClient(release, location, send) {
       return 'Received for review. Reference #'+receipt.issue_number+'.';
     }finally{clearTimeout(timer)}
   }
-  return {live,reasons,submit};
+  return {live,submit};
 }
 
 const requests=requestClient(true,location,(url,options)=>fetch(url,options));
@@ -4733,22 +4789,20 @@ function requestButton(kind){
   return '<button type="button" class="link" data-request="'+kind+'">'+
     (kind==='tech'?'Request a technology':'Request an employer')+'</button>';
 }
-function requestPanel(kind,id){
-  const item=kind==='flag'?byId(id):null;
-  if(kind==='flag'&&!item)return;
+function requestPanel(kind){
+  if(kind!=='company'&&kind!=='tech')return;
   const query=modal.open?getval('allq'):getval('q');
   const company=kind==='company';
-  const name=kind==='flag'?'Suggest a correction':company?'Request an employer':'Request a technology';
+  const name=company?'Request an employer':'Request a technology';
   const input=(label,key,required=false)=>'<label>'+label+'<input type="text" name="'+key+'" maxlength="200" '+(required?'required minlength="2"':'')+'></label>';
-  const fields=item?'<p>'+H(displayName(item.company))+' · '+H(item.title)+'</p><label>Reason<select required name="reason"><option value="">Choose a reason</option>'+
-      requests.reasons.map(t=>'<option>'+H(t)+'</option>').join('')+'</select></label><label>Details or public source (optional)<textarea name="details" rows="4" maxlength="1200"></textarea></label>':
+  const fields=
     input(company?'Employer name':'Product or platform name','name',true)+(company?'':input('Vendor (optional)','vendor'))+
     input(company?'Website or ticker (optional)':'Website (optional)','site');
-  openPanel(name,'<form class="requestForm" id="requestForm" data-kind="'+kind+'" data-item="'+H(id||'')+'">'+fields+
+  openPanel(name,'<form class="requestForm" id="requestForm" data-kind="'+kind+'">'+fields+
     '<p class="meta">'+(requests.live?'Submissions create a public GitHub issue.':'Preview only. This form will not send anything.')+
     ' Leave out personal or confidential information.</p><button type="submit" class="primary">'+
-    (requests.live?(item?'Send correction':'Send request'):'Test form')+'</button><p role="status" aria-live="polite"></p></form>');
-  if(!item)$('#requestForm').elements.namedItem('name').value=query.trim().slice(0,200);
+    (requests.live?'Send request':'Test form')+'</button><p role="status" aria-live="polite"></p></form>');
+  $('#requestForm').elements.namedItem('name').value=query.trim().slice(0,200);
   $('#requestForm').querySelector('input,select').focus();
 }
 document.addEventListener('submit',async e=>{
@@ -4761,7 +4815,7 @@ document.addEventListener('submit',async e=>{
   button.disabled=true;
   status.textContent=requests.live?'Sending…':'Checking…';
   try{
-    const receipt=await requests.submit(form.dataset.kind,values,byId(form.dataset.item));
+    const receipt=await requests.submit(form.dataset.kind,values);
     if(!form.isConnected)return;
     form.innerHTML='<p role="status" tabindex="-1"></p><button type="button" class="soft" data-act="close">Done</button>';
     form.firstChild.textContent=receipt;
@@ -4774,9 +4828,8 @@ document.addEventListener('submit',async e=>{
 });
 function casePanel(c){
   const briefs=linkedBriefs([c]);
-  openPanel('Evidence record','<div class="between caseHeader"><div><button data-company="'+H(c.company)+'" class="link">'+H(displayName(c.company))+'</button>'+
-    '<span class="meta">'+H(c.industry)+'</span></div>'+bookmark(c.id)+'</div>'+
-    (c.stage==='pilot'?'<p class="meta ten">Rollout scope · Pilot</p>':'')+evidence(c,'panel')+(page==='cases'||page==='profile'?adoption.related(c):'')+(briefs.length?'<h3>In the weekly brief</h3>'+issueList(null,briefs):''));
+  openPanel(employerTask(c),'<div class="between caseHeader">'+caseByline(c)+bookmark(c.id)+'</div>'+
+    evidence(c,'panel')+(briefs.length?'<h3>In the weekly brief</h3>'+issueList(null,briefs):''));
 }
 
 function company(n){route('profile','employer='+encodeURIComponent(n))}
@@ -4788,7 +4841,7 @@ function evidenceSummary(rows){
   return '<div class="proofStrip">'+profileGroups(rows).map(([,label,a])=>'<span>'+label+' · '+a.length+'</span>').join('')+'</div>';
 }
 // Each case appears once per employer. The first recorded function determines
-// placement. All of its function links remain available in the case dialog.
+// placement within the employer profile.
 function employerGroups(items){
   const buckets=new Map(),uses=new Map();
   for(const c of items){
@@ -4861,22 +4914,14 @@ const employerCopy={
 function employerResult(c){
   const items=caseResults(c);
   if(!items.length)return '';
-  const example={
-    'anew-screen':['For one opening','10 candidates prioritized for review','The recruiter previously worked through 50 screens.'],
-    'anew-schedule':['Across the entire hiring process','90% of openings filled in under 30 days','The team fills about 100 positions a month.']
-  }[c.id];
-  if(example)return '<div class="resultBrief"><span>'+H(example[0])+'</span><strong>'+H(example[1])+'</strong><span>'+H(example[2])+'</span></div>';
+  if(items.length===1&&c.id==='anew-screen')return renderResult(items[0],'The recruiter previously worked through 50 screens.',true);
+  if(items.length===1&&c.id==='anew-schedule')return renderResult(items[0],'Across the entire hiring process, the team fills about 100 positions a month.');
   if(items.length===1)return '<div class="emResult">'+adoption.outcome(c)+'</div>';
-  const study=c.id==='ms-family-leave';
+  const study=c.id==='ms-family-leave'&&items.length===2;
   const caption=study?'Microsoft’s survey of 72 people compared the agent with the previous HR tool across requests including parental leave.':'';
-  const kinds={estimate:'Estimate',trial:'Trial',survey:'Survey',example:'Example',workflow:'Wider rollout',median:'Median',simulation:'Simulation',cohorts:'Group comparison',preliminary:'Preliminary','different releases':'Release comparison'};
   const blocks=items.map(r=>{
-    const kind=study?'':kinds[r.kind]||'';
-    const label=(kind?kind+' · ':'')+r.metric;
-    const [before,after]=r.labels||[];
-    const value=r.baseline?(r.labels?H(before)+' '+H(resultAmount(r.baseline))+' · '+H(after)+' ':H(resultAmount(r.baseline))+' <span class="resultTo">to</span> '):'';
-    const note=study?'':r.kind==='workflow'||r.kind==='example'||r.kind==='estimate'||r.kind==='trial'||r.kind==='survey'||r.labels?r.context:[r.population,r.period].filter(Boolean).join(' · ');
-    return '<div class="resultBrief"><span>'+H(label)+'</span><strong>'+value+H(resultAmount(r.result))+'</strong>'+(note?'<div class="resultNote">'+H(note)+'</div>':'')+'</div>';
+    const note=study?'':(['workflow','example','estimate','trial','survey'].includes(r.kind)||r.labels)?r.context:[r.population,r.period].filter(Boolean).join(' · ');
+    return renderResult(r,note,study);
   }).join('');
   return '<div class="emResult emMulti">'+(caption?'<div class="emResultCaption">'+H(caption)+'</div>':'')+'<div class="emResultGrid">'+blocks+'</div></div>';
 }
@@ -4895,14 +4940,12 @@ function employerCard(c,urls,common,ordinal){
 }
 function employerPane(items,common){
   const {blocks,uses,numbered,coverage,order}=employerGroups(items);
-  const corrections=order.map(c=>'<button class="'+(order.length===1?'caseCorrection':'link')+'" data-request="flag" data-item="'+H(c.id)+'">'+(order.length===1?'Suggest a correction':H(employerTask(c))+(c.unit?' · '+H(c.unit):''))+'</button>').join('');
-  const flag=order.length===1?corrections:'<details><summary class="caseCorrection">Suggest a correction</summary>'+corrections+'</details>';
-  const content=blocks.map(({name,slug,rows,shared},i)=>{
+  const content=blocks.map(({name,slug,rows,shared})=>{
     const links=employerLinks(shared,url=>coverage.get(url));
     const heading=common?'':'<h2 class="emFunction"><button data-related-function="'+H(slug)+'">'+H(name)+'</button></h2>';
     return '<div class="emBlock" data-em-function="'+H(slug)+'">'+heading+
       '<div class="emGrid">'+rows.map(c=>employerCard(c,c.sources.filter(u=>uses.get(u).length===1),common,numbered.has(c)?order.indexOf(c)+1:0)).join('')+'</div>'+
-      (links||i===blocks.length-1?'<div class="emFoot">'+links+(i===blocks.length-1?flag:'')+'</div>':'')+'</div>';
+      (links?'<div class="emFoot">'+links+'</div>':'')+'</div>';
   }).join('');
   return content;
 }
@@ -4967,7 +5010,7 @@ function go(p,query='',domain='',returnToList=false){
   if(p==='updates')updateIssue=lastReview(issue);
   const employer=resolveEmployer(params.get('employer'));
   const reading=['brief','archive','updates'].includes(p),profile=p==='profile';
-  if(modal.open)modal.close();page=p==='live'?'cases':p;limit=18;quick=leadFocus.key;frontLimit=5;$('nav').innerHTML=Object.entries(nav).map(([k,v])=>'<button data-go="'+k+'" '+((page===k||(profile&&k==='companies')||(reading&&k==='home')||(['tasks','industries'].includes(page)&&k==='compare'))?'class="on" aria-current="page"':'')+'>'+v+'</button>').join('');
+  if(modal.open)modal.close();page=p==='live'?'cases':p;limit=18;quick=leadFocus.key;frontLimit=5;$('nav').innerHTML=Object.entries(nav).filter(([k])=>k!=='home').map(([k,v])=>'<button data-go="'+k+'" '+((page===k||(profile&&k==='companies')||(['tasks','industries'].includes(page)&&k==='compare'))?'class="on" aria-current="page"':'')+'>'+v+'</button>').join('');
 main.innerHTML=page==='cases'?'<div id="adoption"></div><div class="srOnly" id="adoptionStatus" role="status"></div>':profile?profilePage(employer):page==='brief'?briefPage(issue):page==='archive'?pageIntro('Research archive','Weekly briefs','Each issue follows a question through employer examples and the original sources. Dates refer to publication on this site.')+'<section class="archiveList">'+issueList()+'</section>':page==='home'?home():page==='tasks'?taskCompare(query):page==='compare'?compare():page==='industries'?industries():page==='method'?method():page==='tech'?landscape.pageHTML(query):browse();
 if(page==='tasks'&&$('#taskBrowser'))taskBrowser.mount();
 if(page==='updates'){
@@ -5093,7 +5136,7 @@ if(x.clearProfile!==undefined){
   pane.querySelector('summary').focus();
   return;
 }
-if(x.cap)capabilityCatalog.open(x.cap,x.area);else if(x.lx)landscape.click(b);else if(x.request)requestPanel(x.request,x.item);
+if(x.cap)capabilityCatalog.open(x.cap,x.area);else if(x.lx)landscape.click(b);else if(x.request)requestPanel(x.request);
 else if(x.flow!==undefined){
   document.querySelectorAll('[data-flow]').forEach(t=>t.setAttribute('aria-pressed',t===b));
   document.querySelectorAll('#flowBody .flowPanel').forEach((panel,i)=>panel.toggleAttribute('inert',i!==Number(x.flow)));
