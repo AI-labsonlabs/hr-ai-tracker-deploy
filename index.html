@@ -804,7 +804,15 @@ button.lxRow>span:nth-child(3){color:#056650}
  .reportedResults .resultPair dd,.reportedResults .resultSingle{font-size:1.125rem}
 }
 
-/* Recruiting task picker */
+/* Function task picker */
+#adoption .withinFunction{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.87rem;font-weight:600;margin-top:.7rem}
+#adoption .withinFunction select{font-size:1rem;font-weight:400;max-width:100%;width:auto}
+#adoption .functionSwitch h1{min-width:0;line-height:1.13;text-wrap:balance}
+#adoption .rankedTasks button{min-width:0;overflow-wrap:anywhere}
+#adoption .taskFilters>div{min-width:0}
+#adoption .taskFilters:has(.rankedTasks:empty){row-gap:0}
+@media(max-width:1000px){#adoption .taskFilters:has(.rankedTasks:empty){row-gap:.65rem}}
+
 #adoption .taskIntroRow{margin:0 0 1.2rem}
 #adoption .taskIntroRow .crumb{margin-bottom:.55rem}
 #adoption .functionSwitch{position:relative;display:inline-flex;align-items:center;max-width:100%;gap:.65rem;border-radius:6px}
@@ -884,13 +892,13 @@ button.lxRow>span:nth-child(3){color:#056650}
 #adoption .combined .resultNote{font-size:.86rem;line-height:1.45;margin-top:.3rem;color:#54556e}
 .recSources{margin-top:auto;border-top:1px solid #e9e7f4;display:flex;gap:.24rem .94rem;align-items:baseline;padding-top:.6rem;flex-wrap:wrap;font-size:.85rem;line-height:1.45;color:#606078}
 .recSources>a.cite,#adoption .combined .recSources>a.cite{font-size:.88rem;display:inline-block;font-weight:600;max-width:100%;overflow-wrap:anywhere;margin:0;padding:.13rem 0;color:var(--purple)}
-.recSources>a.cite:after{content:none}.recSources>a.cite svg{margin-left:.25em;vertical-align:-.08em}.recSources>a.cite{text-decoration:none} #adoption .record.combined p{text-wrap:pretty} #adoption .combined .resultBrief strong{text-wrap:balance}
+.recSources>a.cite:after{content:none}.recSources>a.cite svg{margin-left:.28em;vertical-align:-.19em}.recSources>a.cite{text-decoration:none} #adoption .record.combined p{text-wrap:pretty} #adoption .combined .resultBrief strong{text-wrap:balance}
 .recSources>a.cite:hover{text-decoration:underline}
-.recToolPanel .caseList h3.space{font-size:.97rem;margin:.95rem 0 0;color:var(--muted)}
-.recToolPanel .relatedRecruiting h4{font-size:1rem;line-height:1.35;margin:.25rem 0}
-.recToolPanel .relatedRecruiting .recSources{border:0;padding-top:.25rem}
-.recToolPanel .relatedRecruiting .resultBrief{margin:.65rem 0}
-.recToolPanel{overflow-wrap:anywhere}
+.functionToolPanel .caseList h3.space{font-size:.97rem;margin:.95rem 0 0;color:var(--muted)}
+.functionToolPanel .relatedCase h4{font-size:1rem;line-height:1.35;margin:.25rem 0}
+.functionToolPanel .relatedCase .recSources{border:0;padding-top:.25rem}
+.functionToolPanel .relatedCase .resultBrief{margin:.65rem 0}
+.functionToolPanel{overflow-wrap:anywhere}
 @media(max-width:740px){#adoption .combined h3 .taskTitle{font-size:1.125rem}.recSources>a.cite,#adoption .combined .recSources>a.cite{padding:.3rem 0}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
@@ -1198,18 +1206,18 @@ function filterExamples(){
   if(task)for(const opt of task.options)opt.defaultSelected=opt.value===task.value;
   $('#shownExamples').textContent=numberOf(shown,'employer')+' · '+numberOf(count,'case');
 }
-function recruitingSources(c){
+function functionSources(c){
  const names=c.sources.map(u=>new URL(u).hostname.replace(/^www[.]/,''));
  return '<div class="recSources"><span>'+(names.length>1?'Sources':'Source')+'</span>'+c.sources.map((u,i)=>{
    const host=names[i],suffix=names.filter(h=>h===host).length>1?' '+names.slice(0,i+1).filter(h=>h===host).length:'';
-   return '<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer" class="cite" aria-label="'+H(host+suffix+' for '+displayName(c.company)+' · '+c.title+' (opens in a new tab)')+'">'+H(host+suffix)+'<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>';
+   return '<a href="'+H(u)+'" target="_blank" rel="noopener noreferrer" class="cite" aria-label="'+H(host+suffix+' for '+displayName(c.company)+' · '+c.title+' (opens in a new tab)')+'">'+H(host+suffix)+'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>';
  }).join('')+'</div>';
 }
-function tech(key,industry='',mode='all',fn=''){
-  const related=mode==='recruiting';
+function tech(key,industry='',mode='all',fn='',collection=''){
+  const related=mode==='function-cases';
   const k=directory.group(key), t=directory.get(k,industry,related?'product':mode,fn);
   if(related){
-    t.rows=t.rows.filter(c=>c.aiProduct===key);
+    t.rows=t.rows.filter(c=>c.aiProduct===key&&(!collection||adoption.includesCase(collection,c.id)));
     t.employers=t.employers.filter(n=>t.rows.some(c=>c.company===n));
   }
   if(Object.hasOwn(directory.items,k))countUsage('Tool:'+k);
@@ -1218,7 +1226,7 @@ function tech(key,industry='',mode='all',fn=''){
     const rows=t.rows.filter(c=>c.company===n);
     return '<section class="companyGroup" data-employer="'+H(n)+'"><div class="between"><button class="title" data-company="'+H(n)+'">'+H(displayName(n))+'</button><span class="meta">'+H(rows[0].industry)+'</span></div>'+
       rows.map(c=>{
-        if(related)return '<div class="example relatedRecruiting" data-example="'+H(c.id)+'" data-task="'+H(c.task)+'"><h4>'+H(c.title)+'</h4>'+(c.stage==='pilot'?'<span class="meta">Pilot</span>':'')+'<p>'+H(c.story)+'</p>'+resultPreview(c)+recruitingSources(c)+'</div>';
+        if(related)return '<div class="example relatedCase" data-example="'+H(c.id)+'" data-task="'+H(c.task)+'"><h4>'+H(c.title)+'</h4>'+(c.stage==='pilot'?'<span class="meta">Pilot</span>':'')+'<p>'+H(c.story)+'</p>'+resultPreview(c)+functionSources(c)+'</div>';
         const roles=Object.entries(c.products).filter(([id])=>t.members.includes(id)).map(([id,role])=>
           t.overview && id===k ? T[id].name+' · module unspecified' : techName(id)+' · '+role);
         const credit=directory.active(c)?'<p class="credit">'+(c.aiProduct?'AI tool identified · '+H(techName(c.aiProduct)):'The source does not establish which listed tool supplied the AI.')+'</p>':'';
@@ -1234,7 +1242,7 @@ function tech(key,industry='',mode='all',fn=''){
   const evidence=t.employers.length?'<div class="caseList">'+controls+'<h3 class="space"><span id="shownExamples" aria-live="polite">'+numberOf(t.employers.length,'employer')+' · '+numberOf(t.rows.length,'case')+'</span>'+(industry?' in '+H(industry):'')+'</h3>'+list+'</div>':
       '<div class="legend">'+(mode!=='all'?'No reviewed case meets this criterion. That leaves adoption unknown.':fn?'No employer example verified for this function and selection.':industry?'We have no verified example for this industry.':'We haven’t verified an employer using this specific technology yet. That leaves its adoption unknown.')+'</div>';
   if(related){
-    openPanel('Technology directory','<div class="recToolPanel"><h2>'+H(techName(key))+'</h2>'+
+    openPanel('Technology directory','<div class="functionToolPanel"><h2>'+H(techName(key))+'</h2>'+
       '<p class="intro">'+H(T[key]?.description||t.description)+'</p><button class="link ten" data-tech="'+H(key)+'">Full technology profile →</button>'+
       evidence+'</div>');
     return;
@@ -2522,7 +2530,773 @@ const adoption=(()=>{
    if(!byGuide.has(id))byGuide.set(id,[]);
    byGuide.get(id).push(key);
  }
- const recruitingCopy={
+ const functionCopy={
+"walmart-benefits": "In a 2024 account, benefits staff used a generative AI tool to look up answers in a 300-page guide. Staff used those answers to respond to employees.",
+ "danaher-benefits": "Employees get personalized guidance when comparing options in MyDanaherBenefits. Alight Worklife provides the underlying platform.",
+ "precisely-enrollment": "During US open enrollment, employees could compare medical plans in their benefits portal and get personalized guidance without sharing family circumstances with HR.",
+ "dayforce-pay": "The compensation team reviews pay decisions flagged for possible disparities during promotion and annual review cycles.",
+ "signify-equity": "Compensation specialists use AI to summarize and analyze data for pay equity studies.",
+ "vericast-job-matches": "The compensation team matches positions to market pay data. It brought job descriptions and pay information together as acquisitions and divestitures changed the workforce.",
+ "dfs-contractors": "When project funding changes, the chief of staff asks how to adjust contractor invoices and payments. The team makes the changes.",
+ "rappi-couriers": "In 2020, the company described using biometric checks to verify returning couriers before assigning deliveries in Mexico, Colombia, Brazil, and Peru.",
+ "danone-changes": "A manager starts a promotion or new assignment. The agent fills in the form, checks the employee’s details, and verifies that the change fits the reporting structure before the manager submits it.",
+ "tril-records": "Employees ask Genie in Teams to change their personal details. The assistant connects the conversation to employee records in Oracle Fusion HCM.",
+ "superside-audit": "Python checks employee records against set rules. An AI model reviews ambiguous records, and the People team checks flagged items and records accepted exceptions.",
+ "abinbev-comments": "The company tested AI to analyze employees’ written responses to engagement surveys.",
+ "motorola-engagement": "In 2024, the HR team used AI to look for patterns in employee engagement.",
+ "synchrony-comments": "The talent team organized tens of thousands of Great Place To Work responses by theme. Staff checked the themes, selected priorities, and decided how to respond.",
+ "cookunity-intake": "Kitchen and fulfillment staff can report concerns from their phones and choose to remain anonymous. Follow-up questions adapt to what the employee writes.",
+ "realreal-investigations": "A specialist gets suggestions for next steps, summarizes key details, and drafts investigation reports. She also prepares replies to employees.",
+ "waymo-er": "Staff get guidance and recommended practices in the same system where they manage employee relations cases.",
+ "dcm-tickets": "Keywords help direct each ticket to the right team. HR specialists also see suggested replies based on earlier tickets.",
+ "bayer-case-summary": "Employees request help through AskHR. Specialists can review a summary of case histories and chat conversations in their HR service system.",
+ "ug-routing": "The agent checks which brand an employee selected on a request. If the request went to the wrong team, the agent reroutes it.",
+ "state-farm-ask-hr": "Employees ask an internal assistant called Ask HR about company policies and benefits.",
+ "ibm-askhr": "Employees can ask routine questions and request a completed employment verification letter. Managers can start transfers that the assistant sends to SAP SuccessFactors.",
+ "databricks-tutor": "AI tutors answer questions during training for employees, customers, and partners.",
+ "baker-training": "Content managers follow a guided sequence of onboarding activities and self-paced training.",
+ "tsmc-bonnie-help": "New employees can ask HR questions at any hour. The chatbot can tailor guidance to their responses on the WeCare onboarding survey.",
+ "great-wolf-forms": "Candidates exchange text messages with an assistant called Emma and can submit onboarding forms in the same conversation.",
+ "adt-orientation": "New hires ask a conversational assistant for information as they work through onboarding in Oracle Cloud HCM.",
+ "cardinal-pay-errors": "The payroll team reviews entries the agent flags as unusual. The head of global HR services says those entries are easier to spot.",
+ "clubmed-payroll": "Starting in 2017, the payroll team in France checked monthly declarations prepared in ADP GSI. Staff reviewed alerts and corrected errors before filing with the French authorities.",
+ "ug-pay": "Payroll agents retrieve records from another board and draft an explanation using the rules for the employee’s division. The People Experience team handles complex questions.",
+ "shd-variances": "A salary adjustment midway through a pay period can trigger an alert. The HR and payroll manager can review a suggested correction.",
+ "sofi-analytics": "The learning team automates reports on training activity and can ask questions about the data in plain language.",
+ "abbvie-vee": "The people analytics team tests the assistant against an internal language model. In one exercise, it uses workforce data to draft a retention plan for a leader who wants to reduce turnover.",
+ "medtronic-risk": "The team trained models to estimate which senior managers and executives might leave within a year. In 2023, it reported sharing thousands of ratings with 20 HR and talent specialists.",
+ "accenture-summary": "Employees’ performance information comes together in a summary for review. The team placed it alongside Feedback Coach in Workday.",
+ "nyl-reflection": "Employees look back at their goals and record what they learned with help from a GPT built by the talent management team.",
+ "experian-prep": "Employees can prepare for performance discussions and align their goals with company priorities.",
+ "amgen-projects": "Employees could find short-term projects where they could practice specific skills. The company expanded access after testing the marketplace with three teams.",
+ "merck-inferred-skills": "The system infers skills from employee records. HR can use those skills to find people for new opportunities.",
+ "unilever-flex": "Employees saw project suggestions based on their profiles and career interests. They could spend part of their workweek on a project outside their usual team.",
+ "hca-scheduling": "The system forecasts staffing needs and helps plan nursing shifts. In November 2026, the company reported using it at more than 125 hospitals.",
+ "key-forecast": "Forecasts help the bank anticipate staffing needs across its contact centers.",
+ "hrpath-time-off": "Employees ask for time off in their own words through an assistant in SAP SuccessFactors Employee Central.",
+ "airbus-redeploy": "HR matches employees’ skills and mobility preferences with open jobs. When teams need to redeploy staff, HR can find roles outside each person’s usual area.",
+ "medtronic-redeployment": "During a pandemic-era restructuring, the team matched employees whose roles had disappeared with new openings. HR reported retaining more displaced employees than in previous years.",
+ "trusco-transfers": "An optimization model proposes transfers. HR uses a chat assistant to check factors such as length of service before making the decisions.",
+ "shibuya-placements": "Employee evaluations and preferences inform suggested placements. HR considers the suggestions during staff rotations.",
+ "tmb-matches": "A matching engine combines vacancies, employee preferences, and more than 60 policy checks. HR can simulate moves, override recommendations, and seek committee approval.",
+ "providence-transfers": "An assistant called RITA coordinates hiring approvals and internal transfers across Oracle Fusion Cloud HCM, Oracle Recruiting, and other systems.",
+ "info-transfers": "Staff get a plain-language summary and can track the progress of a transfer, position change, or change of manager.",
+ "phmx-exit": "When an employee leaves, an assistant starts a WhatsApp conversation. HR compares 20 categories of reasons for leaving across stores, areas, and regions to prioritize changes to training and shift handoffs.",
+ "ltm-offboard": "Departing employees ask an assistant built in Microsoft Copilot Studio how to complete exit steps and access alumni services.",
+ "grid-mentor": "In a pilot, apprentices ask a virtual substation engineer questions that draw on experienced colleagues’ practical knowledge.",
+ "aflac-recommend": "Insurance agents receive training suggestions through the company’s learning service.",
+ "cnh-coach": "The company introduced AI coaching and role-play in 2025 so employees could practice conversations.",
+ "spectrum-manager-agent": "The HR technology team built an agent that brings together an employee’s history and suggests agenda items and follow-up topics for managers.",
+ "spectrum-integrations": "Before changing how HR data moves between systems, a specialist can ask an agent where to find a log or which integrations contain a particular field.",
+ "spectrum-address": "HR agents handle home address changes and validate them in Oracle HCM.",
+ "bdo-requests": "Employees can ask BeTIC 2.0 about payroll and submit updates. Approval steps are linked to the request.",
+ "adi-self": "Employees used a writing assistant in Workday to reflect on their contributions and set goals during the annual review cycle.",
+ "dena-mentor": "A mentoring assistant compares Google Meet notes with internal examples of good practice and suggests what mentors of new graduates could try next.",
+ "zillow-help": "Support agents draw on documentation and workforce data to answer employee questions in Slack.",
+ "bentley-roleplay": "Employees practice conversations and receive feedback in a pilot covering leadership development and performance review courses.",
+ "quantbot-tenure": "An administrative assistant requests a list of employees sorted by years of service and reports saving time preparing the list.",
+ "toride-alerts": "In October 2026, two consultation rooms began using speech recognition and tone analysis to alert a manager in another room. Staff can also request help directly.",
+ "miami-coach": "Employees can ask an AI coach for learning advice and resources to develop skills and explore career paths.",
+ "cbts-profiles": "The global HR technology and compliance lead describes replacing a series of manual steps when updating employee profiles.",
+ "ms-metadata": "AI agents read learning materials and generate consistent descriptions and labels.",
+ "tr-career-matches": "Employees see career opportunities that could help them find their next role.",
+ "bofa-forms": "In 2023, the bank expanded the assistant beyond technical support. Employees can ask where to find tax and payroll forms or check their health benefits.",
+ "cigna-skill-gaps": "Employees can compare their skills with those of a role they want. The system identifies gaps and suggests ways to build the missing skills.",
+ "dcm-pay": "When an employee asks for a payslip, the assistant identifies the requester and retrieves the document from the payroll provider.",
+ "veriserve-goals": "The assistant checks draft objectives against department priorities and the employee’s grade. It flags goals that need revision and suggests feedback managers could give.",
+ "cabo-hours": "Managers set a labor target as a percentage of sales. Forecasts use past business, weather, and nearby events to estimate sales. Managers can change the target and see how many hours fit.",
+ "nota-meals": "The assistant identified blank responses on a meal benefit list and drafted a Slack reminder. A staff member approved the wording and recipients before it went out.",
+ "mahindra-claims": "Employees in the field can ask MyPal to check their medical reimbursement status and access their insurance card.",
+ "ltm-case-notes": "HR agents draft notes on employee incidents and how the team resolves each case.",
+ "ibm-structure": "Managers can update their organizational structure in SAP SuccessFactors through the assistant.",
+ "hardrock-tax": "Payroll staff ask an agent called Wally how an employee transfer could affect taxes.",
+ "ibm-promotion": "Managers can start the quarterly promotion process through the assistant, which runs on IBM watsonx Orchestrate.",
+ "conagra-research": "Conagra’s HR team tested the tool to compare learning practices and plan training.",
+ "cummins-assess": "At the Ladson facility, instructors use the assistant to turn equipment manuals and internal procedures into assessments and troubleshooting checklists for apprentices.",
+ "delta-coach": "Managers use the assistant to prepare feedback and revisit goals throughout the year.",
+ "hsbc-skills": "HSBC uses the tool to suggest skills based on the work employees do.",
+ "mckesson-help": "Employees ask the assistant about available leave and the policies that apply to them.",
+ "mb-content": "Mercedes-Benz uses the tool to create and translate training material for retail staff.",
+ "phillips-delivery": "The tool adjusts when employees receive internal messages at Phillips 66.",
+ "sbd-training": "As experienced employees retire, Stanley Black & Decker uses the tool to turn demonstrations of welding and folding into video lessons for new hires at its Sedalia plant.",
+ "mondelez-hr-search": "Employees use AI Search in the system to look up HR information. HRSD supports the underlying service.",
+ "best-buy-ca-skills": "Best Buy Canada uses the system to suggest skills based on employees’ jobs. The team uses the profiles to find people for internal openings.",
+ "delta-growth": "Delta Air Lines employees can use their skills profiles in the system to explore learning options for future roles. AI recommends some of those options.",
+ "spectrum-goals": "Spectrum employees and managers use AI Assist in the system to write and refine performance goals and connect them to team priorities.",
+ "cvs-support": "CVS Health gives corporate employees one place in Microsoft Teams to ask for help across departments. The system handles requests, including questions for HR.",
+ "giant-eagle-careers": "Giant Eagle employees use the tool to explore roles, including lateral moves. The system compares an employee’s skills with a target job and suggests learning to help close gaps.",
+ "inry-leave": "INRY employees use the system to check their available time off and submit leave requests through a conversational interface.",
+ "nissan-voice": "Nissan Global People Services uses the tool with ServiceNow. Transcripts and sentiment analysis help the team spot recurring problems in calls and decide what to cover in training.",
+ "hardrock-payroll": "Seminole Hard Rock Support Services uses the assistant, nicknamed Wally, to analyze pay statements, retroactive pay changes, and configuration issues.",
+ "lyft-benefits": "Lyft’s benefits director describes using the system to surface benefits that are relevant to individual employees. Workday identifies the product as an AI solution.",
+ "aeg-handbook": "AEG Vision’s director of people systems describes how new employees can ask the assistant questions and receive answers from the company handbook.",
+ "bcu-assistant": "BCU tested the assistant with hundreds of questions before introducing it to employees. Staff now use the assistant for routine HR questions.",
+ "andritz-feedback": "ANDRITZ gathered feedback in Viva Glint. HR and business leaders used the assistant to group employee comments into themes and adapt communications and inclusion plans to local needs.",
+ "phillips-themes": "In a 2024 private preview, Phillips 66 reran a survey of over 14,000 comments through the assistant. It reproduced six themes the team had found manually and suggested a seventh. Staff checked the original responses before sharing it with leaders.",
+ "lazyboy-comments": "La-Z-Boy uses the system to summarize engagement survey comments. Leaders use the summaries to decide which employee concerns to address.",
+ "genesys-goals": "The tool compared the skills in Genesys job profiles with the external market. After leaders validated the approach, Genesys combined three shared skills with two specific to each job. Employees received an editable goal in Workday to discuss with a manager.",
+ "genesys-profile": "The assistant infers skills from employees’ work. At Genesys, employees choose which suggestions to validate and add to their Workday career profiles.",
+ "synopsys-questions": "Synopsys introduced the assistant so HR business partners could ask questions about workforce data directly. It made the assistant available to the full HR business partner group.",
+ "intermountain-help": "Intermountain Health turned on the assistant so caregivers could get answers and resolve routine requests directly.",
+ "natwest-leave": "NatWest added generative AI to the tool for questions about adoption, partner, and shared parental leave. The chatbot points employees to relevant policy documents and brings in a colleague when it cannot answer.",
+ "telekom-projects": "Deutsche Telekom project managers use the tool to find people with both the skills and the availability to join a project. The search extends beyond a manager’s local team.",
+ "ingredion-translation": "Ingredion employees choose a language for company communications. The tool translates posts for mobile, Teams, and SharePoint. Readers can switch languages on individual posts.",
+ "prudential-coaching": "Prudential Financial moved from a six-month pilot to broader access to the assistant in Teams. Employees use the coach to prepare for year-end reviews and rehearse difficult conversations using the company’s own performance framework. In October 2026, HR leaders reported roughly 98,000 conversations.",
+ "meta-review": "A Meta product director described asking the assistant to search his work documents and summarize the year’s accomplishments and feedback for his performance review.",
+ "redhat-skills": "The tool infers skills from work data. Red Hat employees decide which suggestions to accept on their profiles, including skills that a broad job title might hide.",
+ "cigna-openings": "The tool uses an employee’s skills, experience, and goals to recommend roles inside Cigna. Employees can explore openings beyond the ones they already know to search for.",
+ "intuit-roleplay": "Salespeople and managers at Intuit rehearse customer conversations with the tool. Each person receives feedback on their own practice session.",
+ "sos-localize": "International SOS uses the tool to translate training and produce voiceovers in ten languages. Colleagues in different locations can review and correct the material together.",
+ "swire-safety": "At a Hong Kong facility, the tool analyzes video for risks such as vehicles passing close to pedestrians. The safety team uses those patterns to focus briefings and inspections.",
+ "omaha-descriptions": "A compensation partner at Omaha Steaks describes using the tool to analyze large groups of job descriptions that staff previously had to sort manually.",
+ "unum-job-suggestions": "In a 2023 interview, Unum’s HR systems director described how the system uses machine learning to suggest jobs that fit an employee’s skills. Workday Skills Cloud supplies the underlying skills data.",
+ "hrpath-brazil-forms": "HR Path Brazil says employees ask the assistant for policies and forms in SuccessFactors.",
+ "guardian-coach": "Guardian Life employees used the tool to work through difficult conversations. Guardian later extended coaching access to more employees, including frontline leaders.",
+ "zendesk-replies": "When a request reaches a specialist, the assistant summarizes the ticket, finds similar cases, and helps the specialist write a response.",
+ "netsuite-practice": "Oracle NetSuite representatives practiced with the tool and submitted two role-play recordings for review by both a manager and the AI evaluator.",
+ "zoom-certify": "Zoom used the tool to coach its sales team as representatives practiced how to explain the company’s offering before certification.",
+ "gohealth-practice": "Benefits consultants practice conversations with an AI partner. GoHealth added these exercises to new hire training and continuing education after a 2022 pilot.",
+ "cardinal-pay-test": "Cardinal Health tested the assistant in a sandbox for routine HR questions. The team focused on pay and time, which accounted for about four in five first-line cases.",
+ "miami-workday-help": "In November 2026 the University of Miami told employees they could ask the assistant a question in everyday language. It can show information or point to a form, document, or task.",
+ "elastic-benefits": "Elastic built an internal assistant on Elastic Cloud. An Elastic employee used the assistant to find the steps for updating a colleague’s benefits after a name change. The assistant draws on internal resources including ServiceNow articles and the company wiki.",
+ "hays-sales-practice": "Hays tested the tool so employees could rehearse sales conversations with AI avatars and receive feedback.",
+ "darussalam-goals": "Employees at Darussalam Assets use AI in the system to refine their goals and what they write about their performance.",
+ "bamboohr-practice": "BambooHR sales representatives submit practice videos and written answers during onboarding and later training. The tool compares the response with a skills rubric and gives feedback before a manager steps in.",
+ "crop-shift-knowledge": "At Bayer Crop Science in Muttenz, Switzerland, plant workers describe an issue in everyday language. The system finds earlier shift records that describe what went wrong and how other workers resolved it.",
+ "fico-feedback": "FICO managers use the tool to prepare performance feedback and plan difficult conversations. Harper connects to Workday for employee goals and is available in Teams. Wisq reports that 154 managers used it to prepare reviews for 567 direct reports in one cycle.",
+ "jabil-skills": "Jabil uses the system to identify gaps in the skills of its workforce and decide where to focus training. Its HR operations leader describes checking AI recommendations before making staffing decisions.",
+ "rackspace-guidance": "Rackspace HR staff use the assistant to research employment requirements across locations. They compare existing policies with local requirements and adapt handbook material for individual countries.",
+ "usaa-training": "USAA describes using the tool to build call center training. Its learning team creates practice environments where employees can prepare for sensitive conversations with members.",
+ "disney-roster": "Disney employees interviewed by Business Insider described using the tool to pull up the company roster through an internal chatbot.",
+ "southern-reports": "Southern Company set up a reporting chatbot with the assistant. Managers could request, schedule, and run HR reports against their PeopleSoft environment.",
+ "adp-video": "ADP’s sales training team used the tool for AI video coaching. Trainees practiced talking to prospects and clients, and sales leaders used a rubric to give feedback.",
+ "jbs-translation": "JBS USA builds courses and uses AI to translate the material. Internal translators check the results inside the learning platform.",
+ "autonation-call": "The tool uses AI to score calls for behaviors such as greeting customers and asking about appointments. AutoNation managers use the results for coaching. Sales staff can replay their own calls and check their scores.",
+ "cognizant-routing": "Employees submit questions through the tool. The neuro-san framework directs a request to the relevant agent. For HR questions, an HR agent can then select the specialist agent that should handle the request.",
+ "bersin-experts": "Josh Bersin reports that customer success staff ask his AI counterpart for advice. The tool draws on colleagues’ work, including meeting records and documents, to answer questions when the expert is unavailable.",
+ "elc-grow-matches": "In fiscal 2022, Estée Lauder introduced the tool for US corporate staff. Its AI suggests opportunities to employees and helps managers find people for open roles and project work.",
+ "sanofi-matches": "Sanofi uses the system to match employees’ skills with short assignments and full-time positions. One opportunity let employees apply to work on Sanofi’s involvement in the Paris Olympics.",
+ "five-below-recaps": "Five Below’s trainers use the tool to make five-minute summaries of classroom sessions. Employees can return to those videos in the learning system after the session ends.",
+ "bestseller-prep": "BESTSELLER’s learning team turns scripts from trainers into short avatar videos with the tool. Employees complete some lessons before meeting in person so the group can spend workshop time on other activities.",
+ "novelis-training": "Novelis uses the tool to produce videos about its operating system for teams in its facilities. Employees can find versions in ten languages through the company’s learning academy.",
+ "kendra-forecast": "Kendra Scott uses the system to plan staffing around transactions, units sold, and store events. This lets planners anticipate work that a revenue forecast alone can miss.",
+ "kendra-shifts": "The system matches skills needed on a shift to employees who hold the right certification. Kendra Scott uses the system to staff services such as in-store engraving.",
+ "bmwtechworks-practice": "Managers at BMW TechWorks India use the tool to rehearse appraisals, coaching, and feedback with an AI character before speaking with employees.",
+ "lt-coach": "Larsen & Toubro introduced the tool in its internal academy. Employees could ask the AI guide for help applying what they learned to work scenarios.",
+ "f5-enrollment": "When F5 changed its US plan year, employees used the tool by email and online to ask about deductible resets and whether they needed to renew flexible spending account elections.",
+ "f5-insights": "F5’s benefits team used the tool to see which issues kept coming up. On the first day, Ava identified questions about the health savings account transition and suggested a targeted email.",
+ "mainehealth-benefits": "MaineHealth used the tool to suggest voluntary coverage during enrollment. The assistant used employees’ health plan selections and personal circumstances to tailor the recommendations.",
+ "shamin-data": "Executives at Shamin Hotels ask the assistant for staffing levels and payroll costs. A regional operations director describes retrieving a specific answer without searching several sets of data.",
+ "harper-drivers": "Harper Logistics uses the system to build driver schedules. The system checks availability and the working limits set in each driver’s profile before assigning a shift.",
+ "flink-shifts": "Flink began using the system in April 2022. Its scheduling algorithm generated rosters and assigned shifts for delivery riders and workers at grocery distribution hubs.",
+ "merck-inspire": "Merck introduced the tool in its INSPIRE recognition program. When an employee writes an award message, the assistant flags wording that could convey bias.",
+ "minto-wording": "Minto Group rolled out the tool so employees can reconsider language while writing recognition messages. The company describes it as a way for staff to practice inclusive communication.",
+ "sourceamerica-themes": "SourceAmerica used the tool to group thousands of employee comments by topic and sentiment. The analysis drew attention to succession planning and opportunities to develop professionally.",
+ "avantor-comments": "Avantor’s HR team uses the language analysis in the system to explore comments about engagement and inclusion. Reviewers can look more closely at themes they previously searched for by hand.",
+ "bajaj-pulse": "Bajaj Capital uses the assistant to send short surveys, track responses, and analyze sentiment. HR reviews changes in morale on dashboards and can follow up when an employee appears disengaged.",
+ "sony-india-answers": "Sony India uses the tool to respond to routine HR questions. If the assistant cannot answer, it passes the request to a person who handles support tickets.",
+ "heilind-translation": "Heilind Electronics used AI translation to build a single import and export course available in ten languages. Employees previously had to rely on materials in English.",
+ "unigroup-lessons": "UniGroup’s training team uses the authoring agent to structure existing documents as draft lessons. The team also uses the tool to produce visuals and translate lessons for Spanish-speaking crews.",
+ "liner-hr-rules": "Liner’s team uses the tool to find federal and state requirements while setting up employment in California. Questions include when overtime applies and how employee and contractor rules differ.",
+ "healthfirst-nurses": "Health First uses patient demand forecasts from the tool alongside staff availability and the history of nurses moving between units. Unit leaders and the staffing office use that information to plan coverage in advance.",
+ "unc-shifts": "UNC Health deployed the system across 258 clinics. Its routing tool matches available clinicians to open shifts and looks first for employees in the internal float pool before considering outside staffing.",
+ "samsung-benefits": "Samsung Semiconductor employees use the tool to ask about benefits and find programs they may have overlooked. The assistant suggests how to use the relevant benefit, including when the benefits team is unavailable.",
+ "fanatics-matches": "Fanatics’ global compensation team uses the assistant to look up job matches and examine the data behind them. The team describes this as a way to free up time for job design.",
+ "synopsys-bonus": "After an acquisition, Synopsys used the assistant to model a 100-person organization. The compensation team wanted to show leaders how bonuses could vary with performance while staying within budget.",
+ "symphony-promotion": "Symphony AI’s rewards team uses the assistant to compare a proposed promotion with pay ranges, market benchmarks, and internal peers. The agent also considers pay history and the timing of the last increase.",
+ "tential-training": "Tential uses the tool to turn past account records into training guides for new recruiters. The guides give a new hire background on the clients they will support.",
+ "cu-practice": "University of Colorado employees can use the tool through their training portal. They can try responding themselves or take the opposite role to see the simulator demonstrate a response.",
+ "lt-attrition": "Larsen & Toubro’s HR and analytics teams launched the tool. The model draws on attendance, training, performance, and demographic information to estimate turnover risk.",
+ "spps-staff-comments": "Saint Paul Public Schools used the tool to classify staff comments about school transitions in its Envision evaluation. District researchers reviewed the sentiment labels and identified common themes.",
+ "levo-peak": "Levo Credit Union’s HR team asks the assistant questions it previously researched by running keyword searches in the PEAK Knowledge Base. The assistant gives staff an answer directly.",
+ "adams-docs": "The HR team at Adams Fairacre Farms uses the assistant to find documents and search the PEAK Knowledge Base. The team also uploaded its employee handbook.",
+ "win-support": "The HR team behind Costa Vida and FatCats uses the assistant to answer questions that would otherwise go to the vendor’s service team.",
+ "win-handbook": "Win Brands employees use the assistant to check the company handbook themselves. That gives employees another route to an answer before contacting HR.",
+ "barleans-support": "At Barlean’s, an administrator uses the assistant to ask questions about the software while working through manual HR processes.",
+ "zippys-peak": "The vice president of HR at Zippy’s uses the assistant to locate guidance in the PEAK Knowledge Base.",
+ "sbt-support": "State Bank of Texas reports that the assistant answers HR questions and reduces the need to call support.",
+ "stars-expenses": "The Dallas Stars’ payroll manager began using the assistant to find expense data. The team also uses the platform to process compensation for employees and players.",
+ "vivicta-rehearsal": "Vivicta used the tool across the organization so employees could rehearse workplace conversations and repeat difficult exchanges before trying them with colleagues.",
+ "dtlabs-coaching": "Managers at Deutsche Telekom Digital Labs used the tool to practice coaching and feedback conversations on their own.",
+ "dtlabs-search": "Employees at Deutsche Telekom Digital Labs used the assistant to search for training materials. The business reports that the assistant reduced the time spent looking for relevant content.",
+ "dtlabs-pathways": "Deutsche Telekom Digital Labs used the tool to create consistent learning paths for engineering roles.",
+ "binance-search": "Binance employees describe what they want to learn to the assistant. They can refine the request and look through the resulting course suggestions.",
+ "binance-paths": "Binance’s training team describes a role or learning need to the tool. The tool proposes a sequence of courses that the team then edits before use.",
+ "almosafer-tutor": "Almosafer learners used the assistant to clarify difficult topics without waiting for an instructor to respond.",
+ "almosafer-gaps": "Almosafer used the tool to identify existing capabilities and gaps and to align learning paths with future business needs.",
+ "bip-paths": "BIP Group reports that its learning team can now build a custom learning path in days with help from the assistant. Business and HR teams also worked with Udemy specialists to curate the course library.",
+ "emids-role-paths": "Emids used the tool to expand an engineering program to analysts, quality assurance staff, project managers, designers, and leaders. It organized the training into four levels.",
+ "suncoast-learning": "Suncoast Credit Union employees reach Udemy through Workday and can use the assistant to find training. Learning activity flows back to employee records.",
+ "uky-plans": "University of Kentucky employees can use the tool to compare benefit packages against their household needs before making elections in myUK.",
+ "auburn-plans": "Auburn offered employees personalized health plan recommendations through the tool alongside access to benefits counselors during open enrollment.",
+ "pegasus-plans": "Pegasus Senior Living used the tool to give staff on different shifts individual help with benefits choices when the HR team was unavailable.",
+ "hilb-plans": "Hilb Group used the tool to help employees consider voluntary coverage and savings accounts alongside their other benefits. The recommendations reflected individual goals.",
+ "mercy-shifts": "Mercy uses the tool to match clinicians with open shifts and adjust the incentive offered for coverage. Three weeks out, a shift may go to core and part-time staff first. Closer to the start time, Mercy can offer it to a wider pool.",
+ "sih-shifts": "Clinicians at Southern Illinois Healthcare see shifts that match their credentials. The tool uses past fill rates, expected time to fill, and staff interest to prioritize shifts for extra pay.",
+ "anadolu-rosters": "Nurse managers use the tool to plan monthly schedules around workload, required qualifications, and labor rules. Nurses submit preferences and requests through an app. Managers can revise the plan when someone is absent.",
+ "anderson-retain": "Anderson Center for Autism used the system to flag employees who might leave. Leaders reviewed scores for high performers with specialized experience and tested follow-up steps with a group of managers.",
+ "aa-comment-themes": "AA Insurance used the tool to summarize employee comments for leadership reports. An organizational development specialist could inspect the comments behind each summary before sharing the findings.",
+ "peaksware-guidance": "The Peaksware people team asked the assistant how to handle employees who had left during a review cycle and how to share review packets when a manager was on leave. HR staff used the answers to navigate the system.",
+ "bathhouse-variance": "When leaders ask why payroll rose or fell, the Bathhouse team asks the assistant to break down the difference by department, job code, and employee. That gives the team a starting point for explaining the change.",
+ "bathhouse-support-pay": "The Bathhouse payroll manager used the tool to build a dashboard that puts pay alongside the rate at which support agents close Zendesk tickets. Managers can see whether higher-paid agents close more tickets.",
+ "rippling-ledger": "Rippling’s accounting team uses the tool to extract a payroll run ID from transaction notes, match the payroll register to NetSuite entries, and list differences. Early tests exposed mistakes matching departments across systems. The team compared automated and manual results for several months.",
+ "rippling-bonus": "At Rippling, accountants use the tool to prepare a monthly workbook across incentive plans. The calculation draws on each plan’s eligibility rules, target bonus percentages, and the period covered by the award.",
+ "kleiner-cost": "For the annual budget, the CFO at Kleiner Perkins used the tool to combine salaries, employer taxes, benefits, and retirement contributions by employee and department. A follow-up request brought bonus eligibility into the analysis.",
+ "crisp-variable": "Crisp’s people operations team used the tool to build a dashboard comparing variable pay so far this year with the budget. The same view brings together referral bonuses and commission data from Salesforce.",
+ "ninjatech-census": "NinjaTech AI asked the assistant for a year of workforce data across three locations. The report included current and former staff and converted salaries from three currencies to US dollars. HR checked the figures against familiar payroll amounts.",
+ "kooth-salary": "When executives ask for salary figures, Kooth Digital Health’s HR lead asks the assistant to populate the report. He previously gathered the data across systems.",
+ "cookunity-history": "During a discussion about the marketing team’s structure, CookUnity’s talent leader asked the assistant for the group’s history. The team could look up who held each role and when during the meeting.",
+ "beatgrid-market": "As Beatgrid hired across countries, its team asked the assistant about local salary benchmarks and contract rules. The answers helped the team research a new market before making hiring decisions.",
+ "workday-role-skills": "Workday used the tool to suggest skills for jobs using internal data and information from the labor market. Workday teams held workshops to revise the suggestions before making the profiles available for hiring and workforce planning.",
+ "gsk-skills": "GSK used the tool to map skills to jobs and people using job structures and labor market data. Specialists refined the mapping. Employees then rated their skills in a learning hub and chose which ones to develop.",
+ "cleveland-staffing": "Cleveland Clinic’s Virtual Command Center uses the tool to forecast demand by unit. Nurse managers can compare expected patient volumes with scheduled coverage, absences, and staff available to move between units.",
+ "ochsner-anesthesia": "Ochsner Health’s New Orleans anesthesiology department translated a year of operating room data into more than 400 scheduling rules. The system uses those rules and clinician preferences to recommend a roster.",
+ "duke-self-review": "A Duke University technology employee asked the assistant to search email, meeting records, and Teams notes for examples from two roles. He specified when his responsibilities changed and edited the draft in Word before using the review system.",
+ "reup-coach": "ReUp Education managers use the tool to review one-on-ones. After a meeting the manager gets a recap, coaching tips, and suggested actions for follow-up.",
+ "trinity-grievance": "Trinity Academy in Bristol used the tool to turn recorded meetings into drafts of the questions, responses, and statements in a formal grievance investigation. Staff checked the minutes and circulated them for approval.",
+ "ocean-pay": "Ocean Media Group’s finance team uses the tool to investigate tax codes and check holiday entitlements. When the team needed help building a holiday report, the assistant opened a ticket and tracked the escalation to a technician.",
+ "pets-rosters": "Pets at Home store managers use the tool to plan shifts around demand and staff availability. Rotageek reports that about 60% of stores used the feature while the rollout continued.",
+ "merlin-rosters": "Merlin Entertainments used the tool to prepare staff schedules for its attractions. Managers had previously coordinated shifts in spreadsheets and relied on calls, email, and social media to tell staff about changes.",
+ "sephora-shifts": "Sephora Middle East uses the tool to plan shifts around expected peaks in store traffic. Historical foot traffic comes from RetailNext. Store teams can plan for the mix of skills they need on the floor.",
+ "avery-action": "Avery Dennison used the tool to turn each team’s survey results into a suggested plan for its manager. More than 600 managers received support, including prompts on helping employees navigate change and develop their careers.",
+ "ccswb-nudges": "Coca-Cola Southwest Beverages uses the tool to send leaders weekly suggestions tied to its leadership principles. Each leader also prepares an annual plan in response to team survey results.",
+ "weave-comments": "Weave’s HR team uses the tool to condense thousands of engagement survey comments and suggest areas for action. Reviewers can read the original comments associated with each area before deciding what to do.",
+ "bark-trends": "BARK’s People team used the tool to identify trends in employee survey feedback. The team describes changes to recognition, goal setting, and career conversations as part of the wider engagement program.",
+ "stmarys-prism": "St Mary’s University in Twickenham used the tool to help organize staff survey comments by theme. The university considered written feedback alongside scores and benchmarks, with workshops for senior leaders.",
+ "crosby-calendar": "Crosby ISD in Texas used the tool to gather ideas about retaining teachers. The district reviewed an AI summary of community views and highly rated proposals alongside individual comments. In February 2023 the board approved a hybrid four-day calendar.",
+ "kingfisher-leave": "Kingfisher described its Athena framework in June 2024. When staff ask how much vacation they are entitled to or how to start parental leave, Athena uses the tool with a foundation model to find guidance in internal documents.",
+ "eldorado-answers": "Eldorado launched the tool in July 2026. Employees send questions by mobile message about health coverage, clocking in, and job openings. AI interprets the question and draws on answers checked by specialists. The company says remote operations accounted for over 90% of interactions in the first four months.",
+ "pcbl-grievance": "PCBL Chemical says permanent employees can submit grievances through the assistant. The chatbot asks survey questions and records mood scores. In its 2023–24 filing, the company described senior managers contacting individuals based on these conversations.",
+ "axis-checkins": "Axis Bank uses the tool to ask new hires and other employees about their experience. The bank uses their feedback to improve how it supports staff.",
+ "screen-hr": "SCREEN Business Expert, the group’s shared services company, introduced the tool to help employees find HR and administrative guidance. Its existing bulletin board search often failed to surface the documents employees needed.",
+ "carrot-hours": "Carrot Express tested the tool at one restaurant for two months before rolling it out across 17 locations. Managers can reuse a weekly schedule and adjust staffing against sales forecasts and labor targets.",
+ "chilis-staffing": "Chili’s combined more than 20 years of HotSchedules data with the system. General managers use the forecasts to plan labor schedules alongside food preparation and ordering.",
+ "coopers-staffing": "At Cooper’s Hawk, finance and operations teams use the system with HotSchedules Labor Management to plan staffing around expected sales as the restaurant group expands.",
+ "distinctive-staffing": "Distinctive Inns found that a quiet dining room could coincide with a busy bar. Managers replaced their own demand estimates with the system and used labor planning tools to decide where to deploy staff.",
+ "lancaster-shifts": "Lancaster Brewery uses the system to translate expected revenue into staffing needs. Managers use those estimates to build shifts around employee availability and the budget.",
+ "bone-staffing": "Bone Daddies uses the system to predict demand every 30 minutes from sales history and known events. The team set workload rules to translate those forecasts into staffing requirements.",
+ "roasting-staffing": "Roasting Plant Coffee moved scheduling from spreadsheets to the tool. General managers use sales predictions and current workforce data to plan shifts around expected customer demand.",
+ "bankunited-zoe": "BankUnited directs employees to the tool for immediate answers to benefits questions, including outside business hours. Its benefits page lists a separate tool for estimating out-of-pocket costs.",
+ "tp-intake": "Teleperformance combined its reporting process with Majorel’s after the acquisition. The tool gives incoming reports an initial category and a short description so the compliance team can begin reviewing them.",
+ "altius-calls": "Altius Link runs the customer center for Metropolitan Expressway in Japan. The tool transcribes calls so supervisors can check an alert and read the preceding exchange without asking the operator to pause and explain. Operators can end calls under the center’s written rules.",
+ "nissen-alerts": "Nissen Credit Service began using the tool in February 2025. Supervisors can follow live transcripts and see alerts for phrases that operators find stressful. A supervisor can switch to the audio to check the situation.",
+ "elsonic-calls": "By September 2026, Elsonic had moved calls for all 77 Thank You Mart stores to a central line. The tool handles initial questions and directs callers to resources. Headquarters staff manage follow-up so store employees no longer have to answer unexpected demands on the spot.",
+ "herbpharm-policy": "Herb Pharm’s HR team uses the assistant to research employment requirements and draft policies. Staff compare states side by side to decide whether a single policy will work or local versions are needed.",
+ "marqvision-questions": "MarqVision’s employees can ask the assistant questions about HR without waiting for the People team to come online. The company’s account describes this as a way to save staff time across locations.",
+ "orix-calls": "ORIX Life trains new contact center staff with the tool. A trainee might speak with a customer in a rush or one who wants a long discussion. The system checks wording against the insurer’s scripts and gives a score and feedback.",
+ "amax-practice": "After a pilot, A-MAX introduced the tool to 60 California representatives. Trainers turned local sales scripts into a library of 15 scenarios. Representatives choose which calls to practice and ask trainers to adapt the exercises.",
+ "ochsner-conversations": "Ochsner Health leaders rehearsed conversations with enthusiastic, blunt, and skeptical AI characters. The leadership team set 12 goals for practice across declining performance, career development, and rebuilding trust.",
+ "agco-survey": "AGCO sends managers a link to the assistant with the results of its Voices survey. Managers can discuss their results with the coach and get suggestions for what to do next with their teams.",
+ "abm-coaching": "ABM uses multilingual coaching in the assistant to help managers handle difficult conversations across teams. The coach draws on operating priorities such as labor management and safety.",
+ "adp-development": "ADP introduced the assistant in its leadership development program. An HR leader described a direct report who checks in with the coach each week to reflect on progress after a 360-degree assessment.",
+ "zenbusiness-feedback": "After a leadership class, ZenBusiness managers bring a real example to the tool. They try different wording, role-play how a direct report might respond, and prepare for a performance review.",
+ "clover-feedback": "Clover Health managers can consult the tool inside Slack for advice about delivering feedback and thinking through difficult decisions. The talent development team offers the coach alongside its own support.",
+ "ahsg-skills": "AHSG offers simulated workplace conversations after live training. Employees get immediate feedback on strengths and skills to practice next.",
+ "japanet-tax": "Japanet’s HR team used the assistant to field questions about completing year-end forms. The team reviewed unanswered questions and added missing guidance. In November and December 2021 the chatbot handled more than 1,000 inquiries for the team.",
+ "takenaka-tax": "Takenaka introduced the assistant in late 2020 to support employees with attendance reporting and the year-end tax adjustment.",
+ "anritsu-tax": "Anritsu introduced the assistant in May 2021. Its team adds seasonal questions and answers to the internal help desk and highlights the year-end adjustment on the chat icon so employees can find guidance when they need it.",
+ "fukuoka-shifts": "At Fukuoka Rehabilitation Hospital, staff used to call general affairs to check the hours behind a roster code. The team gave the assistant a digital copy of the code table alongside workplace rules and frequently asked questions. Staff can look up the hours even on a night shift.",
+ "cosmo-leave": "Cosmo Oil Sales began using the assistant in October 2025. Service station employees ask about paid leave balances, leave policies, allowances, and the timekeeping system. They can still contact the HR support center when a question remains open.",
+ "mercari-questions": "Mercari’s People Experience team introduced the tool to answer routine employee inquiries around the clock. Staff also use the console to manage questions that need a human reply.",
+ "naha-roster": "Naha City Hospital uses the system to account for the mix of new and experienced staff. When requests for the same days off made coverage difficult, the hospital set a limit of three requests a month and configured the software to enforce it.",
+ "zenjinkai-roster": "Zenjinkai uses the system in seven departments across three sites. The team checks staffing by time of day when requests for days off overlap. It also considers who is qualified for duties such as suction care.",
+ "kuwanomi-roster": "Kuwanomikai introduced the system in care and childcare operations. Managers can explain the conditions behind the generated roster when employees question whether the planner favored someone.",
+ "jiko-roster": "Jikoumeitokukai uses the system to spread monthly duty assignments across staff and avoid scheduling teachers from the same class off together. Managers set those conditions for the AI to apply each month.",
+ "manpa-roster": "In October 2025, hotel operator MANPA described using the system to assign staff to locations and time slots based on guest numbers known in advance. Managers can also consider employees’ skill levels for different tasks.",
+ "nakatani-roster": "At Nakatani Hospital, staff submit shift preferences by phone or use a shared computer with help from colleagues. The tool drafts shifts around rest intervals, experience, and weekend coverage. Managers adjust the draft for ward conditions and staff needs before finalizing it.",
+ "tatsuno-roster": "The tool produces a first schedule from working conditions at Tatsuno Central Hospital. Head nurses adjust the proposed assignments. The hospital says this made it easier to invite staff to submit requests for days off.",
+ "wakaura-roster": "Wakaura Central Hospital introduced the tool for nurse scheduling. Managers had to decide how to represent smaller duties in the draft alongside night shift pairings and staff experience. Reusing recurring entries also reduced preparation work.",
+ "tokushukai-visits": "In July 2024, Tokushukai’s Kaizuka home nursing team described using the tool to avoid sending the same nurse on every visit. Employees confirm the next appointment with clients and tell the scheduler about changes.",
+ "aiseikan-visits": "In July 2024, the Shinkawa home nursing station described using the tool to rotate nurses while respecting restrictions on who could visit each client. Schedulers could plan half a month at a time instead of copying the previous week’s spreadsheet.",
+ "venus-visits": "Venus used the tool to allocate nursing visits and restricted who could edit assignments after staff had changed shared schedules without telling others.",
+ "choice-visits": "In October 2023, Choice Healthcare’s director of care described using the tool to match a vacant visit with available staff nearby. Schedulers could act on a suggested match with one click.",
+ "autobacs-protection": "In April 2026, Japanese Autobacs franchisee I.A. described using the tool to direct routine bookings to an app while sending urgent repair calls to staff with an alert. A manager also reported fewer callers shouting after hearing a recording notice.",
+ "cox-autoqa": "Cox Automotive used the tool to apply a common evaluation form across contact centers. Managers use the findings for more specific coaching.",
+ "dailypay-coach": "DailyPay uses the tool to identify and score calls associated with poor customer satisfaction ratings. Its team shifted from weekly to daily coaching, using examples to give new agents specific feedback.",
+ "verida-coach": "Verida uses the tool after calls about medical transportation. Managers identify recurring difficulties and revise scripts, internal guides, and coaching. A separate real-time assistant supports agents during calls.",
+ "nations-coach": "Nations Info Corp used the tool to review calls from customers asking to cancel. A training director found that agents often skipped a lower pricing tier and coached them on presenting the option.",
+ "central-coach": "Insurance provider 1st Central uses the assistant to check mandatory scripts and identify complaints and escalations. The quality team says the change freed up time for coaching and analysis.",
+ "rhino-coach": "Blue Rhino uses the assistant and custom scorecards to review how support staff respond to customers. Trainers and team leaders see results on dashboards. The quality team also uses AI summaries when evaluating interactions.",
+ "vivint-coach": "Vivint’s inbound sales team built custom scoring criteria with the tool. The platform analyzes calls and tracks behaviors. Agents can listen to their own calls and view performance data. Managers focus on parts of the review that need judgment.",
+ "spirit-coach": "In August 2025, Spirit Airlines described using the tool to automate quality evaluations in Guest Care. Its quality team, coaches, and supervisors used Coaching Hub to work from the same criteria when giving agents feedback.",
+ "ntt-with-benefits": "In April 2025, NTT DATA WITH introduced the tool. Employees receive points and can choose among benefits that an AI recommendation engine tailors to individual needs.",
+ "axis-perks": "Axis Consulting introduced the tool in December 2024. Employees can see personalized suggestions and choose how to use their allowance, including for books and training.",
+ "newtron-clock": "Newtron workers enter a phone number and take a photo. The tool verifies the face and sends the punch to a dashboard that field managers and payroll staff can see. Foremen assign cost codes and classifications each day.",
+ "thalle-clock": "Thalle Construction workers enter a phone number and take a picture at the jobsite. The tool uses AI to verify the photo and fill in the timesheet. Foremen review and approve the hours before sending them to the company’s business system.",
+ "equinox-ledger": "Equinox Group uses the tool to split payroll into checks, direct debits, and withholdings. Accountants match the journal entry to the payroll register before upload and update the instructions when a pay code changes. The team adapted the same agent for SoulCycle.",
+ "sleep-coverage": "Sleep.ai’s HR lead used the tool to answer an employee’s question that would previously have required reading both medical and vision plan documents.",
+ "hackman-coverage": "An HR team member at Hackman Capital Partners asks the assistant questions about plan documents and uses it to draft emails to employees.",
+ "swoop-renewal": "Swoop was considering a replacement for a wellness service. Its adviser, OneDigital, asked the assistant to analyze employee questions. The questions pointed to trouble accessing the service. The team deferred a change until the following year.",
+ "dargaville-roster": "At Dargaville Medical Centre in New Zealand, the practice manager balances staggered shifts with rotating duties for cross-training. The tool generates a draft around current leave and requests. The manager reviews the staffing statistics and changes assignments in the app.",
+ "aeon-next-roster": "AEON Next configured scheduling conditions in the system so AI could produce a draft for a large group. Schedulers make final edits, share the roster with staff, and export it to the existing attendance system.",
+ "shinseikai-roster": "Shinseikai used the system to build schedules around staff skills and distribute shifts more evenly when preferences differed. The team connected the schedules to its attendance system after testing the tool.",
+ "hanafusa-roster": "Staff at Senri Chuo Hanafusa Dermatology enter days off through a staff portal. The system assigns tasks automatically and the scheduling team makes the remaining adjustments.",
+ "kamimine-roster": "Kamimine Kindergarten collects shift requests and uses the system to turn different work arrangements into a roster. The scheduling team says the draft made it easier to explain assignments to staff.",
+ "craif-roster": "When Craif added weekend work to its testing operation, teams had to coordinate more schedules. Planners entered detailed staff skills into the system to match assignments to the people available for each shift.",
+ "stylebread-roster": "Style Bread used the system to assign a month of production tasks across shifts. The system considers which employees work well together as it distributes the work. The company extended scheduling to more departments.",
+ "toto-shifts": "The mail-order call center in TOTO Maintenance’s parts operation uses the tool to balance working conditions and leave requests. The planner corrects errors in the generated schedule.",
+ "alsok-roster": "At Neo Summit Yugawara, a care home, managers specify who can cover the communal bath from 3 to 9 p.m. The tool uses the list of women the home identifies as eligible for that duty when drafting the roster.",
+ "yaizu-shifts": "At Yaizu Grand Hotel, section heads use the tool to draft shifts and then adjust staffing to match guest counts. One deputy manager previously prepared the whole schedule in a spreadsheet.",
+ "starbucks-trends": "Starbucks told CNN in 2024 that it used the tool to look for trends and feedback in what employees posted on internal social channels.",
+ "chevron-workplace": "Chevron confirmed in 2024 that it used the tool to monitor public comments and interactions on its internal Workplace platform.",
+ "delta-trends": "Delta told CNN in 2024 that it routinely monitored trends and sentiment and moderated its internal social network with the tool.",
+ "xpo-planning": "XPO’s 2025 sustainability report describes how the tool uses machine learning to adjust labor planning at individual less-than-truckload service centers. Managers use that information to plan work.",
+ "spectrum-time": "In a 2026 interview, Spectrum’s HR chief described technicians using the tool to ask about paid time off balances or check test scores in an app.",
+ "whanganui-radiography": "After a self-scheduling study, Whanganui Hospital’s radiography team adopted the tool. It generates rosters that take account of staff preferences, staffing requirements, and union rules. Clinicians manage later changes in an app.",
+ "aboutyou-coverage": "In July 2025, About You In-Home Care described asking the assistant to call or text up to 50 caregivers at once. Weekend staff can start several searches for coverage in parallel and review replies as they arrive.",
+ "elite-callouts": "Elite Home Care started with the Spartanburg office and expanded to Greer and Laurens. When several caregivers call out, schedulers use the tool to contact potential replacements while staff handle other calls.",
+ "homewell-clock": "When a clock-in is missing at the scheduled start of a visit, the tool texts the caregiver and follows up by phone. HomeWell’s Greenville office previously made these checks itself.",
+ "columbia-sick": "At Right at Home in Columbia, South Carolina, the tool takes after-hours calls and remembers when a caregiver reports being sick. It keeps that person out of the schedule and contacts other caregivers in parallel.",
+ "columbia-punches": "The tool checks for missing clock-ins and clock-outs and contacts the caregiver by text or phone. The Columbia team uses those reminders across hundreds of shifts a day.",
+ "iowa-payslips": "Iowa’s December 2025 employee newsletter describes using the assistant to view payslips without leaving the current workflow.",
+ "mines-pay": "Colorado School of Mines shows employees how to open the assistant and ask about pay. Its guide describes a personalized summary of changes to a payslip.",
+ "wpi-insurance": "In 2024 Worcester Polytechnic Institute introduced the assistant to help employees find insurance policies by asking for them in chat.",
+ "usfca-dependents": "The University of San Francisco shows employees how to use short phrases or questions in the assistant to retrieve benefit information, including dependents and insurance policies.",
+ "usfca-contacts": "The University of San Francisco lists changes to emergency contacts among the tasks employees can begin from the assistant on mobile or desktop.",
+ "tamus-contact": "Texas A&M’s Workday services team explains how employees can ask the chatbot for a contact information change. The assistant takes them to the screen where they can make the update.",
+ "aqua-plans": "Aqua Finance uses the tool to score calls against behaviors it selects. The software detects gaps and builds coaching plans that agents and managers can work through together.",
+ "oportun-prompts": "Oportun’s sales agents receive hints and suggested steps as they talk with customers. The team worked with the tool to tailor the guidance to its process.",
+ "ravanello-documents": "Grupo Ravanello uses the tool in Brazil to read and validate new hire documents with AI and optical character recognition.",
+ "bharti-axa-new-hires": "Bharti AXA uses the tool to check in within 15 days of joining. HR reviews daily alerts. In one first-month example, an alert prompted the team to offer mentoring to a new hire who was struggling to settle in.",
+ "prompting-department": "Co-founder Michelle Marcelline asked the assistant to set one team member’s department to Engineering. It showed the old and new values. She confirmed the change and the assistant completed it.",
+ "seris-files": "Once a worker received an HR identifier, staff scanned the paperwork. The tool used supervised machine learning to identify document types. Staff validated the results in a browser before the system exported the data to Nuxeo.",
+ "taikang-status": "The tool reminds employees when they can apply for confirmation after probation. They can then check the status of their application through the assistant’s connection to Taikang’s office system.",
+ "taikang-leave": "Leave policies vary by location and department at Taikang. Employees use the tool to look up annual, marriage, and maternity leave information and track approval progress.",
+ "taikang-annuity": "Employees use the tool to ask for an annuity transfer into or out of the plan. A connection to Taikang’s pay and performance system lets them check approval progress.",
+ "starbucks-start": "A 2022 account of Starbucks China describes new hires using a knowledge base through the tool to look up store procedures, coffee training materials, and employee handbook information.",
+ "serve-workload": "An HR generalist used the tool to build a dashboard that compares open ClickUp tasks with employee counts and tenure. The team can examine workloads by department and by person when a manager asks for more staff.",
+ "liatrio-capacity": "Liatrio’s PeopleOps director asked the assistant to combine HubSpot deals with employee records and internal skill ratings. The dashboard compares potential engagements with the skills available on staff.",
+ "modicum-capacity": "An HR generalist used the tool to show upcoming ClickUp work alongside time off requests and employee records. Managers can check which deadlines overlap with planned absences.",
+ "claimsorted-headcount": "Fangrui Chen at ClaimSorted uses the tool to retrieve employee information and build headcount reports while supporting sales hiring.",
+ "trutek-review": "An HR generalist asks the assistant to find the cards with the most overtime or mileage. She uses the results to decide which records to examine first before payroll.",
+ "revology-hours": "A payroll and benefits analyst uses the tool to find full-time hourly staff whose total hours fall outside the expected range for a pay period. She uses the results to decide which entries need follow-up.",
+ "golden-per-diem": "Golden State Orthopedics’ HR manager used the tool to look up hours worked by per diem staff, saving the team the work of building a separate report.",
+ "rbd-hours": "Workers clock in and out with the tool, which compares their photo with previous punches. RBD replaced estimates entered in advance by supervisors.",
+ "meiwakai-checks": "In December 2024, HR staff at Meiwakai in Akita, Japan, began using the assistant to write Excel formulas for month-end attendance checks. One formula flags a day coded as leave when the corresponding request is missing.",
+ "goodapple-time": "At Good Apple, the tool turns work activity into draft time entries. Employees review and submit the entries themselves. Managers can then check capacity across their teams.",
+ "hawaiian-insurance": "At Hawaiian, a property company in Western Australia, administrators use the tool to review contractors’ public liability, workers’ compensation, and professional indemnity certificates.",
+ "uber-drivers": "Uber’s Real-Time ID Check asks drivers for a selfie before they go online. The tool detects a face and compares it with the verified photo on the driver’s account. Uber announced a rollout in five Indian cities in March 2017.",
+ "petscreening-cycle": "PetScreening’s CFO asked the assistant to add columns to a live pay review and help set up formulas. The team also used it to prepare reports for executives and completed a cycle covering more than 160 employees.",
+ "kingfisher-risk": "Kingfisher’s people analytics team uses the tool to model patterns in historical store departures. The team applies those patterns to the current workforce to estimate who may leave and which factors are associated with the risk.",
+ "wgu-changes": "Western Governors University’s people analytics manager describes using AI in the system to surface the main factors behind changes in the numbers and get findings to leaders faster.",
+ "formula-reporting": "Formula E’s people team uses the tool to help answer leaders’ questions about workforce data. During one discussion about annual engagement results, the team filtered the figures in Bob to see whether the same trend appeared across employee groups.",
+ "getir-couriers": "Getir used the system to estimate demand by warehouse and hour for the next two weeks. Weather, holidays, and promotions informed the estimates. The operations team used them to plan how many couriers each warehouse needed.",
+ "naganohara-calls": "In Naganohara, Japan, the tool listens to residents’ requests and routes calls to the right department. Staff have a recording and a transcript to refer to if a caller becomes abusive.",
+ "sakaeya-calls": "At Sakaeya, a Japanese dry cleaning chain, office staff used to take angry calls about problems at individual shops. The tool takes a message instead. The person handling the complaint reads the AI transcript and checks the recording for tone before calling back.",
+ "sunlife-learning": "Sun Life’s 2025 sustainability report describes using AI in the tool to bring company materials and outside training together. Employees with Copilot can also find this content through their questions.",
+ "qs-reviews": "QS managers submit an initial rating for calibration before writing the full review. The tool helps them find examples and turn their observations into constructive comments during the longer writing period.",
+ "timee-self": "A Timee employee used the tool with Sonnet 4.5 to draft a self-assessment in 2025. When almost every item received the top score, the employee asked for a tougher assessment, checked the draft with a second company tool, and selected which suggestions to keep.",
+ "delta-outsource-scores": "Delta Outsource Group uses the tool to analyze calls. Staff can see how they progress after coaching, and supervisors use scores to decide when to follow up.",
+ "frontline-scores": "Frontline Asset Strategies used the tool to evaluate how collectors followed the required call structure. Employees could check their own scorecards and track improvement. The company tied those scores to commission adjustments.",
+ "businessolver-roles": "Businessolver used the tool to replace inconsistent job definitions with a common way to map skills to roles. Employees can see how these requirements relate to possible career moves.",
+ "puma-docs": "PUMA’s Brazilian HR team uses the tool to read and validate documents during onboarding. Previously, staff checked identity cards, taxpayer identifiers, and supporting documents by hand. The team also built a central employee database.",
+ "abc-offers": "A Better Chance brings agreements associated with a person’s work and personal email addresses into one personnel file. Its HR leader uses natural language search in the tool to find specific offer terms.",
+ "bobbie-letters": "Bobbie’s people programs manager uses the tool to read an incoming request, retrieve relevant employment or income information, and prepare a reply for review. Depending on the request, the draft can be an email or a filled form.",
+ "sakai-driver-files": "In a 2020 interview, Sakai Moving Service described using the tool to turn drivers’ official driving records into digital data. Its staff also used the same tool for other internal forms and customer paperwork.",
+ "js-tax-forms": "Japanese housing services company JS (日本総合住生活) switched to the tool after another recognition tool struggled with Japanese characters. Staff brought data entry for year-end payroll adjustments in house.",
+ "sankyu-attendance": "Sankyu uses the tool to read attendance sheets alongside other handwritten and printed documents. Previously, staff entered data into spreadsheets or kept paper copies. Forms varied across the companies working with Sankyu.",
+ "radai-headcount": "Rad AI’s head of talent uses the tool to ask questions about headcount and surface additional details. The vendor illustrates this with a turnover breakdown by organization and comparison figures.",
+ "amn-credentials": "Clinicians submit documents in different formats through the tool. Its Credential Center uses AI to read, index, and check the material needed for an assignment.",
+ "everymatrix-cycle": "EveryMatrix’s HR team used the tool to answer questions while moving a salary review across 15 countries out of spreadsheets. Team members could get help using the planning tool without waiting for support.",
+ "celonis-turnover": "Celonis gives its HR business partners short explanations from the system. When turnover rises, the system can point to the employee groups that contributed most to the increase. Partners also monitor retention and organizational health.",
+ "melba-turnover": "Melba brings workforce trends from the system to monthly leadership meetings. Breaking turnover down by region and employment type revealed that one region was still hiring casual workers while losing them at a high rate.",
+ "hyvee-turnover": "Hy-Vee uses the system to compare turnover across departments and decide where to focus retention efforts. Its employee development team also tracks promotions and career moves after training.",
+ "chalhoub-code": "Chalhoub Group’s people analytics team used the assistant to suggest improvements to reporting code. The team then introduced the feature to colleagues at a People and Culture town hall.",
+ "tgh-shifts": "Tampa General Hospital used the tool to combine nurse schedules with patient counts and the level of care patients needed. Foundry generated revised schedules as conditions changed and sent staff updates after changes were confirmed.",
+ "currys-ideas": "At Currys, supply chain and service employees submit ideas in Microsoft Teams. The tool groups similar suggestions and highlights patterns. Currys calls the program the Pitch. One set of ideas concerned how the company trains its staff.",
+ "thermo-mobility": "Thermo Fisher Scientific uses the tool to suggest internal openings and relevant learning content to employees. The team also sends follow-up campaigns based on the subjects employees explored.",
+ "zone-four-clock": "Zone 4 moved employees and subcontractors from paper timesheets to the tool. The system checks faces at clock-in and sends verified time to Procore. A foreman approves the previous week’s hours for subcontractor payments.",
+ "related-urban-clock": "On South Florida housing projects, workers enter a phone number or scan a fob. The tool checks their photo and logs attendance. The compliance team prepares weekly reports and subcontractors can check their crews’ records.",
+ "circleci-bonus": "CircleCI’s finance team uses the tool to calculate bonus expenses for about 40 employees at different rates and post the entry in NetSuite.",
+ "penn-pay": "Penn shows employees how to ask the assistant when they will get paid. It returns a date and a link to pay statements.",
+ "acc-pay": "The assistant gives Austin Community College employees their latest pay information and links to earlier statements. Workday holds statements from November 2021 onward.",
+ "wpi-pay": "In April 2024 Worcester Polytechnic Institute invited employees to use the assistant to find payslips from the chat window on the Workday homepage.",
+ "slu-pay": "Saint Louis University’s September 2025 staff guidance shows how to ask the assistant for a payslip. The university also describes a separate shortcut on the homepage.",
+ "wm-pay": "William & Mary directs employees to the assistant for help reviewing pay statements. Employees can reach it through Workday or Microsoft Teams.",
+ "ssm-bank": "SSM Health’s October 2025 staff newsletter shows an employee asking the assistant where to view direct deposit details. The assistant links to Payment Elections and related instructions.",
+ "beacon-pay": "Beacon Mobility’s employee guide lists payslips, direct deposit details, tax forms, and the employee’s W-4 among the records staff can view through the assistant.",
+ "servicepower-policy": "After acquiring Invenium, ServicePower used the tool to research typical paid time off schedules in Tunisia while drawing up policies for the newly acquired workforce.",
+ "willow-raises": "Willow’s head of people and culture used the tool to list active employees whose pay had not increased in more than a year. She says she prepared the report in minutes.",
+ "falconx-pay": "A FalconX compensation manager asked the assistant for one employee’s pay history. The answer listed each change, its effective date, and the prior amounts.",
+ "harbor-bands": "Harbor Compliance’s people leader asked the assistant which groups showed the widest differences in pay relative to the midpoint of each salary range. The analysis highlighted groups that might merit a closer look.",
+ "beacon-rewards": "Beacon Mobility’s employee guide shows employees how to open the assistant and lists bonus history and total compensation among the records they can view.",
+ "liquid-benefits": "Liquid Death’s benefits manager describes using the tool for a report that previously required combining compensation data with benefit elections and checking the results by hand.",
+ "resolve-enrollment": "Resolve AI’s people operations lead asked the assistant for the number and percentage of benefit enrollments and changes in the previous month.",
+ "revology-fsa": "Ahead of a March 15 deadline, Revology’s HR team asked the assistant how many employees still had 2025 flexible spending account funds available.",
+ "nominal-progress": "People Operations at Nominal asks the assistant to list starters for a chosen period and show who has completed onboarding. The team previously checked individual records or ran reports.",
+ "sparq-paperwork": "An HR manager at Sparq asked the assistant to analyze recent records and calculate how long new hires typically take to finish their paperwork.",
+ "serve-progress": "An HR generalist used the tool to audit onboarding records across the company’s locations. The results showed completion status and missing information.",
+ "rippling-start": "Rippling’s own HR team gives the tool the role, location, and start date. It pulls details from documents and messages, flags gaps, and prepares actions such as setting up payroll and assigning manager tasks. A person approves the actions.",
+ "kansai-branch": "Kansai Mirai Bank introduced the tool for its April 2025 intake. New employees practice lobby conversations and phone calls with an AI avatar and get feedback without needing a colleague to play the customer.",
+ "kyoto-branch": "In July 2026 the bank began using the tool for new employees. Trainees repeat customer conversations about ATM problems, opening accounts, and explaining products, then review automated feedback.",
+ "eisai-practice": "In April 2026, new medical representatives at Eisai rehearsed two kinds of conversations in the tool. They first practiced asking about needs without discussing a product, then tried a scenario involving an Eisai product. The AI gave immediate feedback.",
+ "asahi-practice": "Asahi Kasei Therapeutics used the tool to help staff moving into rare disease roles practice conversations with physicians. New members of the team began rehearsing on their first day in the role.",
+ "fitx-answers": "FitX employees use the tool to ask about a topic without repeating the entire course. It answers the question and recommends related material.",
+ "upside-search": "Upside rolled out the tool across the company after a pilot. New employees can search the company’s tools for material relevant to their work, with results tailored to the information they have permission to see.",
+ "zillow-start": "New Zillow employees use the tool to find colleagues, understand projects, and prepare for meetings in a distributed workforce. The search draws on more than 30 sources across Zillow.",
+ "webflow-start": "Webflow connected at least 20 business tools to the tool. New hires use the search to retrieve onboarding materials themselves instead of asking longer-serving colleagues where to look.",
+ "vietnam-requests": "In 2019, Coca-Cola Vietnam employees could submit leave requests through the assistant in English or Vietnamese. The chatbot connected to the local attendance systems and SAP SuccessFactors through a rollout on Workplace.",
+ "brf-certificates": "BRF employees submit medical certificates through the tool. Health teams and employees use the digital process to record and validate certificates.",
+ "brf-benefits": "BRF’s 2024 report describes employees asking the assistant for information about benefits. BRF also introduced a generative version of the assistant that year for more complex questions.",
+ "penn-request": "Penn shows employees how to start a vacation request in ordinary language and submit time off through the assistant. They can also check available days.",
+ "usfca-request": "The university’s desktop and mobile instructions list vacation balances, time off requests, and holiday calendars among the tasks employees can access through the assistant.",
+ "wpi-request": "Worcester Polytechnic Institute introduced the assistant in May 2024. Employees can open the chat window in Workday to request time off.",
+ "penn-dependents": "Penn lists checking who appears as a dependent among the questions employees can ask the assistant.",
+ "illinois-choose": "Illinois shows employees how the tool uses their answers about needs and budget to recommend a package for the 2027 fiscal year. The state’s enrollment site requires a separate review and acknowledgment before it submits elections.",
+ "river-choose": "Great River Health offers the assistant to new employees choosing a plan. Its guide for 2027 also directs employees to Nayya for help understanding how plan changes affect them.",
+ "ndnu-choose": "The university’s 2026 open enrollment presentation shows how employees can use Help Me Choose inside ADP TotalSource. The tool personalizes the recommendations.",
+ "crowe-duplicate": "A payroll and benefits specialist at Crowe BGK uses the tool to check whether an employee received two reimbursements for the same wellness or other benefit.",
+ "hazel-hours": "A Hazel Health manager asked the assistant to compare hourly employees’ timecards with their historical averages across pay periods and flag unusual entries for review.",
+ "livetech-compare": "Livetech’s HR manager uses the tool to prepare payroll reports and compare monthly, quarterly, or annual figures.",
+ "steel-help": "Steel Supply’s HR director uses the assistant to ask how to find and use features in the HR system.",
+ "steel-clock": "Steel Supply employees can clock in with facial recognition in the tool. The company uses those time records for weekly and biweekly payroll.",
+ "kwh-hotline": "KWH Group employees can report serious harassment or discrimination in their own language. The group’s Ethics Line uses the tool and offers machine translation. The compliance team can involve local specialists or outside investigators.",
+ "heraeus-phone": "At Heraeus, a phone report is transcribed and, when needed, machine translated into German or English. The tool sends reports to the Integrity Office. Staff check whether the information warrants investigation.",
+ "inpost-hotline": "InPost’s 2021 annual report describes employees using the tool to contact the compliance officer anonymously by app or web. The platform could translate reports into English when needed. The officer remained responsible for communicating in a language the reporter understood.",
+ "nala-summaries": "NALA employees opened self and peer reviews in Slack with an AI summary of the person’s work from the tool. An engineering manager also used the summaries to recall what each direct report had delivered before writing feedback.",
+ "nala-calibration": "Before NALA’s calibration meeting, the tool flagged reviews where the rating and the explanation appeared inconsistent. The people team compared each manager’s ratings with the company average and could trace changes to a rating.",
+ "rho-drafts": "Rho’s finance chief described using the tool to prepare a review draft and then editing the wording. The company used the platform for employee, peer, and manager reviews in the same cycle.",
+ "allwhere-reflection": "Employees at allwhere used the tool in Slack to recall accomplishments and expand on brief answers. One employee described entering the main points and letting the assistant organize them into a summary.",
+ "yale-summaries": "In September 2025, Yale profiled an associate director in Environmental Health and Safety who used the assistant to summarize annual performance reviews.",
+ "electrolux-patterns": "Electrolux introduced the tool in the UK in February 2019 and expanded to other countries. Its audit team can identify recurring issues involving the same employees and decide where to tighten policy.",
+ "tamu-conduct": "Texas A&M University auditors use the tool to identify repeated policy issues by employee. They review correspondence with the employee, target training to common problems, and decide when to consider discipline.",
+ "idexx-clarify": "IDEXX auditors use the tool to prioritize unusual card activity by risk and confidence. Auditors can ask employees for clarification or send policy reminders. The system preserves the exchange even after routine email expires.",
+ "absolute-handoff": "At Absolute Staffers, the tool assigns follow-up tasks from meetings. Credentialing specialists can open the candidate’s record to see what recruiters discussed and what remains outstanding.",
+ "focused-credentials": "Focused Staffing Group uses the tool to read issue and expiry dates and flag discrepancies in licenses and clearances. Its credentialing team reviews every document before it appears in a candidate file sent to a client. The system tracks renewals after approval.",
+ "hunter-expiry": "Hunter AHP uses the tool to track compliance files for allied health candidates. The supplier describes AI and optical character recognition reading uploaded documents, identifying expiry dates and prompting reminders before credentials lapse.",
+ "info-leave": "Infocenter employees use the assistant in SuccessFactors Employee Central to request vacation, follow its progress, or cancel it. Managers can approve absences in the same chat.",
+ "dmcc-letters": "DMCC employees request HR letters through the assistant. The team used rules from Fusion HCM to rebuild the checks on incoming requests.",
+ "dmcc-policy": "DMCC connected its HR policy documents to the assistant and OCI Generative AI so employees could ask questions in their own language.",
+ "globo-help": "Globo employees use the assistant to find information the company makes available to staff after bringing five businesses together.",
+ "psu-balance": "Penn State shows employees how to ask the assistant about vacation or available time off. The chatbot returns balances by leave type.",
+ "eah-schedule": "East Alabama Health implemented advanced scheduling in the system. Employees can schedule themselves, swap shifts, and select open shifts that carry an incentive.",
+ "idemitsu-roles": "Idemitsu Kosan used AI to turn descriptions of department responsibilities and goals into job descriptions and skill requirements across the company.",
+ "idemitsu-profiles": "Idemitsu Kosan uses the tool to extract skills from existing HR data on employees’ work histories, strengths, and experience. HR compares these skills with the requirements of open roles.",
+ "ibm-payslip-file": "An IBM employee asks AskHR for a pay slip. The tool searches the document store connected to SAP SuccessFactors. AskHR returns the file in the conversation.",
+ "mejuri-config": "Mejuri’s People Programs lead asks the assistant how to set up a new process and how to proceed when she encounters a problem in Bob.",
+ "inven-import": "Inven exported its data from HiBob and gave the file to the tool in chat. The receiving agent created the employee records directly in the new system.",
+ "huuva-import": "When Huuva moved from HiBob to the tool, its operations lead supplied data that still needed cleanup. The agent asked questions in chat and she confirmed the details before the import went through.",
+ "faculty-reviews": "Faculty rolled out the tool for 309 employees in spring 2025. Employees and managers use AI during reviews, drawing on feedback collected throughout the year. An employee highlighted the value of the summaries.",
+ "faculty-calibration": "Faculty uses the tool during calibration, when managers compare evaluations across teams. Its technology chief reports that this step took less time after the rollout.",
+ "faculty-agendas": "After reviews at Faculty, the tool uses each person’s goals and feedback to generate questions and an agenda for the employee and their manager.",
+ "crisp-unpaid": "Crisp used the tool to build a rule from a written instruction. When someone logs an employee change, the rule checks that person’s closed sales in Salesforce and flags unpaid or unverified commissions in Slack.",
+ "microblink-rules": "Microblink’s People team uses the tool alongside the Deel Knowledge Hub to research local employment requirements as it expands into new countries.",
+ "marista-notes": "Grupo Marista uses the tool to extract dates, diagnosis codes, and signatures from medical certificates. The supplier reports processing more than 200 certificates a day and sending data to HR systems.",
+ "foundry-check": "Foundry Commercial’s human capital leader describes using AI to question the accuracy of particular data points in the tool before making recommendations to the CEO.",
+ "matsuya-promotion": "Matsuya Foods used the tool to interview prospective store managers against shared criteria. Staff turned the interview reports into materials for the committee that decides who advances.",
+ "mufg-transfer": "MUFG Bank tested a search and recommendation tool for transfers. HR could compare employees’ skills with the requirements of posts under consideration using the tool.",
+ "ummc-mobile": "The medical center instructs employees to ask the assistant about contact changes. Choosing home contact information opens the form where the employee enters a mobile number, sets its visibility, and submits it.",
+ "penn-photo": "Penn employees can ask the assistant to change a profile photo. The response links to the screen where the employee can make the change.",
+ "fukuoka-special": "Hospital staff use the assistant to check leave rules when the administrative office is closed. The team regularly sees questions about how many days of special leave staff can take.",
+ "fukuoka-bonus": "Fukuoka Rehabilitation Hospital staff ask the assistant about bonuses. Administrators see an increase in those questions around the time bonuses are paid.",
+ "studyplus-knowledge": "Each month a Studyplus routine uses the assistant to review primary sources for changes relevant to the HR team. It proposes additions to the internal knowledge base.",
+ "sweetcorns-time": "The owner of Sweet Corns in Japan photographs handwritten time sheets. The assistant reads the entries into Excel using local notation for breaks, meals, canceled shifts, and manager corrections.",
+ "sweetcorns-rate": "While reading the payroll workbook, the assistant flagged a new employee’s blank hourly rate that would have yielded zero pay. It also identified a formula pointing to the wrong column for holiday hours.",
+ "lightspeed-agenda": "The tool generated discussion agendas with AI using the participants’ skills, experience, and goals. Lightspeed used them to prepare mentoring sessions.",
+ "uiowa-roleplay": "University of Iowa staff can use AI Role Play to rehearse feedback and difficult conversations before speaking with a colleague.",
+ "oregonstate-coach": "Oregon State HR shows employees how to use the AI coach to brainstorm topics, search for resources, and organize content around a goal.",
+ "hearst-reflect": "A Hearst talent leader described using the assistant to think through a team meeting that had gone poorly before discussing it with her own manager.",
+ "vml-thrive": "At WPP agency VML, employees use the assistant to prepare for THRIVE career discussions. The coach asks them to identify contributions and consider how to present them to their manager.",
+ "costa-pairing": "A Costa Coffee store manager shared observations about team dynamics with the assistant. The coach helped her rethink shift pairings and the manager adjusted the schedule.",
+ "solasto-risk": "In 2017 Solasto began using the tool to analyze comments new hires wrote on interview forms. It flagged concerns even when interviewers had found no reason to intervene.",
+ "brex-recap": "Brex employees use the tool to combine a transcript and their own notes. A dedicated one-on-one template organizes the recap separately from templates for sales calls and hiring interviews.",
+ "park-agenda": "At Suginami PARK, the tool uses earlier meetings and the clinic’s goals to suggest an agenda. Employees select what they want to discuss at the start of their one-on-one.",
+ "park-recap": "The tool condenses a one-on-one into a single note and emails it to the staff member. The clinic director says this has encouraged staff to read back what was discussed.",
+ "park-review": "The tool draws on staff updates and meeting notes to draft an evaluation. The clinic director describes adding details to the draft and sometimes using much of it as written.",
+ "park-goals": "The director at Suginami PARK used three versions suggested by the tool to compare highly numerical goals with more qualitative ones, then discussed expectations with staff.",
+ "suzuyo-present": "After rotations, new hires practiced presenting their findings to department heads. The tool summarized what they said and asked questions to help them prepare for the live presentation.",
+ "suzuyo-hr": "Suzuyo’s HR team also uses the tool to rehearse presentations to executives. The HR team describes this separately from training for new employees.",
+ "uluru-customer": "At ULURU, a newly hired engineer used the tool as a simulated customer to experience a sales conversation and bring a customer perspective to product development.",
+ "element-candidates": "Recruitment consultants at Element HRC practiced career interviews with the tool. They received feedback on whether they explored a candidate’s motivations beyond the first answer.",
+ "en-product": "At en Inc., first-year advertising sales staff used the tool after learning about a product. They could try explaining it and identify gaps in their knowledge before customer meetings.",
+ "pharmab-themes": "A Pharmacy Alberta leader uses the tool to identify changes and themes across Officevibe feedback, then chooses which findings to share in monthly communications. She still reads the individual comments.",
+ "pharmab-reply": "At Pharmacy Alberta, managers use the tool to help phrase responses to employee feedback. Leaders explain what they plan to do and sometimes why they decided to leave something unchanged.",
+ "evora-analyze": "Evora Hospice used custom surveys to ask about changes at work, psychological safety, and work-life balance. The tool surfaced themes across the written responses for leaders to review.",
+ "evora-reply": "Evora Hospice managers used the tool to prepare responses to feedback.",
+ "sportbop-board": "Sport Bay of Plenty leaders use the tool to interpret themes in Officevibe feedback. They take selected measures into strategic planning and report some to the board.",
+ "nb-posture": "After an internal AI review, New Balance adopted the tool for video assessments in manufacturing, distribution, offices, and home workspaces. One manufacturing team compared seated and standing setups.",
+ "koppers-drums": "At Huntington, West Virginia, a safety specialist used the tool to compare ways of rolling heavy drums. The team shared the lower-scoring method internally. The original six-site pilot grew to twelve sites.",
+ "latham-return": "A returning employee said an assignment aggravated an earlier injury. Latham used the tool to assess the task. The vendor says the recorded movements scored as low risk and no claim followed.",
+ "psc-posture": "Safety staff at Pacific Southwest Container upload phone videos to the tool. A skeletal overlay and color-coded scores highlight joint positions for the assessor to review with workers.",
+ "wwt-lift": "World Wide Technology used the tool to evaluate employee posture and justify buying lifting equipment. A safety specialist compared a task performed by hand with the same task using the purchased equipment.",
+ "neovia-traffic": "The tool flagged a close encounter where workers and vehicles shared a congested space. Neovia reviewed the surrounding footage and changed the area from two-way to one-way traffic.",
+ "piston-rollers": "Piston and the tool marked roller conveyors as areas closed to pedestrians in the camera system. The team monitored how often employees walked on the rollers and used the findings in safety discussions.",
+ "msi-clips": "M S International used the tool to surface clips automatically across five locations. Leaders reviewed repeated actions that previously looked like isolated events and discussed the examples with employees.",
+ "carlex-vest": "At the Vonore, Tennessee plant, Carlex piloted the tool on 12 cameras. The system flagged gaps in vest use around breaks and shift changes. Managers followed up through meetings, training, and notices. In July 2026, Carlex announced plans to close the Vonore plant.",
+ "carlex-traffic": "The tool alerted the Vonore team when forklifts passed close to pedestrians. Carlex redirected traffic and marked more distinct walkways during the pilot. In July 2026, Carlex announced plans to close the Vonore plant.",
+ "ab-traffic": "AB Agri used the tool at a pilot site to map routes across the yard over time. The safety team checked how well traffic rules fitted actual movements at busy times.",
+ "amcor-forks": "Amcor Rigid Plastics used the tool to identify interactions between forklifts and people on foot that safety staff might miss during periodic observations.",
+ "recast-equity": "Recast Software’s people team uses the tool to combine Pave compensation data with employee records. A dashboard shows how pay varies by gender and ethnicity at each job level.",
+ "autodesk-comp": "Autodesk’s total rewards team uses the assistant to bring internal compensation materials and market data into the same analysis. Analysts use Playbooks and Analyze Mode to get another perspective before making a decision.",
+ "ignite-promotions": "Before a promotion review, Ignite Reading uses the tool to identify high performers whose pay falls in the lower half for their role and tenure. HR can then check raise history and decide whom to follow up with.",
+ "ignite-capacity": "Ignite Reading uses the tool to compare offer letters with actual starts and to check attrition across tutor groups. The team finds that an average of 63% of tutors who receive an offer start work. When one group shows zero starts, the tool points to rescheduled start dates.",
+ "ignite-checks": "Ignite Reading’s people operations team uses the tool to count active, part-time hourly employees whose last background check is more than two years old. The query pairs Checkr clearance dates with current employment records.",
+ "ignite-tickets": "Ignite Reading uses the tool to group HubSpot tickets by department, category, and owner. The people operations team compares spikes in requests with tutor start dates, program launches, and system changes.",
+ "pdw-review": "PDW uses the tool to walk senior leaders through promotion reviews one question at a time. The assistant flags vague statements and asks for supporting evidence. The reviewer approves each answer and checks the full review before submission.",
+ "recast-promotions": "Recast Software’s chief people officer uses the tool to generate workforce reports. A follow-up prompt changes the view to examine how promotions vary over time.",
+ "serve-robotics-promotions": "A Serve Robotics HR partner uses the tool to compare promotions and time to promotion across markets. The report also shows which employees have yet to receive skills training.",
+ "rippling-remote": "A Rippling HR team member asks the assistant about an employee’s request to work from Italy for six weeks. The assistant retrieves the internal policy, applies it to the requested stay, and flags tax follow-up.",
+ "rippling-takehome": "Rippling’s HR team describes how employees use the tool to investigate a smaller paycheck. It checks payroll history, benefit elections, pension contributions, and one-time changes to explain the difference.",
+ "rippling-reports": "Rippling’s HR team uses the tool to prepare editable reports for leadership meetings. In one example, an HR team member uploads a photo of a hand-drawn sketch and the assistant builds the chart.",
+ "affinity-retention": "An HR systems specialist at Affinity.co asks the assistant for fiscal-year retention rates by department. The tool returns the reports with observations about individual departments.",
+ "suvida-turnover": "A Suvida Healthcare people partner uses the tool to look up attrition for a particular department. The search gives HR a way to answer a team-level question without preparing a separate dashboard.",
+ "martin-feedback": "At Martin Family Farms, Spanish-speaking employees and English-speaking managers use the tool on their phones. It translates in both directions so workers can raise concerns and hear a supervisor’s response.",
+ "hoban-safety": "In HOBAN Construction’s pilot, the tool translates an instructor’s spoken Korean as the class runs. Workers can follow the lesson on a phone or a site display and hear the translation aloud.",
+ "hoban-notices": "In HOBAN Construction’s pilot, site managers write safety bulletins and work instructions. The tool translates the notices, and workers scan a QR code or open an app to read them in their language.",
+ "warabi-rules": "Warabinosato staff use the tool to explain procedures, forms, and company rules. A Vietnamese employee uses the device to ask a supervisor follow-up questions about unfamiliar work.",
+ "tamamiya-hygiene": "A Tamamiya Foods trainer uses the tool to explain cleaning procedures and contamination risks in Vietnamese. Staff can review the translation history to check which instructions they cover.",
+ "suzuki-portal": "Suzuki’s employee portal carries management updates, security guidance, and company rules. The tool translates Japanese pages into English for staff at headquarters. HR directs editors to publish the translation without routine edits.",
+ "mhc-intranet": "Mitsubishi HC Capital uses the tool to prepare English versions of its Japanese intranet pages. A team member checks the translation and publishes it manually so local offices can read the same update.",
+ "nrs-news": "A two-person team at NRS publishes an employee newsletter. The tool prepares English and Simplified Chinese versions, and the editors look them over before publication.",
+ "daifuku-news": "Daifuku uses the tool to translate employee news into Korean as soon as a Japanese article appears. The communications team now publishes the Korean edition in-house.",
+ "suntory-practice": "Suntory summarizes an improvement from a plant in Japanese. A specialist translates the summary into English, and the tool translates the English page into five more languages. Other plants use the examples in study sessions.",
+ "maruti-leadership": "Maruti Suzuki uses the tool to assess employees against the company’s leadership requirements. AI assessments bring together judgment tests, case studies, and simulations. Leaders use the results in development and succession discussions.",
+ "ahcl-plans": "Abdullah Hashim uses the tool to review 540 employees on a nine-box grid that combines performance and potential. The results feed AI-assisted development plans and help leaders prepare for succession discussions.",
+ "carthago-teams": "Carthago employees use the tool to talk through team tensions, competing demands, and stress as they arise. They can also take more complex situations to a human coach.",
+ "carthago-actions": "Carthago employees use the tool to turn a coaching conversation into specific next steps. The coach generates actions tied to the employee’s goals so they can try a new behavior at work.",
+ "netapp-thrive": "NetApp combines professional coaching with AI personalization for managers and directors. Its Thrive program focuses on areas such as inclusive leadership and strategic thinking.",
+ "rolls-training": "A small group of Rolls-Royce HR practitioners tests the tool to research topics and draft training materials. The learning leader illustrates the process with a manager’s request for team communication training. HR can adapt the outline to the team.",
+ "bayer-negotiations": "Bayer’s procurement teams use the tool for AI negotiation training as the company expands its conversation practice program beyond intercultural communication.",
+ "ur-manager-practice": "United Rentals gives sales managers a separate exercise. Managers use a role play to practice what they would tell a sales rep about a recorded customer conversation.",
+ "kingfisher-bq-showroom": "At B&Q, members of the showroom and training teams test the tool. An AI character responds to the employee’s words and gives feedback before the employee tries the conversation with a customer.",
+ "snowflake-objections": "Snowflake salespeople rehearse an updated pitch and handle simulated objections that vary by industry and conversation style. The tool scores the exercise against a rubric and gives immediate feedback in the rep’s own language.",
+ "nivoda-first-calls": "New sales hires at Nivoda use the tool to practice opening a call and responding to objections. They can return to a difficult moment and try again with AI feedback. Nivoda requires certification before reps contact real prospects.",
+ "klaviyo-pitch": "Klaviyo salespeople use an AI buyer to rehearse a new sales message at kickoff. They practice discovering customer needs and delivering the pitch, then can listen to examples from top performers.",
+ "klaviyo-report": "Klaviyo’s program manager asks Kota for a report on team performance. The AI agent summarizes where the team stands and suggests what to cover in coaching and feedback.",
+ "vanta-practice": "New Vanta sales representatives practice cold calls with AI buyers. Reps rehearse how to respond to objections from founders and chief information security officers and can try a different answer right away.",
+ "zapier-recap": "Zapier’s design team uses the tool to summarize one-on-ones. After the call, the AI notepad suggests a folder for the notes so a participant can find a takeaway or check the transcript later.",
+ "vanta-recap": "A Vanta leader uses the tool for internal calls, including one-on-ones. The AI notepad combines the leader’s own notes with the transcript to produce a summary of discussion points and action items.",
+ "kaikatsu-reflect": "New hires at Kaikatsu Frontier record what they notice, think, and do each day. The AI coach asks questions that help employees reflect and choose a next step. Training staff review the entries before a short one-on-one about every three weeks.",
+ "fennia-survey": "Fennia managers receive an AI summary and recommended actions when survey results arrive in the tool. They can ask the AI follow-up questions and involve HR when an answer needs interpretation. Managers lead the discussion with employees.",
+ "ibm-hiro-approvals": "At IBM Consulting, the tool collects managers’ nominations and retrieves employee records from Workday. It starts the approval process, tracks progress, and prepares the results for HR to review and approve.",
+ "ibm-acquisition-import": "IBM uses the tool to load employee data from an acquired business into multiple databases. The agent helps place the incoming employees in the existing organization.",
+ "ibm-acquisition-teams": "During acquisitions, IBM uses the tool to create supervisory groups in Workday and SAP SuccessFactors. These groups connect incoming staff to departments in IBM’s organization.",
+ "ibm-classes": "IBM training organizers use the tool to find upcoming classes with low enrollment. They can promote a session, cancel it, or contact participants from the same interface.",
+ "takenaka-practice": "Takenaka pilots the tool with managers who practice responding to an employee seeking career advice. AI reviews their written replies and gives feedback on listening, respect, and possible bias using a five-point scale.",
+ "hankyu-leave": "Hankyu Railway pilots the tool so employees can type questions about childcare leave, annual paid vacation, and allowances. The assistant replies directly instead of sending each question to the same staff members.",
+ "ashirvad-pulse": "Ashirvad surveys new hires during their first 180 days and collects feedback from established staff. The assistant displays patterns by group and recommends actions for the team to consider.",
+ "oreno-policies": "After a merger, Oreno uploads revised work rules to the assistant. The team limits which materials employees can see by location and employment type, so staff can ask questions during late shifts and weekends.",
+ "trox-pay": "Employees at TROX do Brasil ask the assistant about pay statements through WhatsApp. The HR manager reports that fewer employees need to visit HR in person to get that information.",
+ "sabemi-pay": "At Sabemi, employees use the tool on WhatsApp to request pay statements and information about their thirteenth salary.",
+ "oxxo-help": "OXXO pairs its HR services portal with an AI chatbot. Employees can ask for help directly in the app.",
+ "letter-alerts": "In the program Letter Ride describes, the tool uses machine vision to flag risky behavior. The courier company configures alerts for phone use, rolling stops, and missing seat belts so drivers can respond right away.",
+ "civic-review": "Civic Commercials uses the system in-cab alerts and reviews footage daily. Managers can focus on repeat issues such as speeding or phone use and show drivers what prompts the feedback.",
+ "claro-exit": "Departing employees rate their role, pay, and management and can describe their experience in their own words. The tool uses AI to organize the confidential responses for HR.",
+ "abinbev-brewery-training": "As skilled operators approach retirement, AB InBev uses the tool to turn operating procedures into video lessons. Automated translation lets teams learn the same procedures in different languages. The regional program covers 42 breweries in Asia Pacific.",
+ "japan-posts": "In a study for Japan’s National Personnel Authority, the tool compares employees’ preferred posts and work histories with job duties. It uses those matches and staffing rules to draft assignments for headquarters and regional offices. The researchers identify staff development goals as one factor the model captures only partly.",
+ "pearson-visas": "Pearson’s global mobility team asks the assistant about immigration options for a specific move.",
+ "pearson-locations": "During an incident, Pearson’s global mobility team asks the assistant where employees are located. It generates a location report so the team can identify employees in the affected area.",
+ "rackspace-relocation": "Rackspace’s global mobility team uses the assistant to review a requested move. The assistant sets out the steps for that employee’s situation, identifies local requirements, and lists the fees involved in setting up the move.",
+ "brf-family": "BRF employees in Brazil report a birth or adoption through the tool. The AI assistant collects documents so employees can notify HR about parental leave and request benefits for the child.",
+ "pulmuone-proof": "Pulmuone uses the tool to read documents that support a request for a family-event payment. The workflow can approve the paperwork automatically, saving employees from retyping the date, names, and family relationship.",
+ "misung-marriage": "In a Misung Mpro pilot, an employee asks the assistant what the company provides for a wedding. The assistant retrieves the payment amount, the paid leave allowance, and the service requirement for the cash benefit.",
+ "sds-family": "Samsung SDS employees ask the assistant about support for family events, time off, and business travel. The assistant matches questions in everyday language to HR guidance on desktop and mobile.",
+ "miami-address-guide": "At the University of Miami, employees ask the assistant how to change a home address. The agent interprets the question and offers instructions or a link to the relevant task.",
+ "usfca-name-update": "University of San Francisco employees can ask the assistant to start a legal or preferred name change. The chatbot identifies the relevant task from a question or short phrase.",
+ "usfca-job-details": "University of San Francisco employees can ask the assistant for their employee ID or hire date. The chatbot retrieves the requested detail from the employee’s record.",
+ "northwell-time-help": "Northwell Health employees ask about timekeeping and schedules in AskHR. An Oracle AI agent called MyTime uses HR data from the system to answer them.",
+ "northwell-open-enrollment": "At Northwell Health, frontline employees use AskHR to get answers about benefits. An Oracle AI agent handles open enrollment questions using information from the system.",
+ "elekta-hr-systems": "Elekta’s HR systems team asks the assistant questions about its Workday setup and explores different ways to handle changes. The team’s manager says the guidance helps them decide how to proceed more quickly.",
+ "solutionhealth-release": "SolutionHealth uses the assistant to identify which changes in a new release need review or testing. The team runs the analysis across its Workday environment, which includes HR, payroll, and finance.",
+ "canidium-leave-policy": "Canidium’s HR manager asks the assistant to help draft a parental leave policy. Gia draws on country-specific guidance and includes sources the manager can check.",
+ "boston-dynamics-onboarding": "When Boston Dynamics opens an office, its HR team uses the assistant to draft onboarding checklists and policy documents that reflect local employment requirements.",
+ "boston-dynamics-policy": "Boston Dynamics uses the assistant to look up local employment requirements alongside its internal policies. HR can see how company rules on internal moves or rehiring apply to the question at hand.",
+ "livsmed-research": "LivsMed’s HR team asks the assistant about changes in labor laws across the countries where it operates. An HR business partner says the answers reduce the time spent checking multiple sources.",
+ "giant-eagle-phenom-projects": "A Giant Eagle employee chooses a role to work toward. The tool compares the employee’s skills with the role and suggests short assignments that offer relevant experience.",
+ "inry-employee-benefits": "INRY employees use the system to request benefit changes in a conversation. They can start the update in chat without going back to the old employee portal.",
+ "adecco-viva-copy": "The Adecco Group’s communications team uses the assistant to refine messages for Viva Engage. Its communications operations lead uses the assistant in daily drafting work.",
+ "aqua-live-prompts": "Aqua Finance agents see tips from the tool during customer calls. A check mark confirms when an agent has taken the suggested action.",
+ "icertis-avia-handoff": "Icertis employees ask the assistant about topics such as onboarding, benefits, and payroll. The chatbot checks company knowledge, carries context across follow-up questions, and opens an HR ticket if it cannot resolve the request.",
+ "icertis-dynamic-skills": "At Icertis, the system draws on résumés, LinkedIn profiles, and performance information to identify skills. The company uses the profiles for internal moves, learning recommendations, and workforce planning.",
+ "verida-new-agents": "Verida uses the assistant to guide new employees on live calls from their first day. Agents get help handling complex requests as they learn the job.",
+ "bamboohr-nexus-materials": "BambooHR sales representatives see relevant material in the customer record as they work on a sales opportunity. The tool recommends content for that situation.",
+ "f5-draft-replies": "During F5’s two-week enrollment period, the tool drafts replies to employee emails for the benefits team. Staff can use the drafts to respond to questions about the plan transition.",
+ "zscaler-benefit-spend": "Zscaler’s benefits leader uses the tool to investigate trends in GLP-1 medicines alongside total care costs. The team starts with benefits analytics before testing employee self-service.",
+ "ms-return-guidance": "Microsoft asks the assistant to combine verified HR material on returning to the office into one document. The team supplies that document to its Employee Self-Service Agent ahead of a policy announcement.",
+ "allwhere-manager-evidence": "At allwhere, the tool brings together projects, obstacles, and accomplishments in Slack. Managers use the record to discuss how each employee has grown, including work from early in the year.",
+ "dcm-policy-search": "At DCM Shriram, employees ask the assistant a policy question. The assistant reads the relevant knowledge documents as the question comes in and extracts an answer for the employee.",
+ "dcm-first-year": "DCM Shriram’s corporate HR team designs surveys for a new employee’s first year. The assistant displays responses as they arrive and highlights concerns for the HR team in each business line.",
+ "agl-career-learning": "AGL Energy employees enter their skills and interests in the system. AI recommends learning materials that fit their career goals across AGL’s training libraries.",
+ "ey-project-staffing": "EY uses the tool to match people’s skills with client project needs. Project leaders can consider colleagues whose experience fits the work even if they have never worked together.",
+ "tmobile-employee-skills": "T-Mobile works with the tool to infer employees’ skills and asks employees to validate the suggestions. The company uses the resulting skills data in its internal opportunity marketplace.",
+ "workday-change-feedback": "Before Workday moves employees to Gmail, a leader uses the tool to group and rank concerns from surveys, Slack, email, and help desk tickets. Leaders can trace each theme back to the original feedback.",
+ "workday-change-learning": "Workday uses the tool to help design training for employees with different responsibilities during the move to Gmail. Executive assistants get a dedicated set of sessions.",
+ "bathhouse-coverage": "Bathhouse asks the assistant how to cover gaps at the Atlantic Avenue front desk. It checks schedules across locations, employee availability, and hours already worked before suggesting who could cover each gap.",
+ "bathhouse-summer": "HR asks the assistant when summer vacations will leave a location short of shift managers. It groups planned time off by location, manager, and date so HR can see when to arrange backup.",
+ "mercy-gaps": "Mercy uses the tool to flag scheduling gaps before shifts begin. Staffing teams can draw on regular staff, local and regional float pools, and internal gig nurses to cover openings.",
+ "sysco-defensive": "The system flags hard braking and gives Sysco GB managers video of the incident. When the footage shows a driver avoiding a collision, managers can thank the driver and raise their safety score.",
+ "swire-ppe": "The tool analyzes video at a Swire Coca-Cola facility in Hong Kong to flag gaps in protective equipment use. The safety team can also see when workers climb without proper precautions.",
+ "lowes-companion": "New associates at Lowe’s use the tool on mobile devices to look up product details, check inventory, and get project advice. Experienced associates also use it to learn about products in other departments.",
+ "linkedin-review-rehearsal": "LinkedIn managers practice conversations ranging from a drop in performance to a strong review. The tool gives feedback on tone, empathy, and delivery, then suggests courses for skills the manager can improve.",
+ "kroger-personalized-lessons": "Kroger uses the tool to select short learning activities for individual store associates. Associates can complete the activities on a device at their store and return for more training during the week.",
+ "boston-launch-cert": "Boston Scientific divides a product presentation into five video assignments. The tool scores the submissions so trainers can target follow-up coaching and share strong presentations as examples.",
+ "google-cloud-pitch": "Google Cloud employees respond to simulated objections as they rehearse a services pitch. The tool evaluates the talking points they cover, how they listen, and how they respond. Learners can share their pitch with a colleague for feedback.",
+ "servicenow-annual-cert": "ServiceNow sellers rehearse how they explain the company’s work to customers. The tool uses the same scenario and scoring criteria for each seller and gives feedback before the certification attempt.",
+ "sap-presales-practice": "SAP’s presales team uses the tool to simulate customer conversations. The AI gives each participant feedback on the exchange so they can refine how they speak with customers.",
+ "highspot-practice-review": "Technical account managers at Highspot practice advising customers on new AI features. The tool gives feedback on each submission against a skills rubric. Human reviewers check whether the feedback fits the conversation.",
+ "southern-policies": "Southern Company connected the assistant to PeopleSoft. Employees could ask the assistant about HR policies and access a help desk linked to the ticketing system.",
+ "coforge-practice": "Coforge integrated conversation practice into its leadership development program. Learners use simulated conversations to practice how they would handle interactions with stakeholders.",
+ "psu-plans": "Penn State made the assistant available from Workday for 2027 open enrollment. Employees can review suggestions based on their family and budget before they enroll.",
+ "toyo-tax": "Toyo Engineering chose the assistant after testing three providers. Its HR team counted about 700 year-end tax questions sent to the chatbot, called AKANE, during the 2021 filing period. HR, general affairs, and IT agreed on how to write answers.",
+ "ut-payslips": "UT Group placed the assistant in the app used by its temporary staff. Employees can ask how to read their payslip, what forms to provide at year end, and how to handle health insurance procedures. The assistant answers outside office hours.",
+ "staffservice-insurance": "After its tax support project, Staff Service added the assistant to the portal for temporary office workers. In July 2021, the vendor described at least 270 prepared answer patterns covering questions such as how to join social insurance and when paid leave starts.",
+ "nomura-attendance": "In 2020, Nomura Real Estate Development put the assistant on the attendance entry screen. The team supplied about 300 questions and answers so employees could check how to log time, request holiday work, or apply for a substitute day off.",
+ "georgetown-request": "In March 2024, Georgetown added the assistant to its management system. Employees can enter a short request for time off to get help with the task.",
+ "depauw-choose": "DePauw’s 2024 benefits guide shows the assistant inside ADP’s enrollment process. Employees can answer questions about coverage, lifestyle, health, and finances for guidance or skip the survey.",
+ "idemitsu-training": "Idemitsu Kosan expanded the platform from internal job matching to recommending candidates for selective training programs. HR now uses it routinely for both purposes.",
+ "suzuyo-promotion": "Suzuyo System Technology extended AI interviews from recruitment to internal promotion interviews and management assessments.",
+ "amcor-fall": "Amcor Rigid Plastics connected the monitoring system to existing cameras. Its safety team used AI alerts to identify people working at height who appeared to lack fall protection.",
+ "casestatus-reviews": "Case Status connected the platform shortly before its annual review cycle. Employees received summaries of completed work and answered follow-up questions in Slack to fill in their accounts of the year.",
+ "delta-shift-coach": "Delta expanded the assistant from reviews to mobile coaching. Frontline leaders use it to prepare for handovers and reflect on difficult conversations at ticket counters and in hangars. The coach draws on Delta’s operating principles.",
+ "dmcc-leave": "DMCC employees request leave through the assistant connected to Oracle Fusion Cloud HCM. The implementation team worked on reading dates from messages and rebuilt checks using Fusion’s leave rules.",
+ "bandai-overseas": "Bandai Namco Business Arc uses the generative mode of the assistant to answer questions from employees on overseas assignments. The assistant draws on manuals to explain which rules apply when family members stay home or an employee buys a second car.",
+ "deaconess-shifts": "Deaconess started with an intensive care staffing team and extended the system to nursing and allied health staff. A learning algorithm adjusts hourly incentives to balance the cost of extra pay against the need to fill shifts.",
+ "dena-stretch": "DeNA added a coaching assistant to its evaluation process. Employees discuss draft goals with the assistant and decide what to apply. In December 2026, DeNA reported that about 70% of people setting goals in Moonshot had used the conversation feature.",
+ "chuno-roster": "At Chuno Kosei Hospital, nurse managers check staff preferences and run the system to create the base schedule. They still review pairings and adjust team assignments.",
+ "dokkyo-roster": "Planners at Dokkyo Medical University Saitama Medical Center can rerun the system to compare alternatives while balancing nights and days off. They set priorities for doctors who split their time across departments.",
+ "ribera-start": "Ribera Salud extended its use of the system from recruiting into onboarding. The assistant answers common questions and flags issues that need a person’s attention.",
+ "piston-forks": "At its Marion operation, Piston configured the system to detect missed stops and forklifts pushing several pallets in a way that blocked the driver’s view. Safety staff used reports and video examples to coach employees.",
+ "ultimate-reconcile": "Ultimate Care checks the system twice a week for differences between payroll, services delivered, authorized care, and client billing. Staff investigate where the records disagree.",
+ "godot-cover": "As Godot’s chief technology officer prepares for parental leave, the team puts parts of the system into use. In a Slack exchange, a colleague asks how to handle personal data when a project ends. The agent outlines how to return or dispose of the data.",
+ "juniper-seller-practice": "Juniper Networks embeds the system in training for its sales staff. Sellers rehearse conversations with simulated customers before trying the same skills on the job.",
+ "dial-roster": "Dial Service organized more than 100 shift patterns and codes during setup. The system then matched call center tasks to staff skills and connected the schedule with attendance records.",
+ "nishitetsu-roster": "At a Nishitetsu Care Service facility in Fukuoka, employees enter preferred days off privately by phone. Managers removed the previous limit of three days a month because they could adjust staffing after the system generated the schedule.",
+ "covestro-absence": "In Germany, the system identifies sick leave certificates and reads the dates. When confidence is low, HR can correct the fields or reject the document in Action Center. A software robot then finds the employee in SAP and submits the absence form.",
+ "mainichi-tax": "Mainichi Comnet gave the assistant its annual guide and frequently asked questions for the 2025 year-end tax adjustment. Employees asked the assistant about filing, and HR reviewed their submissions.",
+ "staffservice-tax": "For the 2020 filing season, Staff Service set up the assistant for temporary employees. Common questions covered logging in and which insurance deduction documents to submit. The team combined menu choices with individual answers.",
+ "formula-themes": "Formula E managers receive summaries from the assistant highlighting common themes in performance reviews. They use the summaries to prepare for development conversations.",
+ "mars-questions": "At Mars, members of the people analytics team who translate business questions into data requests now ask the assistant directly. They can follow the same employees across recruiting, learning, and performance records. Access depends on the person’s role.",
+ "homewell-exclusions": "At the Greenville, North Carolina franchise, the assistant calls and texts caregivers about open shifts. It uses the agency’s records to exclude pairings the team has already ruled out.",
+ "misung-parental": "In a proof of concept, Misung Mpro tests how the assistant explains parental leave. The assistant retrieves the child’s age and school-year criteria, covers adoption, and explains how length of service affects eligibility.",
+ "ninjatech-pay-inputs": "NinjaTech AI’s HR lead gives the assistant contractor hours and tax amounts for Australian payroll. It asks follow-up questions when details are unclear and enters the figures in the corresponding payroll fields.",
+ "rackspace-holidays": "Rackspace HR provides the assistant with a holiday schedule template. The assistant creates a calendar for each country, which HR uses to prepare its annual holiday schedules.",
+ "crisp-overage": "Crisp gave the assistant instructions to build a check against each employee’s commission target. Once payments for the year exceed that target, a Slack message shows the target and the amount paid.",
+ "qs-comments": "Each month, a QS people leader reports pulse survey findings to the executive team. She now prompts the assistant inside the platform instead of exporting comments to a separate assistant.",
+ "waterford-drafts": "Waterford.org employees ask the assistant for help writing performance reviews. They draw on earlier feedback and updates to organize examples and refine their responses.",
+ "liveramp-reviews": "LiveRamp employees use the assistant inside the review form to start writing. It helps them connect comments to goals, earlier feedback, and one-on-one discussions.",
+ "waterford-agent-coaching": "Waterford.org employees ask the assistant how to handle situations at work. They use the conversation for coaching alongside the help they get preparing written feedback.",
+ "iowa-absence": "In December 2025, Iowa directed state employees to the updated assistant to ask HR questions and request time off in the same conversation.",
+ "icertis-recognition-teams": "At Icertis, the assistant prompts managers and peers in Teams to recognize colleagues. Employees link each recognition to a company value, and the records flow into Oracle daily.",
+ "rgf-identity": "At RGF Staffing, the system extracts fields from passports and other identity documents. The onboarding system compares them with the information each worker entered and flags discrepancies for review.",
+ "perk-new-hire-help": "New hires at Perk can ask AI agents for onboarding help in Slack. The agents use employee context from Bob to tailor the response.",
+ "perk-help": "Perk uses AI agents to answer staff questions in channels including Slack. Bob supplies employee information that helps tailor support.",
+ "ibm-hirocandidates": "IBM’s assistant gathers performance history, earlier evaluations, and skills. It applies IBM’s promotion criteria to suggest candidates. Managers review those options and decide whom to put forward.",
+ "ibm-expense-review": "IBM’s assistant looks for unusual expense entries, contacts employees by email, and handles questions. The workflow also supports recording and recovering overpayments.",
+ "hsbc-skills-blueprint": "In a pilot, HSBC’s Data Analytics Office compares the skills in its 2028 plan with skills the system infers from employees’ work. The team uses gaps to decide when to retrain staff, look for internal candidates, or hire externally.",
+ "square-enix-portal": "Square Enix posts announcements, department news, and training information on an employee portal that changes five or six times a day. Editors choose which Japanese updates the system translates and publishes automatically in English.",
+ "ab-gear": "Video analysis helped AB Agri spot employees wearing dark coveralls over high-visibility garments to protect them from contamination or wear. Teams reviewed anonymized clips and discussed alternatives.",
+ "lcwaikiki-hr": "Employees can ask an agent about payroll or request leave in a conversation.",
+ "zapier-self-review": "A Zapier engineer connected the coding assistant to Glean through Zapier MCP. From Cursor, the engineer can use previous reviews, company records, and personal achievement notes to draft a self-review in the required format.",
+ "rippleworks-checkins": "Rippleworks gives managers access to the coach between live classes. They can bring an upcoming performance check-in or a challenging conversation to the coach before they sit down with an employee.",
+ "idemitsu-moves": "Idemitsu Kosan says placement discussions using the platform led to transfers for employees who had previously gone unnoticed. In 2026 HR also began using it to prepare the 2027 placement round.",
+ "tauron-files": "At TAURON Customer Service, the document processing tool in UiPath IXP helps classify personnel documents and group related pages after text recognition. Staff verify and approve the sets.",
+ "bjs-benefits": "BJ’s Wholesale Club offers a benefits service to help employees find the right program and get answers by chat. Its HR chief described how employees in stores and distribution centers can reach a benefits service without a company computer.",
+ "zero-documents": "At Zero, a Helsinki software startup, employees ask the AI bot in Slack about their tenure and documents such as contracts and option agreements. The information previously sat in several places.",
+ "republic-safety": "AI cameras alert drivers in the cab. Managers use the driving data to discuss lapses in attention and recognize safe driving.",
+ "pacira-practice": "Pacira sales staff rehearse conversations with healthcare professionals using role plays. Trainers spot-check submissions for technical accuracy and unsupported claims.",
+ "zscaler-benefits": "Zscaler tested the employee benefits assistant with a group joining through an acquisition involving 500 people.",
+ "mahindra-pay": "Mahindra Finance employees can use MyPal, the company’s assistant, to retrieve payslips and Form 16 tax certificates while working in the field.",
+ "tril-pay": "Tata Realty and Infrastructure employees use Genie, an assistant in Microsoft Teams, to download payslips and Form 16. Employees previously relied on HR business partners to retrieve the documents.",
+ "vil-cases": "After a merger, Vodafone Idea replaced several support channels with AISHA, an assistant. Employees start with AISHA for policy, payroll, and insurance questions. Unresolved questions become tickets for follow-up.",
+ "wilhelmsen-practice": "Wilhelmsen adapts scenarios to a customer, product, or competitor. Managers review the AI feedback. One employee preparing for a sales role repeated a scenario to practice business English.",
+ "onevision-support": "OneVision’s trainers use product documentation and procedures to build troubleshooting exercises. Trainees practice diagnosing a fault and deciding whether phone support can fix it or a technician needs to visit.",
+ "onetouch-support": "OneTouch Direct’s quality manager reviews agents’ calls and chats, identifies where each agent needs help, and creates short exercises. New hires use them while mentors help them adjust to live conversations.",
+ "livefit-feedback": "Live Fit Gym’s HR team and managers use the AI writing assistance to reword feedback. HR also uses it to prepare sensitive messages, including emails about workplace accommodations.",
+ "liquid-match": "After each payroll cycle, an agent calculates and records the expense for Liquid AI’s contribution to employees’ 401(k) accounts. The finance team built a separate agent for bonuses.",
+ "liquid-bonuses": "Liquid AI’s finance team uses an agent to combine department data from Rippling with its own bonus method. The agent calculates and posts the amounts each cost center should set aside for bonuses.",
+ "brightbridge-ramp": "BrightBridge uses the live guidance to show new hires the same steps followed by experienced staff. The prompts include work to finish before taking another call.",
+ "pima-scorecards": "Pima Medical Institute’s contact center managers use the quality tools and Call Explorer to score selected behaviors. They can investigate problems quickly and recognize strong results in team reporting.",
+ "crisp-merit": "Crisp’s people operations manager built a workflow that compares performance ratings, pay position, and compensation history with each manager’s budget. It models base pay and target cash amounts for managers to review.",
+ "adecco-helpline": "Adecco runs a customer harassment helpline for the Tokyo Metropolitan Government. Advisers use transcripts and recordings to document consultations. A second adviser can listen live and take over if a call becomes difficult.",
+ "ncdmm-reviews": "At the National Center for Defense Manufacturing and Machining (NCDMM), employees and managers use the AI editing option to refine what they have written in review forms.",
+ "figo-scoring": "Figo replaced a small sample of calls with scoring across incoming calls. Supervisors use the results to discuss performance with employees and identify what to work on next.",
+ "dialog-scoring": "At Dialog Direct a manager suspected that staff were slow to follow up with customers. A review of scorecards narrowed the concern to a few employees. Managers spoke to those individuals and used the reports to recognize strong performance.",
+ "medallion-readiness": "Medallion’s people operations manager built a weekly check for incoming US employees. It brings together document, employment eligibility, background check, and laptop status, updates a tracker, and prepares a summary for HR.",
+ "faropoint-review": "Faropoint HC’s HR business partner built a skill that compares payroll runs with HR reports and prepares an Excel checklist for review. She credits the check with uncovering an earlier overpayment and saving $1,000.",
+ "circleci-pto": "CircleCI uses a second agent to apply different countries’ paid time off policies and post the resulting expense entries to NetSuite.",
+ "retailnext-checkins": "At RetailNext, the assistant gathers each employee’s recent contributions in Slack before a monthly check-in. An engineering director said it also suggested areas for improvement he had not considered.",
+ "walthall-bonus": "Walthall Oil uses the AI cameras across its fleet. Its Professional Driver Incentive Program ties bonuses to driving performance using safety data and video footage.",
+ "pfx-coaching": "Pet Food Experts uses alerts in virtual and managed coaching. A peer-led safety team meets weekly to review footage and discuss what caused incidents. New drivers learn the system during onboarding.",
+ "atb-guidance": "The administrator at Around the Block Health Care uses the AI workflows for compliance guidance while managing provider credentials, training, and policies.",
+ "idemitsu-openings": "In a 2024 trial, Idemitsu Kosan compared matches with the HR team’s own selections for internal openings. The system surfaced additional candidates and the team moved into routine use.",
+ "inven-contract": "Inven’s Head of People uploads a signed contract in chat. An agent reads it, creates the profile, attaches the contract, and starts tasks including laptop requests and calendar invitations.",
+ "inven-probation": "When a new hire reaches two months at Inven, an agent reminds the manager and puts a check-in on the calendar.",
+ "studyplus-allowances": "Studyplus HR runs a command to turn travel allowances, commuting allowances, and reimbursements into a file formatted for bulk import into freee HR.",
+ "studyplus-clinic": "Twice a week, a scheduled routine checks booking form responses for new hire medical exams. It prepares a list for the clinic and a draft email for HR.",
+ "studyplus-firstday": "Studyplus runs a daily routine to find employees starting that day who have yet to receive instructions for a health exam. It sends a Slack message and Google Apps Script updates the tracking sheet.",
+ "studyplus-replies": "During business hours, a routine checks the employee inquiry form every 30 minutes. It uses prior answers and the internal knowledge base to prepare replies.",
+ "studyplus-policy": "An HR specialist at Studyplus starts a review of a proposed policy. The assistant considers employee concerns, operational risks, and questions a labor specialist might raise.",
+ "explaza-time": "EXPLAZA uses an agent to remind employees to supply attendance information. A person checks the collected data before it goes to the external payroll specialist.",
+ "explaza-send": "Once a person checks and approves attendance data, a workflow at EXPLAZA passes it to the outside firm that prepares payroll.",
+ "explaza-journal": "EXPLAZA uses automated workflows to move the returned payroll register through a spreadsheet and into accounting software as journal entries.",
+ "uiowa-challenge": "Iowa HR directs staff to the AI Coaching feature. Employees describe a situation and receive guidance drawn from the course library.",
+ "nb-coach": "New Balance assessors use the visual feedback to discuss habitual postures with employees and help them spot movements they might want to change.",
+ "latham-conveyor": "Video analysis highlighted repeated bending as employees folded products. Latham used that finding to teach employees to wait for the belt to bring each item within reach.",
+ "sika-replay": "During a trial at five sites in eastern Canada, Sika employees watched their own movements alongside the AI analysis. Some changed how they reached for materials after seeing the recording.",
+ "neovia-pump": "Footage showed employees repeatedly moving heavy storage frames by hand. Neovia introduced pump trucks and used the system to monitor the same task afterward.",
+ "americold-lifts": "An Americold supervisor used clips and analytics to discuss how employees lifted heavy boxes. The supervisor described moving from discipline toward coaching in those conversations.",
+ "delifresh-fatigue": "Delifresh enabled drowsiness alerts on AI Dash Cams. Drivers reviewed footage of their own behavior, and managers offered briefings, classroom training, and individual coaching.",
+ "leading-milestones": "The HR services director at Leading Educators uses one prompt to list new hires, birthdays, and work anniversaries for the month. The director can run the request from the dashboard without changing date filters in separate reports.",
+ "transcosmos-panels": "At its annual internal event, transcosmos runs panel discussions in four rooms at the same time. Attendees open a link or scan a code on a phone to follow translations in Japanese, English, Chinese, or Korean.",
+ "warabi-bulletins": "At Warabinosato, staff point a camera at bulletin boards and announcements to explain the text in Vietnamese. The team can share the Japanese notice without preparing a second copy each time.",
+ "askul-paperwork": "ASKUL LOGIST staff use a handheld device when employees bring in forms or ask for help. Staff and employees take turns speaking so each side can clarify details.",
+ "bayer-internal-interviews": "Bayer employees moving to new roles within the company use AI role plays to rehearse interviews as candidates. The practice builds on an existing communication training program.",
+ "ur-sales-practice": "United Rentals gives sales representatives a small set of scenarios and varies the simulated customer. Reps use AI feedback to improve across attempts, and managers continue to give feedback as well.",
+ "klaviyo-create": "Klaviyo’s training team gives existing resources to Kota, the AI agent. Kota turns the materials into a practice scenario that the team reviews and adjusts before salespeople use it.",
+ "caster-leave": "Caster builds a chatbot that answers questions about maternity and parental leave, required forms, and returning to work. Staff can still contact HR when the answer depends on a local childcare deadline.",
+ "ashirvad-days": "Employees at Ashirvad use HR Buddy, an assistant, to check their leave balance in Hindi, Telugu, Kannada, or Malayalam. The assistant is available through WhatsApp, mobile, and desktop.",
+ "mahindra-days": "Mahindra Finance employees use MyPal, the company’s assistant, to check their leave balance and holiday calendar. The mobile app gives field staff access without returning to an office.",
+ "denali-praise": "AI identifies examples of safe driving in Denali’s fleet and passes them to Samsara Recognition. Drivers receive praise tied to their performance.",
+ "denali-warnings": "At Denali, AI Dash Cams flag risky driving and alert the driver inside the vehicle while there is still time to change course.",
+ "spatco-coach": "SPATCO equips the fleet with AI Dashcams and uses AI coaching alongside individual Safety Scores. Managers discuss driving habits with employees throughout the program.",
+ "hc-real-time": "HC Transport uses the automated in-cab coaching to give drivers a chance to correct risky behavior immediately. The company says feedback previously took up to 72 hours.",
+ "silvi-alerts": "Silvi Materials combines AI Dash Cams with in-cab alerts and Automated Coaching. Drivers can correct behavior themselves as the company adds vehicles from two acquisitions.",
+ "market-alerts": "Market Express drivers get immediate speeding alerts from AI Dash Cams. When a driver needs follow-up, Automated Coaching sends relevant training material for independent review.",
+ "con-alerts": "AI Dashcams give Convergint technicians immediate audio feedback about speeding and following distance as they travel between jobs.",
+ "con-review": "Convergint technicians can ask the safety team to replay the video behind an alert. Seeing why someone brakes hard can lead a manager to thank the driver for avoiding an incident.",
+ "bennett-events": "Bennett uses AI dash cameras for real-time driver coaching. Safety and compliance staff receive alerts, and drivers also ask staff to look at footage when they spot a problem.",
+ "civic-check": "In a farm road incident, AI Dashcam Plus flags a vehicle passing through a barrier. Managers slow the video to quarter speed to understand what happens and contact the site manager to check on the driver.",
+ "bellpark-marriage": "When a Bell-Park employee asks about getting married, the company’s assistant explains the internal procedures and offers information about special leave in the same conversation.",
+ "mhc-housing": "At Mitsubishi UFJ Lease, now part of Mitsubishi HC Capital, employees ask an assistant about company housing when they transfer. HR expands the answers as questions come in during the transfer cycle.",
+ "mizuho-parent": "In a pilot that includes five Mizuho group companies, employees on maternity or parental leave can discuss parenting concerns privately through LINE. Blue Lab’s chatbot uses details such as the child’s birth date to tailor its replies.",
+ "christus-noah": "CHRISTUS Health employees ask Noah, an agent, for HR help in Teams or at a clinical workstation. The agent combines information from Infor, PolicyStat, and Docebo into one answer.",
+ "globe-eva": "Globe Telecom employees ask EVA, an assistant, about HR policies and forms at any hour. Employees can escalate requests to the help desk and track the case in the same place.",
+ "holidayinn-call-prompts": "Holiday Inn Club Vacations agents see hints and possible replies while speaking with customers. The assistant also shows steps to follow during a call.",
+ "walthall-live-alerts": "Walthall Oil drivers use an in-cab monitor linked to AI Multicam. Camera views help them see blind spots, and live alerts give them time to correct a maneuver.",
+ "pima-new-agent-calls": "Pima Medical Institute trains new agents with live guidance and automated notes. Staff can focus on the caller and then copy the AI-generated notes into the contact system.",
+ "case-status-peer-input": "Case Status uses the conversational review process for feedback on colleagues and managers. Windy asks follow-up questions so employees can explain the impact of the work they describe.",
+ "servicenow-account-tutor": "ServiceNow sellers use the AI Tutor to rehearse how new product tiers apply to a customer they serve. For example, a seller preparing for a renewal can practice explaining the options for that account.",
+ "zs-practice": "ZS employees use My Virtual Coach to work through conflicting feedback and rehearse what to say next. The starting point is feedback from a manager.",
+ "infosys-lex": "On the learning platform, AI companions called Zoiee and SynthAlz summarize material and tutor employees as they work through a lesson.",
+ "elanco-leaders": "Elanco reports launching an AI coaching companion for leaders. Managers use it to prepare for conversations about feedback, coaching, and accountability.",
+ "dayforce-pulse": "The HR leader said the team uses AI to analyze responses to short employee surveys. She reported that the team could see results in days where analysis previously took weeks or months.",
+ "dayforce-courses": "Instructional designers use AI to develop courses. Its HR leader said this leaves designers more time to facilitate learning and help employees practice skills.",
+ "criteo-welcome": "At Criteo, a learning designer combines a subject expert’s script with company visuals and an avatar. New hires watch the finished introductions in the company’s learning system.",
+ "jeld-wen-training": "JELD-WEN’s training team turns slides and speaker notes into videos presented by avatars. Trainers can revise individual slides and generate a new version when product information changes.",
+ "almosafer-practice": "Almosafer included simulated conversations in its training rollout so employees could rehearse situations they might encounter at work.",
+ "kooth-records": "A headcount report looked wrong to Kooth Digital Health’s HR lead. He found interns and contractors recorded as full-time employees and says the assistant corrected the records and ran the report again.",
+ "liveperson-feedback": "LivePerson enabled writing assistance to help managers communicate feedback more constructively. The team also organized feedback from multiple reviewers and introduced structured conversations during probation.",
+ "sallie-certification": "Sallie Mae replaced paired role play with AI coaching simulations. Trainers can assign practice by topic, listen to attempts, and review scores. New hires also complete their certification exercises in the system.",
+ "erc-calls": "Enhanced Resource Centers uses an AI coach to simulate calls that collectors are likely to encounter. Trainers build scenarios and use scorecards and recordings to check how prepared employees are to handle them.",
+ "css-solar-clock": "CSS Solar replaced app and fingerprint checks with facial verification. Its president says the system flagged entries where a face was hidden. Staff investigated whether someone had clocked in for a coworker.",
+ "hc-clock": "HC Concrete workers take a clock-in photo in the mobile app. AI compares it with earlier punches. Foremen add cost codes, and workers get a text confirming the recorded time so they can raise a discrepancy before payroll runs.",
+ "holidayinn-live": "Managers at Holiday Inn Club Vacations use the coaching tool to read transcripts from several calls as they happen. They can offer individual guidance during the workday instead of waiting for recordings to arrive.",
+ "cox-chat-coaching": "Cox’s residential sales and retention managers use the coaching tool to review chat conversations. They can see where agents followed the expected steps and select examples for coaching plans.",
+ "gant-silence": "Gant Travel uses the Analyze and Coach tools to review customer conversations and give agents feedback. One measure shows the share of a call spent in silence. A supervisor and agent can listen to the call and discuss the reason for a pause.",
+ "roca-help": "Roca’s HR team in Brazil uses AI agents for employee self-service.",
+ "stepful-calibration": "Stepful’s people leaders compared performance and retention concerns on a grid. The system prepares an AI briefing on reviews that may need discussion. Committee members could open the underlying reviews and move people on the grid to update ratings.",
+ "dashbpo-scores": "DashBPO compared automated scores for customer interactions with a quality reviewer’s assessments.",
+ "eyecare-education": "After launching automated expense reviews in 2024, EyeCare Partners highlighted missing receipts in monthly reports and used the trend to teach employees how to document expenses.",
+ "epiq-batch": "Epiq recruiters submit one form for a group of hires. A GPT model standardizes lists with different separators for storage in Dataverse. Power Automate sends the hiring manager one confirmation for the group.",
+ "huuva-raise": "Huuva’s operations lead describes a pay increase under a collective agreement covering more than 100 kitchen staff. With the assistant, she can describe the change once in chat and update the group together.",
+ "kanzai-promotion": "Nippon Kanzai Holdings and its operating company replaced a written essay with an AI interview in 2026. The interview assesses how candidates recognize and understand problems. Reviewers receive scores for individual criteria.",
+ "novartis-mira": "Novartis offers coaching under the name Coach Mira. Employees can explore a work problem and reflect on skills to develop between conversations with people.",
+ "uiowa-career": "University of Iowa HR offers staff a Career Coach agent. Staff can compare current skills with a target role and draft a development plan before talking with a manager.",
+ "cohesity-kickoff": "In the virtual sales kickoff Cohesity describes, employees open a link for translated audio or text. Some English speakers also follow the live transcript and download it as notes.",
+ "hima-hr-answers": "Hima Cement employees ask HILDA, an assistant, questions about HR policies. It draws answers from documents the HR team brings together in one place.",
+ "vivint-guided-calls": "In a pilot, Vivint uses real-time prompts to guide sales agents through calls. Prompts help agents follow agreed steps, including a survey after the sale.",
+ "trimble-discovery-practice": "In a Trimble pilot, sellers use simulated conversations to practice asking about a customer’s budget, decision authority, needs, and timeline. The feedback report quotes the seller’s own words and suggests what to improve.",
+ "sace-hr": "Employees can ask a chatbot about vacation allowances, workplace policies, benefits, and career development.",
  "bethany-sourcing": "A recruiter combines two sourcing tools to find candidates for hard-to-fill healthcare roles. She checks each shortlist of two or three people before sending it to a nurse or operations leader.",
  "sofi-interview-notes": "The system records interviews and prepares a written summary for interviewers to review. Candidates can decline recording.",
  "sofi-interviewer": "When many people apply for a role, the interviewer asks questions and collects their responses.",
@@ -2961,7 +3735,7 @@ const adoption=(()=>{
  "ibm-watson-cv": "The HR team used machine learning to screen thousands of résumés against recruiting goals."
 };
  const D=C.map(c=>({
-   actor:c.aiProduct&&confirmedAI(c)?techName(c.aiProduct):"",shortStory:recruitingCopy[c.id],
+   actor:c.aiProduct&&confirmedAI(c)?techName(c.aiProduct):"",shortStory:functionCopy[c.id],
    id:c.id,raw:c,co:displayName(c.company),org:c.company,industry:c.industry,title:c.title,story:c.story,
    date:c.reviewed_at,stage:!confirmedAI(c)?'other':c.stage==='pilot'?'pilot':'live',
    tools:Object.keys(c.products).map(techName),fn:c.functions.map(f=>F.findIndex(a=>a[0]===f)).filter(i=>i>=0),
@@ -3145,12 +3919,13 @@ function home(){
 }
 function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(String(k)===String(value)?' selected':'')+'>'+esc(v)+'</option>').join('')}
 
- const taskFirst=()=>!S.collection&&F[S.a]?.[0]==='Recruiting';
+ const taskFirst=()=>!!(S.collection||F[S.a]);
  const down=svg('m5 9 7 7 7-7',19);
- function recruitingHeader(title,functions){
+ function functionHeader(title,functions,subset){
    return '<div class="taskIntroRow"><div class="line crumb"><button data-home>← All HR functions</button></div>'+
     '<div class="functionSwitch"><h1 tabindex="-1" id="caseTitle">'+esc(title)+'</h1>'+svg('m5 9 7 7 7-7',24)+
-    '<select aria-label="Change HR function" id="a">'+functions+'</select></div></div>'+
+    '<select aria-label="Change HR function" id="a">'+functions+'</select></div>'+
+    (subset?'<label class="withinFunction">HR function<select id="withinFunction">'+subset+'</select></label>':'')+'</div>'+
     '<div class="taskFilters"><div id="moreTasks"></div>'+
     '<div class="rankedTasks" id="rankedTasks" role="group" aria-label="Tasks with the most cases"></div>'+
     '<div class="taskSearch"><label for="caseSearch">Search</label>'+search()+'</div>'+
@@ -3158,15 +3933,19 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  }
  function view(){
    const collection=collections[S.collection],area=S.a<0?null:F[S.a];
-   const title=collection?.name||area?.[1],description=collection?.description||area?.[2];
-   const pool=base({...defaultState(),a:S.a,collection:S.collection});
-   const functions=options([[-1,'All functions'],...F.map((v,i)=>[i,v[1]]).filter(([i])=>!collection||pool.some(x=>x.fn.includes(i)))],S.a);
-   let h;
-   if(taskFirst())h=recruitingHeader(title,functions);
+   const title=collection?.name||area?.[1];
+   const areas=F.map((v,i)=>[i,v[1]]);
+   const functions=options([[-1,'All functions'],...areas],collection?'':S.a)+
+     (taskFirst()?'<optgroup label="Transfers &amp; exits">'+options(Object.entries(collections).map(([key,c])=>[key,c.name]),S.collection)+'</optgroup>':'');
+   let h,subset='';
+   if(collection){
+     const pool=base({...defaultState(),collection:S.collection});
+     subset=options([[-1,'All functions'],...areas.filter(([i])=>i===S.a||pool.some(x=>x.fn.includes(i)))],S.a);
+   }
+   if(taskFirst())h=functionHeader(title,functions,subset);
    else{
-   h='<div class="line crumb"><button data-home>← All HR functions</button>'+ (title?next+'<span class="muted">'+esc(title)+'</span>':'')+'</div>';
-   h+='<div class="titleBlock"><h1 tabindex="-1" id="caseTitle">'+(title?esc(title):'Browse cases')+'</h1><p class="muted">'+(title?esc(description)+' Explore '+qty(pool.length,'confirmed case')+' from '+qty(new Set(pool.map(x=>x.org)).size,'employer')+'.':'Choose an HR function or search across all functions.')+'</p></div>';
-   if(area&&!collection)h+='<div class="spread"><b class="small">Explore a task</b><button class="small" data-untask>All cases in this function</button></div><section class="actions" id="actions"></section>';
+   h='<div class="line crumb"><button data-home>← All HR functions</button></div>'+
+     '<div class="titleBlock"><h1 tabindex="-1" id="caseTitle">Browse cases</h1><p class="muted">Choose an HR function or search across all functions.</p></div>';
    h+='<div id="moreTasks"></div>';
  h+='<div class="controls">'+search()+'<label>HR function<select id="a">'+functions+'</select></label><label>Industry<select id="ind">'+options([['','All industries'],...industries.map(i=>[i,i])],S.ind)+'</select></label></div>';
    }
@@ -3176,13 +3955,36 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    bindSearch(false);
    for(const id of ['a','ind'])$(id).onchange=()=>{
      const value=$(id).value;
-     if(id==='a')return navigate({...S,a:+value,k:'',domain:'',n:10});
+     if(id==='a'){
+       const group=Object.hasOwn(collections,value);
+       return navigate({...S,a:group?-1:+value,collection:group?value:'',e:group?'yes':S.e,k:'',domain:'',n:10});
+     }
      S[id]=value;
      S.n=10;draw();syncURL();
    };
+   if(collection)$('withinFunction').onchange=()=>navigate({...S,a:+$('withinFunction').value,k:'',domain:'',n:10});
    draw();
  }
- const recruitingContext={
+ const functionContext={
+ "umd-help": "Workday Virtual Agent",
+ "dash-abuse": "SafeChat+",
+ "telemundo-policy": "Internal chatbot",
+ "usnh-process-help": "Internal chatbot",
+ "kantar-letters": "Custom people agent",
+ "resideo-level": "Internal tool",
+ "kepco-comments": "Internal AI system",
+ "hcl-talentxchange": "TalentXchange",
+ "booking-hr-routing": "Automatic Ticket Classification Agent",
+ "ltm-case-notes": "ServiceNow AI agents",
+ "aokisuper-risk": "Internal prototype",
+ "depth-progressive-bot": "Training simulator (prototype)",
+ "highspot-training-assistant": "Custom agent",
+ "airbus-redeploy":"Internal tool",
+ "trusco-transfers":"Custom transfer planning app",
+ "walmart-tasks":"Internal app",
+ "walmart-questions":"Internal app",
+ "aflac-recommend":"Aflac On Demand",
+ "sace-hr":"Azure AI and Copilot",
  "slb-match": "Models built with Dataiku",
  "fannie-match": "Workday (product not specified)",
  "snowflake-descriptions": "Custom app built with Streamlit",
@@ -3202,14 +4004,16 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  "humana-process": "Multiple tools listed",
  "griffin-notes": "Multiple tools listed"
 };
- function recruitingRecord(x,scope){
+ function functionRecord(x,scope){
    const confirmed=confirmedAI(x.raw);
    const label=confirmed?'':evidenceBadge(x.raw);
 
-   const task=x.title.replace(/ (?:with (?:Olivia|Claude|Metaview|Phenom|LinkedIn Hiring Assistant)|at (?:GSD&M|Hippo))$/,'');
-   const techButton=(key,name,related=false)=>'<button class="toolName" data-tech="'+esc(key)+'"'+(related?' data-mode="recruiting" data-function="Recruiting"':'')+' aria-haspopup="dialog" aria-label="'+esc(name+(related?' recruiting cases':' technology profile'))+'">'+esc(name)+'</button>';
-   const context=recruitingContext[x.id]||'Tool not specified';
+   const task=({ 'cnh-coach':'Rehearsing conversations', 'cbts-profiles':'Update employee profiles' })[x.id]||x.title.replace(/ (?:with (?:Olivia|Claude|Metaview|Phenom|LinkedIn Hiring Assistant)|at (?:GSD&M|Hippo))$/,'');
+   const fn=F[S.a]?.[0]||'',viewName=collections[S.collection]?.name||F[S.a]?.[1];
+   const techButton=(key,name,related=false)=>'<button class="toolName" data-tech="'+esc(key)+'"'+(related?' data-mode="function-cases" data-function="'+esc(fn)+'" data-list-key="'+esc(S.collection)+'"':'')+' aria-haspopup="dialog" aria-label="'+esc(name+(related?' cases in '+viewName:' technology profile'))+'">'+esc(name)+'</button>';
+   const context=functionContext[x.id]||'Tool not specified';
    const links={
+      'sace-hr':[["Azure AI","azure"],["Copilot","ms-copilot"]],
       'affirm-review':[['Greenhouse','greenhouse-match'],['Gem','gem-review']],
       'slb-match':[['Dataiku','dataiku']], 'fannie-match':[['Workday','workday']],
       'snowflake-descriptions':[['Streamlit','streamlit']], 'uniper-recruit':[['Copilot Studio','studio']],
@@ -3218,14 +4022,22 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
    };
    let contextText=esc(context);
    for(const [name,key] of links[x.id]||[])if(Object.hasOwn(x.raw.products,key))contextText=contextText.replace(name,techButton(key,name));
-   const contextLabel=confirmed?'<span class="recProduct toolContext">'+contextText+'</span> ':'';
+   if(!functionContext[x.id]&&confirmed&&!x.actor){
+      const builders=Object.entries(x.raw.products).filter(([,role])=>role==='builder');
+      if(builders.length===1){
+        const key=builders[0][0];
+        contextText='Built with '+techButton(key,techName(key));
+      }
+   }
+   if(!confirmed)contextText=Object.keys(x.raw.products).map(key=>techButton(key,techName(key))).join(', ');
+   const contextLabel=contextText?'<span class="recProduct toolContext">'+(confirmed?'':'Related technology · ')+contextText+'</span> ':'';
    const product=x.actor?'<span class="recProduct"><span class="withWord">with </span>'+techButton(x.raw.aiProduct,x.actor,true)+'</span> ':contextLabel;
    const org='<button class="orgName" data-company="'+esc(x.org)+'" aria-label="View '+esc(x.co)+' profile"><span class="atSign">@&nbsp;</span>'+esc(x.co)+'</button>';
    return '<article class="record combined" data-record="'+esc(x.id)+'">'+((scope||label)?'<div class="line tight">'+label+scope+'</div>':'')+
     '<div class="recHeading"><h3><span class="taskTitle">'+esc(task)+'</span> <span class="attribution">'+product+org+'</span></h3>'+bookmark(x.id)+'</div>'+
-    '<p>'+esc(x.shortStory||x.story)+'</p>'+recruitingOutcome(x.raw)+recruitingSources(x.raw)+'</article>';
+    '<p>'+esc(x.shortStory||x.story)+'</p>'+functionOutcome(x.raw)+functionSources(x.raw)+'</article>';
  }
- function recruitingOutcome(c){
+ function functionOutcome(c){
    const r=caseResults(c)[0];
    if(!r)return '';
    if(c.id==='anew-schedule')return '<div class="resultBrief"><span>Across the entire hiring process</span><strong>90% of openings filled in under 30 days</strong></div>';
@@ -3237,18 +4049,17 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  }
  function record(x){
    const scope=x.raw.stage==='pilot'?'<span class="meta">Pilot</span>':'';
-   if(taskFirst())return recruitingRecord(x,scope);
-   return '<article class="record"><div class="cardTop"><div class="line tight">'+(taskFirst()&&confirmedAI(x.raw)?'':evidenceBadge(x.raw))+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
+   if(taskFirst())return functionRecord(x,scope);
+   return '<article class="record"><div class="cardTop"><div class="line tight">'+evidenceBadge(x.raw)+scope+'<button class="small employer" data-company="'+esc(x.org)+'">'+esc(x.co)+'</button></div>'+bookmark(x.id)+'</div>'+
     '<h3><button data-case="'+x.id+'">'+esc(x.title)+'</button></h3><p>'+esc(x.story)+'</p>'+resultPreview(x.raw)+'<div class="bottom spread"><small>'+esc(x.tools.slice(0,2).join(' · ')||'Tool unspecified')+(x.tools.length>2?' +'+(x.tools.length-2):'')+'</small><button data-case="'+x.id+'" aria-label="Evidence for '+esc(x.co+' '+x.title)+'">Evidence '+next+'</button></div></article>';
  }
  function draw(){
  const org=employerFor(S.q),hits=filtered(S),task=S.k?guides[S.k]:null,rest=S.k?filtered({...S,k:''}):hits,filters=[];
- if($('actions'))$('actions').innerHTML=F[S.a][3].filter(k=>guides[k]).map(k=>'<button class="action" data-key="'+k+'" aria-pressed="'+(S.k===k)+'">'+esc(guides[k][0])+'<span>'+qty(rest.filter(x=>x.gg.includes(k)).length)+' →</span></button>').join('');
  {
  const byTask=new Map();
  for(const x of rest)for(const k of x.gg)byTask.set(k,1+(byTask.get(k)||0));
  const extra=rest.filter(x=>!x.gg.length).length;
- const taskLabel=k=>k==='unmapped'?'Other recruiting tasks':guides[k][0];
+ const taskLabel=k=>k==='unmapped'?'Other tasks':guides[k][0];
  const ranked=[...byTask];
  if(taskFirst()){
    if(extra)ranked.push(['unmapped',extra]);
@@ -3268,7 +4079,7 @@ function options(pairs,value){return pairs.map(([k,v])=>'<option value="'+esc(k)
  $('allTasks').onchange=()=>{chooseTask($('allTasks').value,'#allTasks')};
  }
  const chip=(k,v)=>'<button class="pill" data-drop="'+k+'" aria-label="Remove '+esc(v)+'">'+esc(v)+' ×</button>';
- if(S.collection)filters.push(chip('collection',collections[S.collection].name));
+ if(S.collection&&S.a>=0)filters.push(chip('a',F[S.a][1]));
  if(S.a>=0&&!taskFirst())filters.push(chip('a',F[S.a][1]));if(S.k)filters.push(chip('k',task?task[0]:'No comparison guide'));if(S.ind)filters.push(chip('ind',S.ind));if(S.q.trim())filters.push(chip('q',org?'Employer · '+displayName(org)+(searchIntent(S.q).term?' · '+searchIntent(S.q).term:''):S.q.trim()));if(S.domain)filters.push(chip('domain',S.domain));
  $('chips').innerHTML=taskFirst()?(S.domain?chip('domain',S.domain):''):filters.join('')+(filters.length?'<button data-reset>Reset filters</button>':'');
  let h='';
@@ -3367,17 +4178,17 @@ function click(b){
    return;
  }
  if(has('browse'))return navigate({});
- if(has('reset'))return navigate(taskFirst()?{a:S.a}:{e:S.e});
+ if(has('reset'))return navigate(taskFirst()?{collection:S.collection,a:S.collection?-1:S.a,e:S.e}:{e:S.e});
  if(has('all'))return navigate({e:'all'});
  if(has('jump'))return navigate({a:+d.jump,k:d.key});
  if(has('collection')&&Object.hasOwn(collections,d.collection))return navigate({collection:d.collection});
  if(has('area'))return navigate({a:+d.area});
- if(has('key')||has('untask'))return chooseTask(!d.key||S.k===d.key?'':d.key,d.key?'[data-key="'+d.key+'"]':'[data-untask]');
+ if(has('key'))return chooseTask(!d.key||S.k===d.key?'':d.key,'[data-key="'+d.key+'"]');
  if(d.drop)return navigate({...S,[d.drop]:defaultState()[d.drop],k:['a','k','collection'].includes(d.drop)?'':S.k,n:10});
  if(has('other'))return navigate({...S,e:'other',n:10});
  if(has('more')){
    const at=S.n;S.n+=10;draw();
-   const el=main.querySelectorAll('.record h3 button')[at];
+   const el=main.querySelectorAll('.record')[at]?.querySelector('h3 button');
    el?.focus({preventScroll:true});el?.scrollIntoView({block:'nearest'});
  }
 }
@@ -3385,7 +4196,7 @@ function related(c){
  const links=idx.get(c.id).fn.map(i=>'<button class="chip" data-related-function="'+slug(F[i][1])+'">'+esc(F[i][1])+' →</button>');
  return links.length?'<h3>Explore related cases</h3><div class="links">'+links.join('')+'</div>':'';
 }
-return {mount,snapshot,click,query,related};
+return {mount,snapshot,click,query,related,includesCase:(key,id)=>collections[key]?.ids.includes(id)};
 })();
 
 function taskCompare(query){
@@ -3903,7 +4714,7 @@ else if(page==='cases'&&b.closest('#adoption')&&!x.save&&!x.case&&!x.company&&!x
     filterExamples();
     start.scrollIntoView({block:'start'});
   }
-  else tech(x.tech,x.scope,x.mode,x.function);
+  else tech(x.tech,x.scope,x.mode,x.function,x.listKey);
 }else if(x.story!==undefined)story(+x.story);else if(x.suggest){$('#allq').value=x.suggest;$('#allq').focus();suggest()}
 else if(x.job)route('jobs',x.job);else if(x.pair){let [a,b]=x.pair.split('|');peers=[a,b||(a==='SoFi'?'Toast':'SoFi')];route('compare')}
 else if(x.quick){quick=x.quick;frontLimit=5;front()}
