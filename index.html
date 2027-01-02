@@ -661,12 +661,12 @@ button.lxRow>span:nth-child(3){color:#056650}
 .lxToolbar~.lxIntro p{font-size:1rem}
 .lxHead .lxFind .searchbox:focus-within{outline:2px solid var(--purple);outline-offset:2px}
 /* Vendor browser */
-.acBar{gap:10px 18px;margin-bottom:22px;scroll-margin:14px}
+.acBar{flex:1 1 16rem;flex-wrap:nowrap;min-width:0;scroll-margin:14px}
+.acBar #acClear{min-height:44px}
 .acBar select{max-width:min(100%,18rem)}
 .acOther{color:var(--dim);gap:8px;font-size:.9rem;cursor:pointer;flex-wrap:nowrap;min-height:40px}
 .acOther input{width:17px;height:17px;accent-color:var(--purple);margin:0}
-#acCount,.acTitle span,.acArea{color:var(--dim);font-size:.91rem}
-#acCount{margin-left:auto}
+.acTitle span,.acArea{color:var(--dim);font-size:.91rem}
 .acLayout{display:grid;grid-template-columns:clamp(235px,22%,300px) minmax(0,1fr);gap:clamp(20px,2.1vw,32px);align-items:start}
 .acRail{border-right:1px solid var(--rule);padding-right:16px;min-width:0}
 .acSort{justify-content:space-between;gap:4px;margin:0 0 7px}
@@ -682,7 +682,9 @@ button.lxRow>span:nth-child(3){color:#056650}
 .acVendor[data-vendor=all]+button{position:relative}
 .acVendor[data-vendor=all]+button:before{content:"";border-top:1px solid var(--rule);position:absolute;inset:-6px 8px auto}
 #acMore{font-size:.92rem;margin:6px 10px;min-height:40px}
-.acTitle{margin:1px 0 14px;gap:6px 12px}
+.acTitle{margin:0 0 12px;gap:8px 20px;min-height:44px}
+.acTitle h2{overflow-wrap:anywhere}
+.acSort{min-height:44px;margin-bottom:12px}
 .acTitle h2{font-size:1.56rem;scroll-margin-top:20px}
 .acRow{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.12fr) minmax(6rem,.55fr) 22px;align-items:center;gap:12px;padding:11px 14px;line-height:1.35;overflow-wrap:anywhere}
 .acHead{background:#f7f7fb;font-size:.84rem;color:var(--dim);font-weight:600;border-bottom:1px solid var(--rule);padding-block:10px}
@@ -719,20 +721,20 @@ button.lxRow>span:nth-child(3){color:#056650}
  .lxToggle{grid-row:2;grid-column:1;font-size:.88rem;padding:7px;gap:4px}
  .lxToolbar select{font-size:.9rem;padding-left:10px}
  #lxAdvanced select{max-width:none;width:100%}
- .acBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin-bottom:10px}
- #acMobile{display:block;min-width:0}
+ .acBar{flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+ .acBar:has(#acClear[hidden]) #lxAF{grid-column:1/-1}
+ #acMobile{display:block;min-width:0;grid-column:1/-1}
  .acBar select{width:100%;font-size:.91rem;max-width:100%;padding-left:9px}
  .acOther{grid-column:1/-1;font-size:.86rem;min-height:34px}
- #acCount{grid-column:1/-1;grid-row:3;justify-self:start;margin:0;font-size:.84rem}
- .acBar #acClear{grid-column:2;grid-row:3;justify-self:end;font-size:.87rem;min-height:32px}
+ .acBar #acClear{font-size:.9rem}
  .acLayout{display:block}
- .acRail,.acStart #acMobile,.acStart #acList,.acHead{display:none}
+ .acRail,.acStart #acMobile,.acStart #acTitle,.acStart #acVendorCount,.acStart #acRows,.acHead{display:none}
+ .acStart .acLayout{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0}
  .acStart .acRail{display:block;border:0;padding:0}
- .acStart #lxAF{grid-column:1/-1}
  .acStart .acVendor[aria-pressed=true]{background:none;color:inherit;font-weight:500;box-shadow:none}
  .acStart .acVendor[aria-pressed=true] strong{font-weight:500;color:var(--dim)}
  .acVendor{min-height:46px}
- .acTitle{margin:12px 0 4px}
+ .acTitle{margin:0 0 10px;gap:8px}
  .acTitle h2{font-size:1.28rem}
  .acItem .acRow{grid-template-columns:minmax(0,1fr) 23px;gap:4px 9px}
  .acPlus{grid-row:1/4;grid-column:2;align-self:center}
@@ -749,15 +751,12 @@ button.lxRow>span:nth-child(3){color:#056650}
  .lxToggle svg{display:none}
  .lxToolbar #lxFn{max-width:45vw}
  .lxToolbar #lxGroup{font-size:.82rem}
- .acBar #acCount{max-width:calc(100% - 50px)}
 }
 @media(max-width:365px){
  .lxToolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .lxToolbar #lxFn,.lxToolbar #lxGroup{grid-column:1/-1;max-width:100%}
  .lxToggle{grid-row:3}
  .lxToolbar .link{grid-row:3;grid-column:2}
- .acBar select,#acMobile{grid-column:1/-1}
- .acBar #acCount,.acBar #acClear{grid-row:auto}
 }
 @media(max-width:760px){
  .acScoped .acArea{display:none}
@@ -767,9 +766,6 @@ button.lxRow>span:nth-child(3){color:#056650}
 }
 @media(max-width:365px){
  #acFind::placeholder{font-size:.83rem}
- .acBar #acClear{grid-row:4;grid-column:2}
- .acBar #acCount{grid-row:4;grid-column:1/-1}
- .acStart .acBar #acClear,.acStart .acBar #acCount{grid-row:3}
 }
 .lxToolbar .link[hidden],#acClear[hidden],#lxAdvanced[hidden]{display:none}
 
@@ -2172,12 +2168,12 @@ const capabilityCatalog=(()=>{
    const byName=(a,b)=>vendorName(a).localeCompare(vendorName(b));
    const count=n=>numberOf(n,'agent');
    let more=false;
-   body.innerHTML='<div class="acBar"><div id="acMobile"></div>'+
-     dropdown('AF','All HR functions',functions.map(f=>[f,short(f)]),s.af)+
-     '<button class="link" id="acClear" hidden>Reset</button><span id="acCount" role="status"></span></div>'+
-     '<div class="acLayout"><aside class="acRail" aria-label="Vendors"><div class="acSort"><h2>Vendors</h2>'+
+   body.innerHTML='<div class="acLayout"><aside class="acRail" aria-label="Vendors"><div class="acSort"><h2>Vendors</h2>'+
      dropdown('Order','Sort vendors by',[['coverage','Most employers'],['count','Most agents'],['name','A–Z']],s.order,false)+
-     '</div><div id="acVendors"></div></aside><section id="acList" aria-labelledby="acTitle"></section></div>';
+     '</div><div id="acVendors"></div></aside><section id="acList" aria-labelledby="acTitle">'+
+     '<div class="acTitle"><h2 id="acTitle" tabindex="-1"></h2><span id="acVendorCount"></span>'+
+     '<div class="acBar"><div id="acMobile"></div>'+dropdown('AF','All HR functions',functions.map(f=>[f,short(f)]),s.af)+
+     '<button class="link" id="acClear" hidden>Reset</button></div></div><div id="acRows"></div></section></div>';
    input.value=s.aq;
    function results(update,focus=''){
      const term=normalize(s.aq),words=term.split(' ');
@@ -2191,12 +2187,11 @@ const capabilityCatalog=(()=>{
      const active=s.av||((term||s.af)?'all':visible[0]);
      const all=active==='all';
      const shown=matched.filter(a=>all||a.vendor===active);
-     const title=all?(s.af?short(s.af):'All vendors'):active?vendorName(active):'No matching results';
+     const title=all?'All vendors':active?vendorName(active):'No matching results';
      const breadth=new Map();
      for(const a of shown)breadth.set(a.fn,1+(breadth.get(a.fn)||0));
      const compare=(a,b)=>breadth.get(b.fn)-breadth.get(a.fn)||short(a.fn).localeCompare(short(b.fn))||a.title.localeCompare(b.title);
      shown.sort((a,b)=>(all?visible.indexOf(a.vendor)-visible.indexOf(b.vendor):0)||compare(a,b));
-     $('#acCount').textContent=count(matched.length)+' across '+numberOf(visible.length,'vendor');
      $('#acClear').hidden=!(s.av||s.af||s.aq||s.order!=='coverage');
      const mobileList=!s.av&&!term&&!s.af;
      body.classList.toggle('acStart',mobileList);
@@ -2208,7 +2203,11 @@ const capabilityCatalog=(()=>{
      $('#acVendors').innerHTML=choice('all','All vendors',matched.length)+
        choices.map(v=>choice(v,vendorName(v),totals.get(v)||0)).join('')+
        (choicesForFilter.length>limit?'<button id="acMore" class="link" aria-expanded="'+expanded+'">'+(expanded?'Show fewer vendors ↑':'See all '+choicesForFilter.length+' vendors ↓')+'</button>':'');
-     $('#acList').innerHTML='<div class="acTitle"><h2 id="acTitle" tabindex="-1">'+H(title)+'</h2>'+(all?'':'<span>'+count(shown.length)+'</span>')+'</div>'+
+     $('#acTitle').textContent=title;
+     $('#acVendorCount').hidden=all;
+     $('#acVendorCount').textContent=all?'':count(shown.length);
+     $('#lxStatus').textContent=count(shown.length);
+     $('#acRows').innerHTML=
        (shown.length?'<div class="acRow acHead" aria-hidden="true"><span>Agent and task</span><span>HR function</span><span>Linked cases</span></div>'+
         shown.map(a=>row(a,all)).join(''):matched.length?'<p class="acEmpty">No matches for '+H(title)+'. <button class="link" id="acShowAll">See '+count(matched.length)+' across all vendors →</button></p>':'<p class="acEmpty">Try a different search or reset the filters.</p>');
      if($('#acShowAll'))$('#acShowAll').onclick=()=>{s.av='all';results(true,'#acTitle')};
