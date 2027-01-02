@@ -1254,6 +1254,56 @@ main.main h1,main.main #adoption h1,main.main .compareTitles>[aria-hidden]{
  font:760 clamp(2rem,3.6vw,2.85rem)/1.12 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
  letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere
 }
+.sectorControls [hidden]{display:none}
+#rsViews{margin:0;align-items:stretch;min-height:3rem;flex-wrap:nowrap}
+#rsViews button{padding:8px 12px}
+#rsReset{min-height:3rem}
+.sectorControls.rsActive{gap:12px;align-items:center}
+.rsActive label{flex:1 1 10rem}
+.rsActive select{margin:0;font-weight:400}
+.rsActive #rsViews{flex:none}
+.rsCard{display:flex;flex-direction:column}
+.rsCard h2,.rsMetric,.rsMore{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rsCard h2{min-height:55px}
+.rsCard h2 small,.rsMetric small{color:var(--dim);font-weight:400;letter-spacing:0;white-space:nowrap;font-size:.83rem;font-variant-numeric:tabular-nums}
+.rsCard .rankMeta{margin-bottom:4px}
+.rsMetric{width:100%;font-size:1.03rem;font-weight:700;letter-spacing:-.015em;min-height:30px;text-align:left}
+.rsMetric span{color:var(--purple);margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.rsMetric:hover span{text-decoration:underline;text-underline-offset:3px}
+.rsMetric b{font-variant-numeric:tabular-nums}
+.rsTrack{border-radius:6px;background:#efeff6;height:5px;margin-top:6px}
+.rsTrack span{display:block;height:100%;border-radius:6px;background:#8878d4}
+.rsTrack+.rsMetric{margin-top:9px}
+.rsCard h2+.rankTier b{color:#056c5b}
+.rsCard h2+.rankTier .rsTrack span{background:#178573}
+.rsMore{margin-top:auto;border-top:1px solid #eeedf5;padding:14px 1.12rem 15px;font-size:.89rem;font-weight:650;color:var(--purple)}
+.rsMore:hover{background:#fbfaff}
+.rsPanel .searchbox{margin:14px 0}
+.rsPanel table{border-collapse:collapse;font-size:.92rem;width:100%;table-layout:fixed;text-align:left;margin-bottom:16px}
+.rsPanel :is(th,td){overflow-wrap:anywhere;vertical-align:top;padding:11px 5px;border-bottom:1px solid var(--rule)}
+.rsPanel th{font-size:.84rem;color:var(--dim)}
+.rsPanel td:first-child{font-weight:650}
+.rsPanel .rsMatch{font-weight:700;color:#056c5b}
+@media(max-width:1000px){
+ .sectorControls.rsActive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .rsActive #rsViews{grid-column:1/3;width:max-content}
+ .rsActive #rsReset{grid-column:3;grid-row:1}
+ .rsActive #sectorPair:not([hidden]){grid-column:1/-1}
+ .rsActive label:has(#sectorFirst){grid-column:2/-1}
+}
+@media(max-width:720px){
+ .rsCard h2 small{white-space:normal;text-align:right}
+ .rsMetric{min-height:36px}
+ .rsPanel :is(th,td){padding:9px 3px;font-size:.81rem}
+ .sectorControls.rsActive{gap:9px}
+ #rsViews{width:100%;max-width:100%}
+ #rsViews button{flex:auto;font-size:.87rem;padding:7px 4px}
+ .rsActive select{padding-left:8px;padding-right:25px}
+}
+@media(max-width:430px){
+ .sectorControls.rsActive label:has(#sectorFn),.sectorControls.rsActive label:has(#sectorFirst){grid-column:1/-1}
+ .rsCard .rankTier{margin-inline:14px}
+}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -1890,7 +1940,7 @@ function home(){
     '<div class="homegrid"><section class="explore" aria-labelledby="exploreTitle"><div class="between sectiontitle"><h2 id="exploreTitle">Explore the evidence</h2><button id="homeCompare" class="link" data-go="tasks">Compare tools by task →</button></div>'+
     '<div class="links" role="group" aria-label="Filter evidence by topic" id="quick">'+filtersHome.map(([k,label])=>'<button class="chip" aria-controls="front" data-quick="'+H(k)+'" aria-pressed="'+(k===quick)+'">'+H(label)+'</button>').join('')+'</div>'+
     searchBox('homeSearch','Search these cases')+'<div class="srOnly" id="frontStatus" role="status" aria-atomic="true"></div><div id="front"></div></section></div>'+
-'<div class="eyebrow space">Full research collection</div><div class="strip">'+[['company',names.length,'Employers reviewed','companies'],['pulse',C.filter(confirmedAI).length,evidenceLabels.use,'live'],['box',toolKeys.length,'Tools','tech'],['book',C.length,'Cases reviewed','cases']].map(([ic,n,label,go])=>'<button data-go="'+go+'" class="stat"><i class="symbol">'+icon(ic,26)+'</i><b>'+n+'</b><span>'+label+'</span></button>').join('')+'</div>'}
+'<div class="eyebrow space">Full research collection</div><div class="strip">'+[['company',names.length,'Employers','companies'],['pulse',C.filter(confirmedAI).length,evidenceLabels.use,'live'],['box',toolKeys.length,'Tools','tech'],['book',C.length,'Cases','cases']].map(([ic,n,label,go])=>'<button data-go="'+go+'" class="stat"><i class="symbol">'+icon(ic,26)+'</i><b>'+n+'</b><span>'+label+'</span></button>').join('')+'</div>'}
 const stories=[
 {topic:'Coaching',title:'How Delta moved beyond annual reviews',id:'delta-coach',text:'Delta Air Lines first tried Nadia to help managers prepare performance feedback. Valence describes a second use that lasts beyond review season. Managers can revisit goals with the coach during the year.',take:'When you evaluate coaching software, ask how many managers return between review cycles. A busy December can hide a tool that goes unused the rest of the year.'},
 {topic:'Employee support',title:'How State Farm answers benefits questions',id:'state-farm-ask-hr',text:'State Farm built Ask HR in Microsoft Copilot Studio. Employees can take policy and benefits questions to the agent.',take:'Ask your service team to sample the questions that still need a person. Separate missing content from cases where a specialist needs to exercise judgment.'},
@@ -4860,7 +4910,7 @@ const compareViews={
 function compareHeading(view,task,controls=''){
   const [label,title]=compareViews[view];
   // Let the longest heading size the track at the current font and viewport.
-  const sizes=Object.values(compareViews).map(([,t])=>'<span aria-hidden="true">'+H(t)+'</span>').join('');
+  const sizes=[...Object.values(compareViews),['',recruitingStudy.title]].map(([,t])=>'<span aria-hidden="true">'+H(t)+'</span>').join('');
   return '<div class="top compareHeading"><div class="eyebrow">'+H(label)+'</div>'+
     '<div class="compareTitles"><h1>'+H(task||title)+'</h1>'+sizes+'</div>'+
     '<div class="compareLinks">'+compareTabs()+controls+(task?'<button class="link" data-change-task>Change task</button>':'')+'</div></div>';
@@ -4912,6 +4962,70 @@ function industryRanks(fn,ai){
  });
 }
 const sectorNames=industryNames.filter(i=>i!=='Other');
+// Work Insiders, Ryan Bradshaw, Oct 27, 2026. Independent of case and AI counts.
+// Per sector: [employer, observed ATS, observed career site]. Null means undetected.
+const recruitingStudy=(()=>{
+ const rowsBySector={"Communication Services":[["AT&T","Workday","Radancy"],["Alphabet Inc. (Class A)","Built in house",null],["AppLovin","Greenhouse",null],["Charter Communications","iCIMS","Radancy"],["Comcast","Workday",null],["EchoStar","iCIMS","iCIMS Jibe"],["Fox Corporation (Class A)","Workday",null],["Live Nation Entertainment","Workday",null],["Meta Platforms","Cornerstone",null],["Netflix","Workday","Eightfold"],["News Corp (Class A)","Workday",null],["Omnicom Group","Greenhouse",null],["Reddit","Greenhouse",null],["Skydance","SAP SuccessFactors","Beamery"],["T-Mobile US","Paradox",null],["TKO Group Holdings","Workday",null],["Take-Two Interactive","Greenhouse",null],["Verizon","Workday",null],["Walt Disney Company (The)","Workday","Phenom"]],"Consumer Discretionary":[["Airbnb","Greenhouse",null],["Amazon","Built in house",null],["Aptiv","Workday",null],["AutoZone","Oracle Recruiting Cloud",null],["Best Buy","ServiceNow",null],["Booking Holdings","Workday",null],["Carnival Corporation","Oracle Recruiting Cloud",null],["Carvana","Greenhouse",null],["Chipotle Mexican Grill","Workday","Radancy"],["D. R. Horton","Oracle Taleo",null],["Darden Restaurants","Paradox",null],["Deckers Brands","Workday",null],["Domino's","SmartRecruiters",null],["DoorDash","Greenhouse",null],["Expedia Group","Workday",null],["Ford Motor Company","Oracle Recruiting Cloud","Radancy"],["Garmin","iCIMS","iCIMS Jibe"],["General Motors","Workday","Beamery"],["Genuine Parts Company","Workday","Radancy"],["Hasbro","Greenhouse",null],["Hilton Worldwide","Oracle Recruiting Cloud",null],["Home Depot (The)","Infinite BrassRing",null],["Las Vegas Sands","Workday",null],["Lennar","Paradox",null],["Lowe's","Workday","Phenom"],["Lululemon Athletica","Avature",null],["MGM Resorts","Workday",null],["Marriott International","Paradox",null],["McDonald's","SAP SuccessFactors",null],["NVR, Inc.","Oracle Taleo",null],["Nike, Inc.","Paradox",null],["Norwegian Cruise Line Holdings","Workday",null],["O'Reilly Automotive","Workday","Phenom"],["PulteGroup","Workday",null],["Ralph Lauren Corporation",null,null],["Ross Stores","SAP SuccessFactors",null],["Royal Caribbean Group","SAP SuccessFactors",null],["Starbucks","Oracle Taleo","Eightfold"],["TJX Companies","Workday","Phenom"],["Tapestry, Inc.","Workday",null],["Tesla, Inc.",null,null],["Tractor Supply","SAP SuccessFactors",null],["Ulta Beauty","iCIMS","iCIMS Jibe"],["Williams-Sonoma, Inc.","Oracle Recruiting Cloud",null],["Wynn Resorts","SmartRecruiters",null],["Yum! Brands","Oracle Recruiting Cloud",null],["eBay Inc.","Workday","Phenom"]],"Consumer Staples":[["Altria","SAP SuccessFactors",null],["Archer Daniels Midland","Infinite BrassRing",null],["Brown–Forman","Workday",null],["Bunge Global","SAP SuccessFactors",null],["Casey's","ADP",null],["Church & Dwight","Workday",null],["Clorox","Workday",null],["Coca-Cola Company (The)","Workday",null],["Colgate-Palmolive","SAP SuccessFactors",null],["Constellation Brands","Workday",null],["Costco","iCIMS","iCIMS Jibe"],["Dollar General","Oracle Recruiting Cloud",null],["Dollar Tree","Workday","Phenom"],["Estée Lauder Companies (The)",null,"Eightfold"],["General Mills","Workday",null],["Hershey Company (The)","SAP SuccessFactors",null],["Hormel Foods","Oracle Recruiting Cloud",null],["J.M. Smucker Company (The)","Workday",null],["Kenvue","Workday",null],["Keurig Dr Pepper",null,"Eightfold"],["Kimberly-Clark","Workday",null],["Kraft Heinz","Workday",null],["Kroger","Oracle Recruiting Cloud",null],["McCormick & Company","SAP SuccessFactors",null],["Mondelez International","Workday","Phenom"],["Monster Beverage","Greenhouse",null],["PepsiCo","iCIMS","iCIMS Jibe"],["Philip Morris International",null,null],["Procter & Gamble","Workday","Phenom"],["Sysco","Workday","Radancy"],["Target Corporation","Workday",null],["Tyson Foods","Workday",null],["Walmart","Workday",null]],"Energy":[["APA Corporation","SAP SuccessFactors",null],["Baker Hughes","Workday","Phenom"],["Chevron Corporation","Workday","Radancy"],["ConocoPhillips","Workday",null],["Devon Energy","Workday",null],["Diamondback Energy","Workday",null],["EOG Resources","SmartSearch",null],["EQT Corporation","Greenhouse",null],["Expand Energy","SAP SuccessFactors",null],["ExxonMobil","SAP SuccessFactors",null],["Halliburton","SAP SuccessFactors","Radancy"],["Kinder Morgan","iCIMS","iCIMS Jibe"],["Marathon Petroleum","Workday",null],["Occidental Petroleum","Workday",null],["Oneok","Workday",null],["Phillips 66","SAP SuccessFactors",null],["Schlumberger",null,"Eightfold"],["Targa Resources","Oracle Taleo",null],["Texas Pacific Land Corporation","Paylocity",null],["Valero Energy","Oracle Taleo",null],["Williams Companies","Workday",null]],"Financials":[["Aflac","SAP SuccessFactors",null],["Allstate","Workday","Beamery"],["American Express","Oracle Recruiting Cloud","Eightfold"],["American International Group","Workday",null],["Ameriprise Financial","Workday",null],["Aon plc","iCIMS","iCIMS Jibe"],["Apollo Global Management","Workday",null],["Arch Capital Group","Workday",null],["Ares Management","Workday",null],["Arthur J. Gallagher & Co.","iCIMS","iCIMS Jibe"],["Assurant","Workday","Beamery"],["BNY Mellon","Oracle Recruiting Cloud","Eightfold"],["Bank of America","Workday",null],["Berkshire Hathaway",null,null],["BlackRock","Workday","Radancy"],["Blackstone Inc.","Workday",null],["Block, Inc.","Greenhouse",null],["Brown & Brown","Workday",null],["CME Group","Workday",null],["Capital One","Workday","Radancy"],["Cboe Global Markets","Workday","Phenom"],["Charles Schwab Corporation","iCIMS","Radancy"],["Chubb Limited","Oracle Recruiting Cloud",null],["Cincinnati Financial","Oracle Taleo",null],["Citigroup","Workday","Radancy"],["Citizens Financial Group","Oracle Recruiting Cloud","Radancy"],["Coinbase","Greenhouse",null],["Corpay","Workday",null],["Erie Indemnity","SAP SuccessFactors",null],["Everest Group","Workday",null],["FactSet","Workday",null],["Fidelity National Information Services","Workday","Phenom"],["Fifth Third Bancorp","Workday",null],["Fiserv","Workday","Phenom"],["Franklin Resources","Workday",null],["Global Payments","Workday",null],["Globe Life","Workday",null],["Goldman Sachs","Avature",null],["Hartford (The)","Workday",null],["Huntington Bancshares","Workday","Beamery"],["Interactive Brokers","Dayforce",null],["Intercontinental Exchange","iCIMS","iCIMS Jibe"],["Invesco","Workday","Symphony Talent"],["JPMorgan Chase","Oracle Recruiting Cloud",null],["Jack Henry & Associates","Avature","Radancy"],["KKR & Co.","Greenhouse",null],["KeyCorp","Workday",null],["Loews Corporation","Workday",null],["M&T Bank","Workday","Eightfold"],["MSCI","iCIMS","iCIMS Jibe"],["Marsh McLennan","Workday","Phenom"],["Mastercard","Workday","Phenom"],["MetLife","Avature",null],["Moody's Corporation","SAP SuccessFactors","Radancy"],["Morgan Stanley","Workday","Eightfold"],["Nasdaq, Inc.","Workday",null],["Northern Trust","Workday","Beamery"],["PNC Financial Services","Workday",null],["PayPal","Workday","Eightfold"],["Principal Financial Group","iCIMS","iCIMS Jibe"],["Progressive Corporation","Jobvite",null],["Prudential Financial","Workday",null],["Raymond James Financial","Workday",null],["Regions Financial Corporation","Workday","Phenom"],["Robinhood Markets","Greenhouse",null],["S&P Global","iCIMS","iCIMS Jibe"],["State Street Corporation","Workday","Phenom"],["Synchrony Financial","Workday",null],["T. Rowe Price","Workday",null],["Travelers Companies (The)","Workday","Symphony Talent"],["Truist Financial","Workday","Phenom"],["U.S. Bancorp","Workday","Phenom"],["Visa Inc.","Workday",null],["W. R. Berkley Corporation","iCIMS",null],["Wells Fargo","Workday",null],["Willis Towers Watson","Oracle Recruiting Cloud",null]],"Health Care":[["AbbVie","SmartRecruiters","Attrax"],["Abbott Laboratories","Workday","Phenom"],["Agilent Technologies","Workday",null],["Align Technology","Pinpoint",null],["Amgen","Workday","Radancy"],["Baxter International","Workday","Radancy"],["Becton Dickinson","Workday","Radancy"],["Bio-Techne","Workday",null],["Biogen","Workday",null],["Boston Scientific","SAP SuccessFactors","Eightfold"],["Bristol Myers Squibb","Workday","Eightfold"],["CVS Health","Workday","Phenom"],["Cardinal Health","Workday",null],["Cencora","Workday","Phenom"],["Centene Corporation","Workday","Radancy"],["Charles River Laboratories","SAP SuccessFactors","Symphony Talent"],["Cigna","Workday","Phenom"],["Cooper Companies (The)","Oracle Recruiting Cloud",null],["DaVita","Workday","Phenom"],["Danaher Corporation","Workday","Phenom"],["Dexcom","SAP SuccessFactors","Eightfold"],["Edwards Lifesciences","Workday",null],["Elevance Health","Workday",null],["GE HealthCare","Workday","Phenom"],["Gilead Sciences","Workday",null],["HCA Healthcare",null,null],["Henry Schein","Workday",null],["Humana","Workday","Phenom"],["IQVIA","Workday",null],["Idexx Laboratories","Workday","Phenom"],["Illumina, Inc.","Workday",null],["Incyte","iCIMS","iCIMS Jibe"],["Insulet Corporation","Workday",null],["Intuitive Surgical","SmartRecruiters",null],["Johnson & Johnson","Workday",null],["Labcorp","Paradox","Phenom"],["Lilly (Eli)","Workday","Phenom"],["McKesson","Paradox","Radancy"],["Medtronic","Workday",null],["Merck & Co.","Workday","Phenom"],["Mettler Toledo","Avature","Radancy"],["Moderna","Workday",null],["Pfizer","Workday",null],["Quest Diagnostics","Oracle Recruiting Cloud","Radancy"],["Regeneron Pharmaceuticals","Workday","Beamery"],["ResMed","Workday",null],["Revvity","Workday","Radancy"],["Solventum","Workday",null],["Steris","SAP SuccessFactors","Phenom"],["Stryker Corporation","Paradox",null],["Thermo Fisher Scientific","Infinite BrassRing","Phenom"],["UnitedHealth Group","Oracle Taleo",null],["Universal Health Services","iCIMS","iCIMS Jibe"],["Veeva Systems","Lever",null],["Vertex Pharmaceuticals","Workday",null],["Viatris","Workday",null],["Waters Corporation","iCIMS",null],["West Pharmaceutical Services","SAP SuccessFactors",null],["Zimmer Biomet","SAP SuccessFactors","Phenom"],["Zoetis","Workday",null]],"Industrials":[["3M","Workday","Radancy"],["A. O. Smith","SAP SuccessFactors",null],["Allegion","Workday",null],["Ametek","SAP SuccessFactors",null],["Automatic Data Processing","ADP",null],["Axon Enterprise","Greenhouse",null],["Bloom Energy","Workday",null],["Boeing","Avature","Radancy"],["Broadridge Financial Solutions","Workday",null],["C.H. Robinson","Workday",null],["CSX Corporation","Oracle Recruiting Cloud",null],["Carrier Global","Workday","Radancy"],["Caterpillar Inc.","Workday","Beamery"],["Cintas","SAP SuccessFactors",null],["Comfort Systems USA","Workday",null],["Copart","Workday",null],["Cummins","Oracle Recruiting Cloud",null],["Deere & Company","SAP SuccessFactors","Eightfold"],["Delta Air Lines","Avature",null],["Dover Corporation","Workday",null],["DuPont","Workday","Phenom"],["Eaton Corporation",null,"Eightfold"],["Emcor","iCIMS",null],["Emerson Electric","Oracle Recruiting Cloud",null],["Equifax","Workday","Beamery"],["Expeditors International","SmartRecruiters",null],["Fastenal","Built in house",null],["FedEx","Paradox",null],["Ferguson Enterprises","Workday",null],["Fortive","Oracle Recruiting Cloud","Eightfold"],["GE Aerospace","Workday","Phenom"],["GE Vernova","Workday",null],["Generac","Workday","Phenom"],["General Dynamics",null,null],["Honeywell Aerospace","Oracle Recruiting Cloud",null],["Honeywell Technologies","Oracle Recruiting Cloud","Phenom"],["Howmet Aerospace","Oracle Recruiting Cloud",null],["Hubbell Incorporated","SAP SuccessFactors",null],["Huntington Ingalls Industries","SAP SuccessFactors",null],["IDEX Corporation","Workday",null],["Illinois Tool Works","Workday","Phenom"],["Ingersoll Rand","SAP SuccessFactors",null],["J.B. Hunt","Workday",null],["Jacobs Solutions","Avature",null],["Johnson Controls","Workday",null],["L3Harris","SAP SuccessFactors","Radancy"],["Leidos","Workday",null],["Lennox International","iCIMS",null],["Lockheed Martin",null,"Eightfold"],["Masco","Workday","Phenom"],["Nordson Corporation","Workday",null],["Norfolk Southern","SAP SuccessFactors",null],["Northrop Grumman",null,"Eightfold"],["Old Dominion","Workday",null],["Otis Worldwide","Workday",null],["Paccar","SAP SuccessFactors",null],["Parker Hannifin",null,null],["Paychex","iCIMS","iCIMS Jibe"],["Pentair","Workday","Phenom"],["Quanta Services","iCIMS",null],["RTX Corporation","Workday",null],["Republic Services","Workday","Phenom"],["Rockwell Automation","Workday",null],["Rollins, Inc.","iCIMS","iCIMS Jibe"],["Snap-on","iCIMS",null],["Southwest Airlines","Workday","Phenom"],["Stanley Black & Decker","Workday",null],["Textron","Oracle Taleo",null],["Trane Technologies","Workday",null],["TransDigm Group",null,null],["Uber","Oracle Recruiting Cloud","Beamery"],["Union Pacific Corporation","SAP SuccessFactors",null],["United Airlines Holdings","Oracle Taleo","Phenom"],["United Parcel Service","Workday",null],["United Rentals","Workday",null],["Veralto","Workday","Phenom"],["Verisk Analytics","Oracle Recruiting Cloud",null],["Vertiv","Oracle Recruiting Cloud",null],["W. W. Grainger","SAP SuccessFactors",null],["Wabtec","SmartRecruiters","Attrax"],["Waste Management","Oracle Recruiting Cloud",null],["Xylem Inc.","Workday",null]],"Information Technology":[["Accenture","Workday",null],["Adobe Inc.","Workday","Phenom"],["Advanced Micro Devices","iCIMS","iCIMS Jibe"],["Akamai Technologies","Oracle Recruiting Cloud",null],["Amphenol",null,null],["Analog Devices","Workday",null],["Apple Inc.","Built in house",null],["Applied Materials","Workday","Radancy"],["Arista Networks","SmartRecruiters",null],["Autodesk","Workday","Eightfold"],["Broadcom","Workday",null],["CDW Corporation","Workday",null],["Cadence Design Systems","Workday",null],["Ciena","Workday",null],["Cisco","Workday","Phenom"],["Cognizant",null,null],["Coherent Corp.","Oracle Recruiting Cloud",null],["Corning Inc.","SAP SuccessFactors","Phenom"],["CrowdStrike","Workday",null],["Datadog","Greenhouse",null],["Dell Technologies","Oracle Recruiting Cloud",null],["Everpure","Greenhouse",null],["F5, Inc.","Workday",null],["Fair Isaac","Workday",null],["First Solar","Oracle Recruiting Cloud",null],["Flex Ltd.","Workday","Beamery"],["Fortinet","Oracle Recruiting Cloud",null],["Gartner","Workday","Beamery"],["Gen Digital","Ashby",null],["GoDaddy","Greenhouse","Clinch"],["HP Inc.",null,"Eightfold"],["Hewlett Packard Enterprise","Workday","Phenom"],["IBM",null,null],["Intel","Workday",null],["Intuit","Avature","Radancy"],["Jabil","Workday",null],["KLA Corporation","Workday",null],["Keysight Technologies","iCIMS","iCIMS Jibe"],["Lam Research","SAP SuccessFactors","Eightfold"],["Lumentum","Workday",null],["Marvell Technology","Workday",null],["Microchip Technology","Workday",null],["Micron Technology","Workday","Eightfold"],["Microsoft",null,"Eightfold"],["Monolithic Power Systems","Workday",null],["Motorola Solutions","Workday",null],["NXP Semiconductors","Workday",null],["NetApp","SAP SuccessFactors","Radancy"],["Nvidia","Workday",null],["ON Semiconductor","Oracle Recruiting Cloud",null],["Oracle Corporation","Oracle Recruiting Cloud",null],["PTC Inc.","Workday",null],["Palantir Technologies","Lever",null],["Palo Alto Networks","Workday","Radancy"],["Qualcomm",null,"Eightfold"],["Roper Technologies",null,null],["Salesforce","Workday",null],["Sandisk","Avature",null],["Seagate Technology","SAP SuccessFactors",null],["ServiceNow","SmartRecruiters",null],["Skyworks Solutions","SAP SuccessFactors",null],["Supermicro","SAP SuccessFactors",null],["Synopsys","Avature","Radancy"],["TE Connectivity","SAP SuccessFactors",null],["Teledyne Technologies","Workday",null],["Teradyne","SAP SuccessFactors",null],["Texas Instruments","Oracle Recruiting Cloud",null],["Trimble Inc.","Paradox",null],["Twilio","Greenhouse",null],["Tyler Technologies","Jobvite",null],["Verisign","Greenhouse",null],["Western Digital","SmartRecruiters",null],["Workday, Inc.","Workday",null],["Zebra Technologies","Workday",null]],"Materials":[["Air Products","Workday",null],["Albemarle Corporation","Workday","Eightfold"],["Amcor","Workday",null],["Avery Dennison","SmartRecruiters",null],["Ball Corporation","SAP SuccessFactors",null],["CF Industries","Workday",null],["CRH plc","SAP SuccessFactors",null],["Dow Inc.","Workday",null],["Ecolab","Workday","Phenom"],["Freeport-McMoRan","SAP SuccessFactors",null],["International Flavors & Fragrances","Workday",null],["International Paper","Oracle Recruiting Cloud",null],["Linde plc","Cornerstone",null],["LyondellBasell","SAP SuccessFactors",null],["Martin Marietta Materials","Workday",null],["Mosaic Company (The)","Workday",null],["Newmont","SAP SuccessFactors","Phenom"],["Nucor","SAP SuccessFactors",null],["PPG Industries","Workday","Phenom"],["Packaging Corporation of America","Dayforce",null],["Sherwin-Williams","Oracle Recruiting Cloud",null],["Smurfit Westrock","Avature",null],["Steel Dynamics","iCIMS",null],["Vulcan Materials Company","Oracle Recruiting Cloud",null]],"Real Estate":[["Alexandria Real Estate Equities","Oracle Taleo",null],["American Tower","Oracle Recruiting Cloud",null],["BXP, Inc.","Oracle Recruiting Cloud",null],["CBRE Group","Avature",null],["Camden Property Trust","Oracle Recruiting Cloud",null],["CoStar Group","Workday","Eightfold"],["Crown Castle","UKG",null],["Digital Realty","Oracle Recruiting Cloud",null],["Equinix","Workday","Clinch"],["Essex Property Trust",null,null],["Extra Space Storage","Workday",null],["Federal Realty Investment Trust","iCIMS",null],["Healthpeak Properties","JazzHR",null],["Host Hotels & Resorts","Workday",null],["Invitation Homes","Workday",null],["Iron Mountain","Workday",null],["Kimco Realty","Workday",null],["Mid-America Apartment Communities","Workday","Phenom"],["Prologis","Workday",null],["Public Storage","SmartRecruiters",null],["Realty Income","Workday",null],["Regency Centers","Dayforce",null],["SBA Communications","Workday",null],["Simon Property Group","Workday",null],["UDR, Inc.","UKG",null],["Ventas","Workday",null],["Vici Properties",null,null],["Vivmark Residential","Oracle Recruiting Cloud",null],["Welltower","UKG",null],["Weyerhaeuser","Oracle Taleo",null]],"Utilities":[["AES Corporation","Workday",null],["Alliant Energy","Workday",null],["Ameren","Workday",null],["American Electric Power","Workday",null],["American Water Works","SAP SuccessFactors",null],["Atmos Energy","Workday",null],["CMS Energy","SAP SuccessFactors",null],["CenterPoint Energy","SAP SuccessFactors",null],["Consolidated Edison","Oracle Recruiting Cloud",null],["Constellation Energy","iCIMS","iCIMS Jibe"],["DTE Energy","SAP SuccessFactors",null],["Dominion Energy","SAP SuccessFactors",null],["Duke Energy","Workday",null],["Edison International","SAP SuccessFactors","Symphony Talent"],["Entergy","SAP SuccessFactors",null],["Evergy","Oracle Taleo",null],["Eversource Energy","Workday","Radancy"],["Exelon","iCIMS","iCIMS Jibe"],["FirstEnergy","Oracle Recruiting Cloud",null],["NRG Energy","SAP SuccessFactors",null],["NextEra Energy","SAP SuccessFactors",null],["NiSource","Workday",null],["PG&E Corporation","SAP SuccessFactors",null],["PPL Corporation","iCIMS",null],["Pinnacle West Capital","SAP SuccessFactors",null],["Public Service Enterprise Group","SAP SuccessFactors",null],["Sempra","ADP",null],["Southern Company","Oracle Recruiting Cloud",null],["Vistra Corp.","Workday",null],["WEC Energy Group","SAP SuccessFactors",null],["Xcel Energy","Workday",null]]};
+ const names=Object.keys(rowsBySector);
+ const credit=()=>source('https://workinsiders.com/ats-market-share/','Work Insiders');
+ const title='Which recruiting tools do employers use?';
+ let view=1,visible=[];
+ function ranking(rows){
+   const counts=new Map();
+   for(const row of rows)if(row[view])counts.set(row[view],(counts.get(row[view])||0)+1);
+   const found=[...counts.values()].reduce((sum,n)=>sum+n,0);
+   counts.delete('Built in house');
+   const list=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+   const [first=[],second=[]]=[...new Set(list.map(t=>t[1]))].filter(n=>n>=2).slice(0,2).map(n=>list.filter(t=>t[1]===n));
+   const strong=view===1&&found>=30&&found/rows.length>=.9&&first.length===1&&first[0][1]-(list[1]?.[1]||0)>rows.length-found;
+   return {found,first,second,strong};
+ }
+ function tier(items,label,i,den){
+   if(!items.length)return '';
+   return '<div class="rankTier"><div class="rankMeta"><strong>'+label+'</strong></div>'+items.map(([tool,n])=>{
+     const pct=100*n/den;
+     return '<button class="rsMetric" data-bench="'+i+'" data-system="'+H(tool)+'" aria-haspopup="dialog" aria-label="'+H(tool+', '+visible[i]+', '+n+' of '+den+', '+Math.round(pct)+'%, view employers')+'">'+
+       '<span>'+H(tool)+'</span><small>'+n+' of '+den+'</small><b>'+Math.round(pct)+'%</b></button>'+
+       '<div class="rsTrack" aria-hidden="true"><span style="width:'+pct+'%"></span></div>';
+   }).join('')+'</div>';
+ }
+ function card(name,i){
+   const rows=rowsBySector[name],{found,first,second,strong}=ranking(rows);
+   const den=view===1?found:rows.length;
+   const title='<h2>'+H(name)+'<small>'+(view===1?found+' of '+rows.length+' identified':rows.length+' checked')+'</small></h2>';
+   const content=tier(first,strong?'Leader':'Most observed',i,den)+tier(second,strong&&second[0]?.[1]>=5?(second.length>1?'Challengers':'Challenger'):'Also observed',i,den);
+   return '<section class="rankCard rsCard">'+title+(content||'<p class="rankEmpty">No platform appeared twice.</p>')+
+     '<button class="rsMore" data-bench="'+i+'" aria-haspopup="dialog" aria-label="View all '+rows.length+' employers in '+H(name)+'">View employers <span aria-hidden="true">→</span></button></section>';
+ }
+ function draw(s){
+   visible=s.first?[s.first,s.second].filter(Boolean):names;
+   const rows=visible.flatMap(k=>rowsBySector[k]);
+   const found=rows.filter(r=>r[view]).length;
+   const summary=(view===1?'ATS identified at ':'Separate career platform detected at ')+found+' of '+rows.length+' employers';
+   $('#sectorStatus').textContent='S&P 500 · '+summary;
+   $('.sectorGuide').innerHTML='<strong>S&amp;P 500</strong> · '+summary;
+   document.querySelectorAll('[data-study]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.study===view)));
+   $('#sectorResults').innerHTML='<div class="rankGrid" data-size="'+visible.length+'">'+visible.map(card).join('')+'</div>'+
+     '<p class="sectorGuide">Adapted from '+credit()+' · October 27, 2026 · '+(view===1?'Percentages use identified systems.':'Percentages use all employers checked.')+'</p>';
+ }
+ function open(i,tool){
+   const name=visible[i],rows=rowsBySector[name].filter(r=>!tool||r[view]===tool);
+   openPanel(tool||name,'<div class="rsPanel"><p class="meta">'+(tool?H(name)+' · ':'')+rows.length+' employers · '+credit()+'</p>'+
+     searchBox('rsFind','Search employers or tools')+'<table><thead><tr><th>Employer</th><th>Applicant tracking</th><th>Career site</th></tr></thead><tbody id="rsList"></tbody></table>'+
+     '<p class="meta" id="rsNone" role="status"></p><p class="meta">A dash means the scan could not identify a system or separate career platform.</p></div>');
+   const field=$('#rsFind');
+   function filter(){
+     const q=norm(field.value.trim()),matches=rows.filter(r=>norm(r.join(' ')).includes(q));
+     $('#rsList').innerHTML=matches.map(row=>'<tr>'+row.map((v,k)=>'<td'+(k===view&&v?' class="rsMatch"':'')+'>'+H(v||'—')+'</td>').join('')+'</tr>').join('');
+     $('#rsNone').textContent=matches.length?'':'No matches';
+   }
+   field.oninput=filter;filter();
+ }
+ function controls(){
+   return '<div class="switcher" id="rsViews" role="group" aria-label="Recruiting tools"><button data-study="1">Applicant tracking</button><button data-study="2">Career sites</button></div>';
+ }
+ return {title,names,draw,open,controls,credit,choose(n){view=n;draw(sectorState)}};
+})();
 const sectorState={fn:'Recruiting',first:'',second:'',ai:false};
 let industryResult;
 function sectorOptions(values,selected){
@@ -4920,27 +5034,39 @@ function sectorOptions(values,selected){
 function industries(){
   const functions=unique(C.flatMap(c=>c.functions));
   return compareHeading('industries')+
-    '<section class="sectorControls" aria-label="Industry filters">'+
-    '<label>HR function<select id="sectorFn">'+sectorOptions(functions,sectorState.fn)+'</select></label>'+
-    '<label>Industry<select id="sectorFirst"><option value="">All industries</option>'+sectorOptions(sectorNames,sectorState.first)+'</select></label>'+
-    '<label id="sectorPair" hidden>Compare with<select id="sectorSecond"></select></label>'+
-    '<label class="aiOnly"><input type="checkbox" id="sectorAI"'+(sectorState.ai?' checked':'')+'> AI use only</label></section>'+
-    '<p class="sectorGuide">Ranked by employer count in the tracker (at least two per tool).</p>'+
-    '<div id="sectorStatus" class="srOnly" role="status"></div><div id="sectorResults"></div>';
+    '<section class="sectorControls" aria-label="Industry filters">'+recruitingStudy.controls()+
+    '<label><span>HR function</span><select id="sectorFn">'+sectorOptions(functions,sectorState.fn)+'</select></label>'+
+    '<label><span>Industry</span><select id="sectorFirst"></select></label>'+
+    '<label id="sectorPair" hidden><span>Compare with</span><select id="sectorSecond"></select></label>'+
+    '<label class="aiOnly"><input type="checkbox" id="sectorAI"'+(sectorState.ai?' checked':'')+'> AI use only</label>'+
+    '<button id="rsReset" class="link" data-rs-reset>Reset</button></section>'+
+    '<p class="sectorGuide"></p><div id="sectorStatus" class="srOnly" role="status"></div><div id="sectorResults"></div>';
 }
 function rankNote(){
-  return '<p>Within each industry and HR function, leaders appear at the most employers. Challengers have the next highest count. Ties share a rank. A missing rank means too few examples.</p>'+
-    '<p>Related features and editions count as one tool family per employer. We exclude vendor-only references, private tools, and systems listed only as connections. The AI use filter counts only tools that employers used or tested for AI.</p>'+
-    '<p>These counts reflect the examples in the tracker. They don’t measure usage volume or market share.</p>';
+  return '<p>For Recruiting, we analyzed the October 27, 2026 '+recruitingStudy.credit()+' scan of 497 S&amp;P 500 employers. Each counts once per category. Applicant tracking percentages use the 474 identifiable systems, including four in-house systems that receive no vendor rank. Career site percentages use every employer checked in the sector. The scan detected 151 separate career platforms.</p>'+
+    '<p>We show the top two distinct counts with at least two employers each. Ties share a rank. An applicant tracking leader needs at least 30 identified systems in its sector, 90% coverage, and a lead greater than the number of unknown systems. A challenger needs at least five employers in a sector with a leader. We use “Most observed” and “Also observed” for smaller samples and career sites.</p>'+
+    '<p>Other HR functions use tracker cases. Each employer counts once per tool family in each industry and function. We exclude vendor-only references, private tools, and systems listed only as connections. The AI filter counts tools used or tested for AI.</p>'+
+    '<p>These comparisons describe observed employers. They do not establish market share, usage volume, or AI use from a platform installation alone.</p>';
 }
 function drawIndustries(){
-  const s=sectorState;
-  s.fn=getval('sectorFn');s.ai=$('#sectorAI').checked;s.first=getval('sectorFirst');
-  const next=$('#sectorSecond');
-  if(next.options.length)s.second=next.value;
-  if(!s.first||s.second===s.first)s.second='';
+  const s=sectorState,fn=getval('sectorFn'),study=fn==='Recruiting';
+  const list=study?recruitingStudy.names:sectorNames;
+  const first=$('#sectorFirst'),next=$('#sectorSecond');
+  if((s.fn==='Recruiting')!==study)s.first=s.second='';
+  else if(first.options.length){s.first=first.value;s.second=next.value}
+  s.fn=fn;s.ai=$('#sectorAI').checked;
+  if(!list.includes(s.first))s.first='';
+  if(!s.first||s.second===s.first||!list.includes(s.second))s.second='';
+  $('.sectorControls').classList.toggle('rsActive',study);
+  $('#rsViews').hidden=$('#rsReset').hidden=!study;
+  $('.sectorControls .aiOnly').hidden=study;
+  document.querySelectorAll('.sectorControls label>span').forEach(el=>el.classList.toggle('srOnly',study));
+  $('.compareTitles h1').textContent=study?recruitingStudy.title:compareViews.industries[1];
+  first.innerHTML='<option value="">All industries</option>'+sectorOptions(list,s.first);
   $('#sectorPair').hidden=!s.first;
-  next.innerHTML='<option value="">Choose an industry</option>'+sectorOptions(sectorNames.filter(i=>i!==s.first),s.second);
+  next.innerHTML='<option value="">Compare with…</option>'+sectorOptions(list.filter(i=>i!==s.first),s.second);
+  if(study){recruitingStudy.draw(s);return}
+  $('.sectorGuide').textContent='Ranked by employer count in the tracker (at least two per tool).';
   const all=industryRanks(s.fn,s.ai);
   const selected=s.first?[s.first,s.second].filter(Boolean).map(i=>all.find(r=>r.industry===i)):all;
   industryResult=selected.filter(r=>s.first||r.leaders.length);
@@ -5437,6 +5563,11 @@ document.addEventListener('change',e=>{
   if(e.target.matches('.tools select')){limit=18;list()}if(e.target.id.startsWith('peer')){peers[+e.target.id.slice(-1)]=e.target.value;compareBody()}});
 document.addEventListener('input',e=>{if(e.target.matches('.profileFilter input'))filterTechCases(e.target.closest('.toolCases'))});
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;actionControl=b;queueMicrotask(()=>actionControl=null);let x=b.dataset;
+if(page==='industries'){
+  if(x.study){recruitingStudy.choose(+x.study);return}
+  if(x.bench!==undefined){recruitingStudy.open(+x.bench,x.system);return}
+  if(x.rsReset!==undefined){$('#sectorFirst').value='';drawIndustries();return}
+}
 if(x.emIndustry&&page==='companies'){
   rememberPage();
   const field=$('#industry');
