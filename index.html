@@ -1248,14 +1248,31 @@ main.main h1,main.main #adoption h1,main.main .compareTitles>[aria-hidden]{
  font:760 clamp(2rem,3.6vw,2.85rem)/1.12 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
  letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere
 }
-.sectorControls [hidden]{display:none}
-#rsViews{margin:0;align-items:stretch;min-height:3rem;flex-wrap:nowrap}
-#rsViews button{padding:8px 12px}
+/* One comparison control row, shared by all industry benchmarks. */
+.compareLinks:has(.sectorControls){row-gap:.85rem}
+.sectorControls.rsActive{display:grid;align-items:center;flex:1 1 43rem;grid-template-columns:minmax(0,1.18fr) repeat(2,minmax(0,1fr)) auto;gap:.7rem}
+.rsActive select{height:3rem;margin:0;font-weight:400;font-size:.96rem}
+.rsActive select:disabled{color:var(--dim);background-color:#f7f7fa;opacity:1;cursor:default}
 #rsReset{min-height:3rem}
-.sectorControls.rsActive{gap:12px;align-items:center}
-.rsActive label{flex:1 1 10rem}
-.rsActive select{margin:0;font-weight:400}
-.rsActive #rsViews{flex:none}
+.sectorGuide.summary{display:flex;justify-content:space-between;align-items:center;gap:.3rem 1rem;flex-wrap:wrap}
+.sectorGuide.summary button{font-size:.92rem}
+@media(max-width:48rem){
+ .sectorControls.rsActive{grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:.5rem}
+ .rsActive label:first-child{grid-area:1/1/2/3}
+ .rsActive #rsReset{grid-area:1/3}
+ .rsActive label:has(#sectorFirst){grid-area:2/1}
+ .rsActive #sectorPair{grid-area:2/2/3/-1}
+ .rsActive select{padding-left:9px;padding-right:26px}
+ .sectorGuide.summary{display:grid;gap:4px;justify-items:start}
+ .sectorGuide.summary>span{min-height:2lh}
+}
+@media(max-width:34rem){
+ .sectorControls.rsActive{grid-template-columns:minmax(0,1fr) auto}
+ .rsActive label:first-child{grid-area:1/1}
+ .rsActive #rsReset{grid-area:1/2}
+ .rsActive label:has(#sectorFirst){grid-area:2/1/3/-1}
+ .rsActive #sectorPair{grid-area:3/1/4/-1}
+}
 .rsCard{display:flex;flex-direction:column}
 .rsCard h2,.rsMetric,.rsMore{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rsCard h2{min-height:55px}
@@ -1278,24 +1295,12 @@ main.main h1,main.main #adoption h1,main.main .compareTitles>[aria-hidden]{
 .rsPanel th{font-size:.84rem;color:var(--dim)}
 .rsPanel td:first-child{font-weight:650}
 .rsPanel .rsMatch{font-weight:700;color:#056c5b}
-@media(max-width:1000px){
- .sectorControls.rsActive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
- .rsActive #rsViews{grid-column:1/3;width:max-content}
- .rsActive #rsReset{grid-column:3;grid-row:1}
- .rsActive #sectorPair:not([hidden]){grid-column:1/-1}
- .rsActive label:has(#sectorFirst){grid-column:2/-1}
-}
 @media(max-width:720px){
  .rsCard h2 small{white-space:normal;text-align:right}
  .rsMetric{min-height:36px}
  .rsPanel :is(th,td){padding:9px 3px;font-size:.81rem}
- .sectorControls.rsActive{gap:9px}
- #rsViews{width:100%;max-width:100%}
- #rsViews button{flex:auto;font-size:.87rem;padding:7px 4px}
- .rsActive select{padding-left:8px;padding-right:25px}
 }
 @media(max-width:430px){
- .sectorControls.rsActive label:has(#sectorFn),.sectorControls.rsActive label:has(#sectorFirst){grid-column:1/-1}
  .rsCard .rankTier{margin-inline:14px}
 }
 .rkCard .rankTier{padding:1rem 0;display:grid;gap:13px}
@@ -1309,17 +1314,11 @@ main.main h1,main.main #adoption h1,main.main .compareTitles>[aria-hidden]{
 .rkOthers{font-size:.88rem;color:var(--dim);text-align:left;min-height:26px}
 .rkOthers:hover{text-decoration:underline}
 .rkRow{border-top:1px solid var(--rule);padding:16px 0;overflow-wrap:anywhere}
-.rkRow>div,.sectorControls.rkActive+.sectorGuide{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap}
+.rkRow>div{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap}
 .rkRow .rkLinks{justify-content:flex-start;margin-top:8px;font-size:.9rem}
 .rkRow p,.rkRow .meta{font-size:.9rem;color:var(--dim);margin:.25rem 0 0}
 .rkPanel #rkCount{margin:0 0 10px}
-.sectorControls.rkActive+.sectorGuide button{font-size:.92rem}
-@media(max-width:1000px){
- .sectorControls.rsActive.rkActive{display:flex;flex-wrap:wrap;align-items:center}
- .rkActive label{min-width:0;flex:1 1 13rem}
- .rkActive #rsReset{min-height:44px}
-}
-@media(max-width:520px){.rkActive label{flex:1 1 100%}.rkActive label:has(#sectorFirst){flex-basis:70%}.rkActive #rsReset{order:0}.rkActive #sectorPair{order:1}.rkOthers{min-height:36px}}
+@media(max-width:520px){.rkOthers{min-height:36px}}
 </style></head>
 <body><a class="skip" href="#content">Skip to main content</a><header class="mast"><div class="wrap between"><button class="brand" data-go="home" aria-label="HR AI Tracker home" title="Home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="9" width="8" height="23" rx="4" fill="#201d40"/><rect x="13" y="3" width="8" height="29" rx="4" fill="#7351df"/><rect x="25" y="15" width="8" height="17" rx="4" fill="#201d40"/><circle cx="29" cy="7" r="4" fill="#ff643e"/></svg>HR AI Tracker</button>
 <nav aria-label="Main"></nav><div class="row headtools"><button class="icon" id="searchBtn" data-act="search" aria-label="Search all research"></button><button class="row save" id="saved" data-go="saved" aria-label="Saved cases"></button></div></div></header>
@@ -4972,18 +4971,19 @@ const recruitingStudy=(()=>{
      '<button class="rsMore" data-bench="'+i+'" aria-haspopup="dialog" aria-label="View all '+rows.length+' employers in '+H(name)+'">View employers <span aria-hidden="true">→</span></button></section>';
  }
  function draw(s){
+   view=s.fn==='Careers'?2:1;
    visible=s.first?[s.first,s.second].filter(Boolean):names;
    const rows=visible.flatMap(k=>rowsBySector[k]);
    const found=rows.filter(r=>r[view]).length;
-   const summary=(view===1?'ATS identified at ':'Separate career platform detected at ')+found+' of '+rows.length+' employers';
+   const summary=found+' of '+rows.length+' employers'+(view===1?' with an identified ATS':' with a separate career platform');
    $('#sectorStatus').textContent='S&P 500 · '+summary;
-   $('.sectorGuide').innerHTML='<strong>S&amp;P 500</strong> · '+summary;
-   document.querySelectorAll('[data-study]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.study===view)));
+   $('.sectorGuide').innerHTML='<span><strong>S&amp;P 500</strong> · '+summary+'</span><button class="link" data-bench="-1" aria-haspopup="dialog">View all 497 employers →</button>';
    $('#sectorResults').innerHTML='<div class="rankGrid" data-size="'+visible.length+'">'+visible.map(card).join('')+'</div>'+
      '<p class="sectorGuide">Adapted from '+credit()+' · October 27, 2026 · '+(view===1?'Percentages use identified systems.':'Percentages use all employers checked.')+'</p>';
  }
  function open(i,tool){
-   const name=visible[i],rows=rowsBySector[name].filter(r=>!tool||r[view]===tool);
+   const name=i===-1?'All employers':visible[i];
+   const rows=i===-1?names.flatMap(k=>rowsBySector[k]).sort((a,b)=>a[0].localeCompare(b[0])):rowsBySector[name].filter(r=>!tool||r[view]===tool);
    openPanel(tool||name,'<div class="rsPanel"><p class="meta">'+(tool?H(name)+' · ':'')+rows.length+' employers · '+credit()+'</p>'+
      searchBox('rsFind','Search employers or tools')+'<table><thead><tr><th>Employer</th><th>Applicant tracking</th><th>Career site</th></tr></thead><tbody id="rsList"></tbody></table>'+
      '<p class="meta" id="rsNone" role="status"></p><p class="meta">A dash means the scan could not identify a system or separate career platform.</p></div>');
@@ -4995,10 +4995,7 @@ const recruitingStudy=(()=>{
    }
    field.oninput=filter;filter();
  }
- function controls(){
-   return '<div class="switcher" id="rsViews" role="group" aria-label="Recruiting tools"><button data-study="1">Applicant tracking</button><button data-study="2">Career sites</button></div>';
- }
- return {title,names,draw,open,controls,credit,choose(n){view=n;draw(sectorState)}};
+ return {title,names,draw,open,credit};
 })();
 // 2024 US retirement recordkeeping. The ordered rows use the saved Recruiting roster.
 // Employer name, provider, plan, sponsor EIN / plan number, public source, note, supporting source.
@@ -5056,14 +5053,17 @@ function sectorOptions(values,selected){
   return values.map(value=>'<option value="'+H(value)+'"'+(value===selected?' selected':'')+'>'+H(value)+'</option>').join('');
 }
 function industries(){
-  const functions=['Benefits','Recruiting'];
-  return compareHeading('industries')+
-    '<section class="sectorControls rsActive" aria-label="Industry filters">'+recruitingStudy.controls()+
-    '<label><span>HR function</span><select id="sectorFn">'+sectorOptions(functions,sectorState.fn)+'</select></label>'+
-    '<label><span>Industry</span><select id="sectorFirst"></select></label>'+
-    '<label id="sectorPair" hidden><span>Compare with</span><select id="sectorSecond"></select></label>'+
-    '<button id="rsReset" class="link" data-rs-reset>Reset</button></section>'+
-    '<p class="sectorGuide"></p><div id="sectorStatus" class="srOnly" role="status"></div><div id="sectorResults"></div>';
+  const group=(label,options)=>'<optgroup label="'+label+'">'+options.map(([key,title])=>
+    '<option value="'+key+'"'+(sectorState.fn===key?' selected':'')+'>'+title+'</option>').join('')+'</optgroup>';
+  const filters='<section class="sectorControls rsActive" aria-label="Industry filters">'+
+    '<label><span class="srOnly">HR function and topic</span><select id="sectorFn">'+
+      group('Recruiting',[['Recruiting','Applicant tracking'],['Careers','Career sites']])+
+      group('Benefits',[['Benefits','401(k) recordkeeping']])+'</select></label>'+
+    '<label><span class="srOnly">Industry</span><select id="sectorFirst"></select></label>'+
+    '<label id="sectorPair"><span class="srOnly">Compare with</span><select id="sectorSecond"></select></label>'+
+    '<button id="rsReset" class="link" data-rs-reset>Reset</button></section>';
+  return compareHeading('industries','',filters)+
+    '<div class="sectorGuide summary"></div><div id="sectorStatus" class="srOnly" role="status"></div><div id="sectorResults"></div>';
 }
 function rankNote(){
   return '<p>For Recruiting, we analyzed the October 27, 2026 '+recruitingStudy.credit()+' scan of 497 S&amp;P 500 employers. Each counts once per category. Applicant tracking percentages use the 474 identifiable systems, including four in-house systems that receive no vendor rank. Career site percentages use every employer checked in the sector. The scan detected 151 separate career platforms.</p>'+
@@ -5080,13 +5080,10 @@ function drawIndustries(){
   const benefits=s.fn==='Benefits';
   if(!list.includes(s.first))s.first='';
   if(!s.first||s.second===s.first||!list.includes(s.second))s.second='';
-  $('.sectorControls').classList.toggle('rkActive',benefits);
-  $('#rsViews').hidden=benefits;
-  document.querySelectorAll('.sectorControls label>span').forEach(el=>el.classList.add('srOnly'));
   const comparison=benefits?retirementStudy:recruitingStudy;
   $('.compareTitles h1').textContent=comparison.title;
   first.innerHTML='<option value="">All industries</option>'+sectorOptions(list,s.first);
-  $('#sectorPair').hidden=!s.first;
+  next.disabled=!s.first;
   next.innerHTML='<option value="">Compare with…</option>'+sectorOptions(list.filter(i=>i!==s.first),s.second);
   comparison.draw(s);
 }
@@ -5440,7 +5437,7 @@ let page='home',peers=['SoFi','Toast'];
 function go(p,query='',domain='',returnToList=false){
   const params=new URLSearchParams(query);
   const issue=issueById(params.get('issue'));
-  if(p==='industries')sectorState.fn=params.get('function')==='Benefits'?'Benefits':'Recruiting';
+  if(p==='industries')sectorState.fn=params.get('function')==='Benefits'?'Benefits':params.get('view')==='careers'?'Careers':'Recruiting';
   if(p==='updates')updateIssue=lastReview(issue);
   const employer=resolveEmployer(params.get('employer'));
   const reading=['brief','archive','updates'].includes(p),profile=p==='profile';
@@ -5557,7 +5554,7 @@ document.addEventListener('change',e=>{
   if(page==='industries'&&e.target.closest('.sectorControls')){
     drawIndustries();
     if(e.target.id==='sectorFn'){
-      const q=sectorState.fn==='Benefits'?'function=Benefits':'';
+      const q=sectorState.fn==='Benefits'?'function=Benefits':sectorState.fn==='Careers'?'view=careers':'';
       history.replaceState({...history.state,p:page,q},'',location.pathname+(q?'?'+q:'')+'#industries');
     }
   }
@@ -5571,7 +5568,6 @@ document.addEventListener('input',e=>{if(e.target.matches('.profileFilter input'
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;actionControl=b;queueMicrotask(()=>actionControl=null);let x=b.dataset;
 if(page==='industries'){
   if(x.rk!==undefined){retirementStudy.open(+x.rk,x.provider,x.others!==undefined);return}
-  if(x.study){recruitingStudy.choose(+x.study);return}
   if(x.bench!==undefined){recruitingStudy.open(+x.bench,x.system);return}
   if(x.rsReset!==undefined){$('#sectorFirst').value='';drawIndustries();return}
 }
