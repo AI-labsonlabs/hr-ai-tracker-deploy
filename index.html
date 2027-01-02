@@ -647,10 +647,10 @@ button.lxRow>span:nth-child(3){color:#056650}
 .lxHead h1{font-size:clamp(1.95rem,3.3vw,2.55rem)}
 .lxHead .lxFind .searchbox{min-height:46px}
 .lxTabs button{min-height:48px}
-.lxToolbar,#lxAdvanced:not([hidden]),.acBar,.acTitle,.acSort,.acOther,.lxToggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lxToolbar,#lxAdvanced:not([hidden]),.acBar,.acTitle,.acOther,.lxToggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .lxToolbar{margin-bottom:18px}
-.lxToolbar select,#lxAdvanced select,.acBar select,.acSort select,.lxToggle{font-size:.95rem;min-width:0;max-width:100%;min-height:44px;padding:9px 14px;border-radius:9px;border:1px solid #c7c7dc;background-color:white;text-overflow:ellipsis}
-#lxBody :is(.lxToolbar,#lxAdvanced,.acBar,.acSort) select{padding-right:34px}
+.lxToolbar select,#lxAdvanced select,.acBar select,.lxToggle{font-size:.95rem;min-width:0;max-width:100%;min-height:44px;padding:9px 14px;border-radius:9px;border:1px solid #c7c7dc;background-color:white;text-overflow:ellipsis}
+#lxBody :is(.lxToolbar,#lxAdvanced,.acBar) select{padding-right:34px}
 .lxToolbar #lxFn,.lxToolbar #lxGroup{width:clamp(11.7rem,20vw,15rem);font-weight:600}
 .lxToggle{justify-content:center;gap:8px;font-weight:650}
 .lxToggle svg{color:var(--purple)}
@@ -669,22 +669,31 @@ button.lxRow>span:nth-child(3){color:#056650}
 .acTitle span,.acArea{color:var(--dim);font-size:.91rem}
 .acLayout{display:grid;grid-template-columns:clamp(235px,22%,300px) minmax(0,1fr);gap:clamp(20px,2.1vw,32px);align-items:start}
 .acRail{border-right:1px solid var(--rule);padding-right:16px;min-width:0}
-.acSort{justify-content:space-between;gap:4px;margin:0 0 7px}
-.acSort h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.065em;color:var(--dim)}
-#lxBody .acSort select{font-size:.82rem;border:0;background-color:transparent;padding:6px 23px 6px 3px;min-height:36px;color:var(--dim);background-position:right 4px center}
+.acAll{display:grid;grid-template-columns:auto 44px 1fr;align-items:center;margin-bottom:10px;position:relative;border-radius:8px;padding-right:12px}
+.acAll:after{content:"";height:1px;background:var(--rule);position:absolute;inset:auto 8px -5px}
+#acVendors .acAll .acVendor{position:static;padding-right:0;min-height:44px;background:none;box-shadow:none;text-align:left}
+.acAll .acVendor:after{content:"";position:absolute;inset:0;border-radius:8px}
+.acAll strong{text-align:right;color:var(--dim);font-size:.9rem;font-weight:500;pointer-events:none}
+.acAll:has(.acVendor:hover){background:#f6f5ff}
+@media(min-width:761px){
+ .acAll:has([aria-pressed=true]){background:#eeebff;box-shadow:inset 3px 0 var(--purple)}
+ .acAll:has([aria-pressed=true]) strong{color:var(--purple);font-weight:700}
+}
+.acSortIcon{position:relative;width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--purple);border-radius:8px}
+.acAll .acSortIcon{grid-area:1/2;z-index:1}
+.acSortIcon:hover,.acSortIcon:focus-within{background:#e3dfff}
+.acSortIcon:has(:focus-visible){outline:3px solid #5337bb;outline-offset:1px}
+#lxBody .acSortIcon select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0;min-width:0;font-size:1rem}
+@media(forced-colors:active){.acSortIcon:focus-within{outline:2px solid Highlight}}
 .acVendor{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:43px;border-radius:8px;padding:9px 12px;width:100%;line-height:1.28;font-size:.97rem}
 .acVendor span{overflow-wrap:anywhere}
 .acVendor strong{font-size:.9rem;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
 .acVendor:hover,.acItem>summary:hover{background:#f6f5ff}
 .acVendor[aria-pressed=true]{color:var(--purple);background:#eeebff;box-shadow:inset 3px 0 var(--purple);font-weight:700}
 .acVendor[aria-pressed=true] strong{font-weight:700;color:var(--purple)}
-.acVendor[data-vendor=all]{margin-bottom:10px}
-.acVendor[data-vendor=all]+button{position:relative}
-.acVendor[data-vendor=all]+button:before{content:"";border-top:1px solid var(--rule);position:absolute;inset:-6px 8px auto}
 #acMore{font-size:.92rem;margin:6px 10px;min-height:40px}
 .acTitle{margin:0 0 12px;gap:8px 20px;min-height:44px}
 .acTitle h2{overflow-wrap:anywhere}
-.acSort{min-height:44px;margin-bottom:12px}
 .acTitle h2{font-size:1.56rem;scroll-margin-top:20px}
 .acRow{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.12fr) minmax(6rem,.55fr) 22px;align-items:center;gap:12px;padding:11px 14px;line-height:1.35;overflow-wrap:anywhere}
 .acHead{background:#f7f7fb;font-size:.84rem;color:var(--dim);font-weight:600;border-bottom:1px solid var(--rule);padding-block:10px}
@@ -711,7 +720,6 @@ button.lxRow>span:nth-child(3){color:#056650}
  .acRow{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 4rem 18px;gap:8px;padding:12px 9px}
  .acLayout{gap:16px;grid-template-columns:222px minmax(0,1fr)}
  .acRail{padding-right:10px}
- .acSort h2{font-size:.72rem}
 }
 @media(max-width:760px){
  .lxToolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr);gap:9px;margin:0 0 14px}
@@ -723,7 +731,7 @@ button.lxRow>span:nth-child(3){color:#056650}
  #lxAdvanced select{max-width:none;width:100%}
  .acBar{flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
  .acBar:has(#acClear[hidden]) #lxAF{grid-column:1/-1}
- #acMobile{display:block;min-width:0;grid-column:1/-1}
+ #acMobile{display:flex;align-items:center;gap:6px;min-width:0;grid-column:1/-1}
  .acBar select{width:100%;font-size:.91rem;max-width:100%;padding-left:9px}
  .acOther{grid-column:1/-1;font-size:.86rem;min-height:34px}
  .acBar #acClear{font-size:.9rem}
@@ -2168,11 +2176,14 @@ const capabilityCatalog=(()=>{
    const byName=(a,b)=>vendorName(a).localeCompare(vendorName(b));
    const count=n=>numberOf(n,'agent');
    let more=false;
-   body.innerHTML='<div class="acLayout"><aside class="acRail" aria-label="Vendors"><div class="acSort"><h2>Vendors</h2>'+
-     dropdown('Order','Sort vendors by',[['coverage','Most employers'],['count','Most agents'],['name','A–Z']],s.order,false)+
-     '</div><div id="acVendors"></div></aside><section id="acList" aria-labelledby="acTitle">'+
+   const orders=[['coverage','Most employers'],['count','Most agents'],['name','A–Z']];
+   const sortIcon=id=>'<span class="acSortIcon" title="Sort vendors by '+H(orders.find(([k])=>k===s.order)[1])+'">'+
+     '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg>'+
+     dropdown(id,'Sort vendors by',orders,s.order,false)+'</span>';
+   body.innerHTML='<div class="acLayout"><aside class="acRail" aria-label="Vendors"><div id="acVendors">'+
+     '<div class="acAll"><button class="acVendor" data-vendor="all"><span>All vendors</span></button>'+sortIcon('Order')+'<strong aria-hidden="true"></strong></div><div id="acChoices"></div></div></aside><section id="acList" aria-labelledby="acTitle">'+
      '<div class="acTitle"><h2 id="acTitle" tabindex="-1"></h2><span id="acVendorCount"></span>'+
-     '<div class="acBar"><div id="acMobile"></div>'+dropdown('AF','All HR functions',functions.map(f=>[f,short(f)]),s.af)+
+     '<div class="acBar"><div id="acMobile"><div id="acMobileChoice" class="acMobileChoice"></div>'+sortIcon('MobileOrder')+'</div>'+dropdown('AF','All HR functions',functions.map(f=>[f,short(f)]),s.af)+
      '<button class="link" id="acClear" hidden>Reset</button></div></div><div id="acRows"></div></section></div>';
    input.value=s.aq;
    function results(update,focus=''){
@@ -2196,11 +2207,15 @@ const capabilityCatalog=(()=>{
      const mobileList=!s.av&&!term&&!s.af;
      body.classList.toggle('acStart',mobileList);
      body.classList.toggle('acScoped',!!s.af);
-     $('#acMobile').innerHTML=dropdown('AV','Choose vendor',[['all','All vendors'],...choicesForFilter.map(v=>[v,vendorName(v)])],active,false);
+     $('#acMobileChoice').innerHTML=dropdown('AV','Choose vendor',[['all','All vendors'],...choicesForFilter.map(v=>[v,vendorName(v)])],active,false);
      const choice=(key,label,n)=>'<button class="acVendor" aria-label="'+H(label+', '+count(n))+'" data-vendor="'+H(key)+'" aria-pressed="'+(active===key)+'"><span>'+H(label)+'</span><strong>'+count(n)+'</strong></button>';
      const limit=12,expanded=more,choices=choicesForFilter.slice(0,expanded?choicesForFilter.length:limit);
      if(!expanded&&choicesForFilter.indexOf(active)>=limit)choices[limit-1]=active;
-     $('#acVendors').innerHTML=choice('all','All vendors',matched.length)+
+     const allButton=$('.acAll .acVendor');
+     allButton.setAttribute('aria-pressed',String(all));
+     allButton.setAttribute('aria-label','All vendors, '+count(matched.length));
+     $('.acAll strong').textContent=count(matched.length);
+     $('#acChoices').innerHTML=
        choices.map(v=>choice(v,vendorName(v),totals.get(v)||0)).join('')+
        (choicesForFilter.length>limit?'<button id="acMore" class="link" aria-expanded="'+expanded+'">'+(expanded?'Show fewer vendors ↑':'See all '+choicesForFilter.length+' vendors ↓')+'</button>':'');
      $('#acTitle').textContent=title;
@@ -2221,14 +2236,22 @@ const capabilityCatalog=(()=>{
    }
    input.oninput=()=>{s.aq=input.value;s.av='';more=false;results(true)};
    $('#lxAF').onchange=e=>{s.af=e.target.value;more=false;results(true)};
-   $('#lxOrder').onchange=e=>{s.order=e.target.value;more=false;results(true)};
-   $('#acMobile').onchange=e=>{s.av=e.target.value;results(true,'#lxAV')};
+   const sorts=body.querySelectorAll('.acSortIcon select');
+   for(const select of sorts)select.onchange=e=>{
+     s.order=e.target.value;
+     for(const picker of sorts){
+       picker.value=s.order;
+       picker.parentElement.title='Sort vendors by '+picker.selectedOptions[0].textContent;
+     }
+     more=false;results(true);
+   };
+   $('#acMobileChoice').onchange=e=>{s.av=e.target.value;results(true,'#lxAV')};
    $('#acVendors').onclick=e=>{
      const b=e.target.closest('button');
      if(!b)return;
      if(b.id==='acMore'){
        more=b.getAttribute('aria-expanded')!=='true';
-       results(true,more?'#acVendors .acVendor:nth-child(14)':'#acMore');
+       results(true,more?'#acChoices .acVendor:nth-child(13)':'#acMore');
      }else{
        s.av=b.dataset.vendor;
        results(true,matchMedia('(max-width:760px)').matches?'#acTitle':'[data-vendor="'+CSS.escape(s.av)+'"]');
