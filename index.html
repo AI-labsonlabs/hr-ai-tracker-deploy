@@ -2160,7 +2160,7 @@ const capabilityCatalog=(()=>{
  const vendorName=v=>directory.families[v].name;
  const functions=unique(agents.flatMap(functionsOf)).sort((a,b)=>short(a).localeCompare(short(b)));
  const normalize=q=>norm(q).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const index=new Map(records.map(a=>[a,normalize([vendor(a),a.title,a.task,a.aliases,a.desc,a.fn,a.kind,T[a.product].name,short(a.fn),...(a.variants||[]).flatMap(v=>[v.fn,short(v.fn),v.task,v.desc]),...a.hosts.map(k=>T[k].name)].filter(Boolean).join(' '))]));
+ const index=new Map(agents.map(a=>[a,normalize([vendorName(a.vendor),vendor(a),a.title,a.aliases].filter(Boolean).join(' '))]));
  function row(a,all){
    const n=casesFor(a).length;
    const badges=[all?vendor(a):'',a.early?'Early access':''].filter(Boolean);
@@ -2341,7 +2341,7 @@ const landscape=(()=>{
  function pageHTML(q){
    s=parse(q);
    const header='<div class="lxHead"><div><div class="eyebrow">Technologies</div><h1>Which tools do HR teams use?</h1></div>'+
-    (s.view==='directory'?'':s.view==='agents'?'<div class="lxFind">'+searchBox('acFind','Search vendors, agents, or tasks')+'</div>':'<div class="lxFind">'+searchBox('lxSearch','Find a tool, vendor, or employer')+'<div id="lxHits" hidden></div></div>')+'</div>';
+    (s.view==='directory'?'':s.view==='agents'?'<div class="lxFind">'+searchBox('acFind','Search vendors or agents')+'</div>':'<div class="lxFind">'+searchBox('lxSearch','Find a tool, vendor, or employer')+'<div id="lxHits" hidden></div></div>')+'</div>';
    const nav='<div class="lxTabs">'+Object.entries(tabs).map(([k,t])=>'<button data-lx="tab" data-value="'+k+'" '+(k===s.view?'aria-current="page"':'')+'>'+t+'</button>').join('')+'</div>';
    return '<section id="landscape">'+header+nav+'<div id="lxBody">'+(s.view==='directory'?browse():'')+'</div><span id="lxStatus" role="status" class="srOnly"></span></section>';
  }
