@@ -503,7 +503,7 @@ dialog:has(.caseHeader,.techView) #back{flex:none}
 @media(min-width:376px){#adoption .column .area{grid-template-columns:24px minmax(0,1fr) auto;gap:.625rem}#adoption .column .iconbox{display:grid}}
 
 /* Technology landscape */
-.lxHead,.lxLine,.lxTabs,.lxFilters,.lxFoot,.lxBottom,.lxPickers,.lxProduct,.lxFind #lxHits button{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lxHead,.lxLine,.lxTabs,.lxStackHead,.lxFoot,.lxBottom,.lxPickers,.lxProduct,.lxFind #lxHits button{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .lxHead,.lxLine,.lxFoot,.lxProduct,.lxFind #lxHits button{justify-content:space-between}
 .lxHead{padding:36px 0 12px;gap:18px}
 .lxHead h1{line-height:1.1;letter-spacing:-.05em;margin-top:7px;font-family:inherit;font-weight:800;font-size:clamp(2rem,3.6vw,2.85rem)}
@@ -516,8 +516,13 @@ dialog:has(.caseHeader,.techView) #back{flex:none}
 .lxTabs{border-bottom:1px solid var(--rule);gap:28px;margin-bottom:20px}
 .lxTabs button{min-height:54px;padding:10px 0 8px;font-weight:700;color:var(--dim);border-bottom:3px solid transparent;letter-spacing:-.015em}
 .lxTabs button[aria-current],.lxTabs button:hover{color:var(--purple);border-color:currentColor}
-.lxFilters select,.lxPickers select,.lxTable select{width:auto;min-width:0;max-width:100%;background-color:white;border-radius:9px;padding:9px 12px;border:1px solid #cdccdf;min-height:44px;font-size:.96rem}
-.lxFilters select{max-width:25%}
+.lxStackHead select,.lxPickers select,.lxTable select{width:auto;min-width:0;max-width:100%;background-color:white;border-radius:9px;padding:9px 12px;border:1px solid #cdccdf;min-height:44px;font-size:.96rem}
+.lxStackHead{gap:20px}
+.lxStackHead select{width:min(100%,20rem)}
+@media(max-width:760px){
+ .lxStackHead{gap:10px}
+ .lxStackHead select{width:100%}
+}
 
 .lxIntro{position:relative;padding:0 0 18px;margin-top:23px}
 .lxIntro h2,.lxDetail h2{font-size:1.65rem}
@@ -566,7 +571,7 @@ button.lxRow>span:nth-child(3){color:#056650}
 }
 @media(max-width:860px){
 .lxHead{padding-top:24px}.lxFind{width:100%}.lxGrid{grid-template-columns:minmax(0,1fr);gap:16px}
-.lxDetail{position:static}.lxFilters select{max-width:44%}
+.lxDetail{position:static}
 .lxTabs{gap:18px}.lxTabs button{font-size:.92rem}
 .lxPickers{flex-direction:column;align-items:stretch}
 .lxMatrix,.lxMatrix tbody,.lxMatrix td,.lxMatrix tr,.lxMatrix th{display:block;width:100%!important;height:auto}
@@ -578,8 +583,6 @@ button.lxRow>span:nth-child(3){color:#056650}
 .lxTabs{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;gap:10px;margin-bottom:14px}
 .lxTabs button{line-height:1.26;text-align:center;font-size:.86rem}
 .lxHead h1{font-size:2.05rem}.lxHead{gap:14px;padding-bottom:5px}
-.lxFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.lxFilters select{grid-column:span 2}.lxEnd{grid-column:2;grid-row:4;font-size:.85rem}
 .lxIntro{margin-top:15px}.lxIntro h2,.lxDetail h2{font-size:1.4rem}
 .lxTable .lxLine,.lxDetail{padding:14px}.lxDetail{padding-bottom:0}
 .lxTable select{max-width:53%}.lxTable h3{font-size:1.05rem}
@@ -587,7 +590,7 @@ button.lxRow>span:nth-child(3){color:#056650}
 .lxLabels{font-size:.76rem}.lxExample .tag{margin-left:0}.lxBottom{gap:13px}
 }
 
-#lxBody :is(.lxFilters,.lxPickers,.lxTable) select{padding-right:34px;text-overflow:ellipsis}
+#lxBody :is(.lxStackHead,.lxPickers,.lxTable) select{padding-right:34px;text-overflow:ellipsis}
 .lxWide{max-height:min(78vh,810px);overflow:auto;scroll-padding-top:62px}
 .lxWide .lxLabels{position:sticky;top:0;z-index:1}
 .lxBack{display:none}
@@ -597,17 +600,12 @@ button.lxRow>span:nth-child(3){color:#056650}
 .lxMatrix button[data-lx=cell]{min-height:100%}
 .lxHead h1{text-wrap:balance}
 #lxSearch{color:var(--ink)}
-@media(min-width:1051px){.lxFilters select{max-width:29%}}
 @media(max-width:860px){.lxBack{display:block;margin-bottom:13px}.lxWide{max-height:57vh}}
 @media(max-width:610px){
 .lxMatrix td{height:auto}
-.lxFilters #lxGroup,.lxFilters #lxIndustry{grid-column:span 1}
-.lxFilters .lxEnd{grid-row:3}
-.lxFilters #lxGroup{font-size:.82rem}
 .lxTabs button{padding:6px 0}
 .lxIntro{margin-top:9px}
 }
-@media(max-width:365px){.lxFilters #lxGroup,.lxFilters #lxIndustry{grid-column:span 2}.lxFilters .lxEnd{grid-row:4}}
 
 
 /* Capabilities and confirmed use */
@@ -2294,7 +2292,7 @@ const landscape=(()=>{
    const tab=args.get('view');
    const f=args.get('fn');
    return {view:Object.hasOwn(tabs,tab)?tab:q?'directory':'explore',query:tab?'':q,
-    all:args.get('group')!=='f100',industry:args.get('industry')||'',platform:args.get('platform')||'',
+    all:tab==='stacks'||args.get('group')!=='f100',industry:args.get('industry')||'',platform:tab==='stacks'?'':args.get('platform')||'',
     fn:functions.includes(f)?f:(!f&&(args.has('product')||args.has('task'))?recruit:''),task:args.get('task')||'',tool:args.get('product')||'',
     chosen:[...new Set(args.getAll('company').filter(n=>groups.has(n)))].slice(0,3),
     order:['name','count'].includes(args.get('sort'))?args.get('sort'):'coverage',advanced:false,
@@ -2304,9 +2302,9 @@ const landscape=(()=>{
    const p=new URLSearchParams({view});
    if(s.av)p.set('vendor',s.av);if(s.af)p.set('area',s.af);if(s.aq)p.set('find',s.aq);
    if(s.order!=='coverage')p.set('sort',s.order);
-   if(!s.all)p.set('group','f100');
+   if(view!=='stacks'&&!s.all)p.set('group','f100');
    if(s.industry)p.set('industry',s.industry);
-   if(s.platform)p.set('platform',s.platform);
+   if(view!=='stacks'&&s.platform)p.set('platform',s.platform);
    if(s.fn)p.set('fn',s.fn);
    if(s.task)p.set('task',s.task);
    if(s.tool)p.set('product',s.tool);
@@ -2368,7 +2366,7 @@ const landscape=(()=>{
    const base=names.filter(n=>s.all||fortune.has(n)),sectors=unique(base.map(n=>groups.get(n)[0].industry));
    if(!sectors.includes(s.industry))s.industry='';
    const inSector=base.filter(n=>!s.industry||groups.get(n)[0].industry===s.industry);
-   const available=platforms.map(k=>[k,inSector.filter(n=>platformUsers.get(k).has(n)).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]||tool(a[0]).localeCompare(tool(b[0])));
+   const available=s.view==='stacks'?[]:platforms.map(k=>[k,inSector.filter(n=>platformUsers.get(k).has(n)).length]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]||tool(a[0]).localeCompare(tool(b[0])));
    if(!available.some(([k])=>k===s.platform))s.platform='';
    peers=inSector.filter(n=>!s.platform||platformUsers.get(s.platform).has(n));
    s.chosen=s.chosen.filter(n=>peers.includes(n));
@@ -2376,12 +2374,13 @@ const landscape=(()=>{
      const popular=[...peers].sort((a,b)=>groups.get(b).length-groups.get(a).length);
      s.chosen=[...new Set(['Nvidia','Capital One','Tyson Foods',...popular].filter(n=>peers.includes(n)))].slice(0,3);
    }
+   const industry=dropdown('Industry','All industries',sectors.map(x=>[x,x]),s.industry);
+   if(s.view==='stacks')return industry;
    const group=dropdown('Group','Employer group',[['all','All employers'],['f100','Fortune 100 · 2026']],s.all?'all':'f100',false);
-   const panel=dropdown('Industry','All industries',sectors.map(x=>[x,x]),s.industry)+
+   const panel=industry+
      dropdown('Platform','Any HR platform',available.map(([k,n])=>[k,tool(k)+' ('+n+')']),s.platform);
    const extra=[s.industry,s.platform].filter(Boolean).length;
    const reset=extra||!s.all?'<button class="link" data-lx="reset">Reset</button>':'';
-   if(s.view==='stacks')return '<div class="lxFilters">'+group+panel+reset+'</div>';
    return fn=>'<div class="lxToolbar">'+fn+group+
      '<button class="lxToggle" data-lx="filters" aria-controls="lxAdvanced" aria-expanded="'+!!s.advanced+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg>Filters'+(extra?' ('+extra+')':'')+'</button>'+
      '<div id="lxAdvanced">'+panel+'</div>'+reset+'</div>';
@@ -2502,7 +2501,7 @@ const landscape=(()=>{
    return fnBar+summary+'<div class="lxGrid">'+left+(current?preview():'<div class="lxDetail"><h3>Employer cases</h3>'+subset.slice(0,3).map(c=>example(c)).join('')+'</div>')+'</div>';
  }
 
- function stacks(){
+ function stacks(industry){
    const pool=[...peers].sort((a,b)=>displayName(a).localeCompare(displayName(b)));
    const pickers=Array.from({length:Math.min(3,pool.length)},(_,i)=>{
     const opts=pool.filter(n=>!s.chosen.includes(n)||s.chosen[i]===n).map(n=>[n,displayName(n)]);
@@ -2531,13 +2530,13 @@ const landscape=(()=>{
      '<button class="link" data-company="'+H(selected[0].company)+'">View employer profile →</button></div></td></tr>':'';
     return '<tr><th scope="row">'+H(label(f))+'</th>'+boxes+'</tr>'+details;
    }).join('');
-   return '<div class="lxIntro"><h2>Compare employer stacks</h2><p>'+(pool.length>3?'Choose up to three of '+numberOf(pool.length,'employer')+'. ':'')+'Select a cell to see the cases and sources for that function.</p></div>'+
+   return '<div class="lxIntro lxStackHead"><h2>Compare employer stacks</h2>'+industry+'</div>'+
     '<div class="lxPickers">'+pickers+'</div><table class="lxMatrix"><thead><tr><th scope="col">HR function</th>'+s.chosen.map(n=>'<th scope="col"><button class="link" data-company="'+H(n)+'">'+H(displayName(n))+' →</button></th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
  }
  function draw(focus,move){
    const body=$('#lxBody');
    const toolbar=filters();
-   body.innerHTML=(s.view==='stacks'?toolbar+stacks():explore(toolbar))+
+   body.innerHTML=(s.view==='stacks'?stacks(toolbar):explore(toolbar))+
     '<div class="lxBottom"><button class="link" data-go="industries">Compare industries →</button><button class="link" data-go="tasks">Compare tools by task →</button></div>';
    if(focus){
     sync();
