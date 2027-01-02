@@ -81,10 +81,7 @@
 .sectorControls select{display:block;width:100%;font-size:1rem;font-weight:500;margin-top:6px;text-overflow:ellipsis;height:3rem}
 .sectorControls .aiOnly{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:3rem;flex:0 0 auto;padding-inline:.45rem}
 .aiOnly input{width:18px;height:18px;accent-color:var(--purple);margin:0}
-.sectorGuide{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font-size:.91rem;color:var(--dim);margin:1.05rem 0}
-.sectorGuide summary{color:var(--purple);cursor:pointer;font-weight:630}
-.sectorGuide details[open]{flex-basis:100%}
-.sectorGuide p{margin:.4rem 0;max-width:85ch}
+.sectorGuide{font-size:.91rem;color:var(--dim);margin:1.05rem 0}
 .rankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .rankGrid[data-size="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rankGrid[data-size="1"]{grid-template-columns:minmax(0,36rem)}
@@ -290,7 +287,6 @@ summary{cursor:pointer}
 .browseAfter .crosslink{margin:0}
 .pickers label{min-width:0;font-weight:650;font-size:.93rem}
 .pickers select{display:block;min-width:0;max-width:100%;margin-top:4px;font-weight:400;font-size:1rem}
-.sharedTasks{margin-top:18px;padding:15px 18px;color:var(--ink);background:var(--light);border-radius:10px;overflow-wrap:anywhere}
 .compare details summary{padding:14px 0;color:var(--purple);font-weight:650}
 .compare .card{min-width:0;overflow-wrap:anywhere}
 @media(min-width:1021px) and (max-width:1180px){nav{gap:14px}.mast .save span{display:none}.brand{font-size:1.25rem}}
@@ -380,16 +376,16 @@ dialog:has(.caseHeader,.techView) #back{flex:none}
 .taskIntro .link{min-height:40px;display:inline-flex;align-items:center;gap:6px}
 .taskIntro .switcher{margin:0}
 .taskIntro .between{flex-wrap:wrap;gap:10px}
-.taskDirectory{padding:4px 0 36px}
-.taskDirectory svg{display:block;flex-shrink:0}
-.taskDirectory .searchbox{display:flex;align-items:center;min-height:54px;background:white;padding:0 14px;gap:12px;border-radius:12px;color:var(--purple);width:100%;max-width:none}
-.taskDirectory input{flex:1;font-size:1.04rem;height:48px}
-.taskDirectory kbd{border:1px solid var(--rule);font:14px/22px monospace;color:var(--dim);text-align:center;width:24px;border-radius:5px}
-.taskDirectory .searchbox button{padding:9px}
-.taskDirectory [hidden]{display:none}
+.taskDirectory{padding:0 0 36px}
+.taskDirectory svg,.compareLinks svg{display:block;flex-shrink:0}
+.compareLinks .searchbox{flex:1 1 19rem;min-height:48px;gap:12px}
+.compareLinks input{flex:1;font-size:1rem;height:44px}
+.compareLinks kbd{border:1px solid var(--rule);font:14px/22px monospace;color:var(--dim);text-align:center;width:24px;border-radius:5px}
+.compareLinks .searchbox button{padding:9px}
+.taskDirectory [hidden],.compareLinks [hidden]{display:none}
 .taskHeading,.taskAreaTop,.taskResult,.taskHeading .link,.taskHints{display:flex;align-items:center;gap:10px}
 .taskHeading,.taskAreaTop,.taskResult{justify-content:space-between}
-.taskHeading{flex-wrap:wrap;margin:23px 0 12px}
+.taskHeading{flex-wrap:wrap;margin:0 0 12px}
 .taskHeading h2{font-size:1.35rem;letter-spacing:-.025em}
 .taskHeading .link{min-height:38px;gap:5px}
 .taskGrid,.taskSections,.taskResults{display:grid;gap:13px;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -410,7 +406,7 @@ dialog:has(.caseHeader,.techView) #back{flex:none}
 .taskNoHits p{margin-top:6px;color:var(--dim)}
 .taskHints{margin-top:12px;flex-wrap:wrap}
 @media(max-width:1040px){.taskGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.taskSections{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:790px){.taskGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.taskResults{grid-template-columns:1fr}.taskDirectory kbd{display:none}}
+@media(max-width:790px){.taskGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.taskResults{grid-template-columns:1fr}.compareLinks kbd{display:none}}
 @media(max-width:610px){
  .taskIntro.top{padding:22px 0 10px}.taskIntro.top h1{font-size:1.8rem}
  .taskHeading{margin:16px 0 10px;gap:6px}.taskHeading h2{font-size:1.15rem}
@@ -418,8 +414,7 @@ dialog:has(.caseHeader,.techView) #back{flex:none}
  .taskArea strong{font-size:.95rem}.taskArea small{display:none}.taskAreaTop{margin-bottom:10px}
  .taskSections{grid-template-columns:1fr}
  .taskResult{min-height:49px;font-size:.96rem}
- .taskDirectory .searchbox{padding:0 9px;gap:7px;min-height:49px}
- .taskDirectory input{font-size:1rem}
+ .compareLinks .searchbox{padding:0 9px;gap:7px}
 }
 
 /* AI adoption directory. Keep its controls local to the case explorer. */
@@ -651,7 +646,7 @@ button.lxRow>span:nth-child(3){color:#056650}
 .lxToolbar{margin-bottom:18px}
 .lxToolbar select,#lxAdvanced select,.acBar select,.lxToggle{font-size:.95rem;min-width:0;max-width:100%;min-height:44px;padding:9px 14px;border-radius:9px;border:1px solid #c7c7dc;background-color:white;text-overflow:ellipsis}
 #lxBody :is(.lxToolbar,#lxAdvanced,.acBar) select{padding-right:34px}
-.lxToolbar #lxFn,.lxToolbar #lxGroup{width:clamp(11.7rem,20vw,15rem);font-weight:600}
+.lxToolbar #lxFn,.lxToolbar #lxGroup{width:clamp(11.7rem,20vw,15rem)}
 .lxToggle{justify-content:center;gap:8px;font-weight:650}
 .lxToggle svg{color:var(--purple)}
 .lxToggle:hover,.lxToggle[aria-expanded=true]{background:#eeebff;border-color:var(--purple)}
@@ -1132,7 +1127,13 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
  .compareLinks .switcher{display:grid;grid-template-columns:1fr 1.5fr 1.2fr;width:100%}
  .compareLinks .switcher button{min-width:0;overflow-wrap:anywhere;padding:8px 2px}
 }
-.techFilters~#results{margin-top:16px}
+.directoryToolbar{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.directoryToolbar .switcher{margin:0}
+.directoryToolbar .techFilters{flex:1 1 38.5rem;min-width:0}
+@media(min-width:741px) and (max-width:1090px){.directoryToolbar .switcher button{padding-inline:9px}}
+@media(min-width:741px){.directoryToolbar .searchbox{padding-inline:10px;gap:7px}.directoryToolbar .searchbox input{font-size:.94rem}}
+.directoryToolbar select{text-overflow:ellipsis}
+.directoryToolbar~#results{margin-top:16px}
 .lxFunctions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lxFunctions section{background:white;overflow:hidden;border:1px solid var(--rule);border-radius:14px}
 .lxFunctions button{display:flex;align-items:center;text-align:left;width:100%;min-height:44px;padding:10px 16px;font-size:.96rem;line-height:1.32;color:var(--ink);overflow-wrap:anywhere}
@@ -1167,7 +1168,11 @@ main.main>.top>h1,main.main>#landscape .lxHead h1,main.main>#adoption>.hero h1{m
 @media(min-width:1021px){.mast nav{margin-left:24px}.mast .headtools{margin-left:auto}}
 .tools.employerFilters{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,25%) auto}
 .employerFilters .searchbox,.employerFilters .searchbox input,.tools.employerFilters select{min-width:0;width:100%}
-.employerFilters+#results{margin-top:16px}
+.top.employerHeading{display:flex;align-items:center;flex-wrap:wrap;column-gap:2rem;padding-bottom:1.25rem}
+.employerHeading .eyebrow{width:100%}
+.top.employerHeading h1{margin-bottom:7px;max-width:100%;overflow-wrap:anywhere}
+.employerHeading .employerFilters{flex:1 1 29rem;min-width:0;margin-block:7px}
+.employerFilters select{text-overflow:ellipsis}
 @media(max-width:740px){
  .tools.employerFilters{grid-template-columns:minmax(0,1fr) auto}
  .employerFilters .searchbox{grid-column:1/-1}
@@ -2641,9 +2646,9 @@ function browse(){
   const toggle=page==='companies'?industry:'<button id="filtersToggle" class="outline filtersToggle" data-act="filters" aria-expanded="false" aria-controls="filterGroup">Filters (0)</button><div id="filterGroup" class="filterGroup">'+filters+'</div>';
   const shortcuts=page==='tech'?'<button class="link crosslink" data-go="tasks">Compare tools by task →</button><button class="link crosslink" data-go="industries">Compare industries →</button>':'';
   const request=page==='companies'?requestButton():'';
-  return (page==='updates'?pageIntro('Research update','Cases reviewed through '+when(through(updateIssue)),windowNote(updateIssue))+'<div class="links"><button class="link" data-issue="'+updateIssue.id+'">Read this brief</button><button class="link" data-go="cases" data-entire>Browse the entire collection</button></div>':page==='tech'?'':pageIntro(...intro[page]))+(page==='tech'?'<div class="switcher"><button data-level="tools" aria-pressed="true">All technologies</button><button data-level="vendors" aria-pressed="false">Vendor overviews</button><input type="hidden" id="level" value="tools"></div>':'')+
+  return (page==='updates'?pageIntro('Research update','Cases reviewed through '+when(through(updateIssue)),windowNote(updateIssue))+'<div class="links"><button class="link" data-issue="'+updateIssue.id+'">Read this brief</button><button class="link" data-go="cases" data-entire>Browse the entire collection</button></div>':page==='tech'?'':page==='companies'?'<div class="top employerHeading"><div class="eyebrow">'+intro.companies[0]+'</div><h1>'+intro.companies[1]+'</h1>':pageIntro(...intro[page]))+(page==='tech'?'<div class="directoryToolbar"><div class="switcher"><button data-level="tools" aria-pressed="true">All technologies</button><button data-level="vendors" aria-pressed="false">Vendor overviews</button><input type="hidden" id="level" value="tools"></div>':'')+
   '<div class="tools'+(page==='tech'?' techFilters':page==='companies'?' employerFilters':'')+'">'+searchBox('q',page==='tech'?'Find a vendor or product':page==='companies'?'Search employers':'Search cases or employers')+toggle+'<button data-act="clear" class="link">Reset</button></div>'+
-  (page==='tech'?'<div id="functionCoverage"></div>':page==='companies'?'':'<div class="count meta" id="count" role="status"></div>')+'<div id="results"></div><div id="more"></div>'+
+  (page==='tech'?'</div><div id="functionCoverage"></div>':page==='companies'?'</div>':'<div class="count meta" id="count" role="status"></div>')+'<div id="results"></div><div id="more"></div>'+
   '<div class="srOnly" role="status" id="pageStatus"></div><div class="browseAfter">'+request+shortcuts+'</div>'}
 const getval=id=>$('#'+id)?.value||'';
 let limit=18;
@@ -2980,7 +2985,7 @@ const taskBrowser=(()=>{
     const input=search.value.trim(),key=root.dataset.topic;
     const area=areas.find(([name])=>slug(name)===key);
     $('#taskClear').hidden=!search.value;
-    root.querySelector('kbd').hidden=!!search.value;
+    $('.compareLinks kbd').hidden=!!search.value;
     let heading,body,action='<button class="link" data-topic="">'+back+'All areas</button>';
     if(input){
       const results=find(input);
@@ -3006,24 +3011,20 @@ const taskBrowser=(()=>{
     announce('taskNotice',heading);
   }
   function pageHTML(topic){
-    return compareHeading('tasks')+
+    const search='<div class="searchbox" role="search">'+icon('search',21)+'<input id="taskSearch" autocomplete="off" aria-label="Search all tasks or tools" placeholder="Search tasks or tools" aria-keyshortcuts="/">'+
+      '<kbd aria-hidden="true">/</kbd><button hidden id="taskClear" aria-label="Clear search">'+icon('close')+'</button></div>';
+    return compareHeading('tasks','',search)+
       '<section class="taskDirectory" id="taskBrowser" data-topic="'+H(topic)+'" aria-label="HR task directory">'+
-      '<div class="searchbox" role="search">'+icon('search',21)+'<input id="taskSearch" autocomplete="off" aria-label="Search all tasks or tools" placeholder="Search tasks or tools" aria-keyshortcuts="/">'+
-      '<kbd aria-hidden="true">/</kbd><button hidden id="taskClear" aria-label="Clear search">'+icon('close')+'</button></div>'+
       '<div id="taskNotice" role="status" class="srOnly"></div><div id="taskPane"></div></section>';
   }
   function mount(){
     const search=$('#taskSearch');
-    if(innerWidth>610)search.placeholder='Search tasks or tools, like PTO, interviews, or Workday';
+    if(search.clientWidth>26*parseFloat(getComputedStyle(search).fontSize))search.placeholder='Search tasks or tools, like PTO, interviews, or Workday';
     search.oninput=render;
+    $('#taskClear').onclick=()=>{search.value='';render();search.focus()};
     $('#taskBrowser').onclick=e=>{
-      const b=e.target.closest('button');
-      if(!b)return;
-      if(b.id==='taskClear'||b.dataset.exampleQuery){
-        search.value=b.dataset.exampleQuery||'';
-        render();
-        search.focus();
-      }
+      const b=e.target.closest('[data-example-query]');
+      if(b){search.value=b.dataset.exampleQuery;render();search.focus()}
     };
     render();
   }
@@ -4856,18 +4857,17 @@ const compareViews={
   industries:['Industry comparison','Which tools lead in each industry?'],
   tasks:['Tool comparison','Compare tools by HR task']
 };
-function compareHeading(view,task){
+function compareHeading(view,task,controls=''){
   const [label,title]=compareViews[view];
   // Let the longest heading size the track at the current font and viewport.
   const sizes=Object.values(compareViews).map(([,t])=>'<span aria-hidden="true">'+H(t)+'</span>').join('');
   return '<div class="top compareHeading"><div class="eyebrow">'+H(label)+'</div>'+
     '<div class="compareTitles"><h1>'+H(task||title)+'</h1>'+sizes+'</div>'+
-    '<div class="compareLinks">'+compareTabs()+(task?'<button class="link" data-change-task>Change task</button>':'')+'</div></div>';
+    '<div class="compareLinks">'+compareTabs()+controls+(task?'<button class="link" data-change-task>Change task</button>':'')+'</div></div>';
 }
 function compare(){
   return compareHeading('compare')+
     '<div class="compare pickers">'+[0,1].map(i=>'<label>Employer '+(i+1)+select('peer'+i,'Employer '+(i+1),names,peers[i])+'</label>').join('')+'</div>'+
-    '<div id="sharedTasks" class="sharedTasks" role="status" aria-atomic="true"></div>'+
     '<div class="compare">'+[0,1].map(i=>'<section class="card" id="comp'+i+'"></section>').join('')+'</div>';
 }
 // Count distinct employers for a task-specific family. Grouping a feature does
@@ -4925,8 +4925,7 @@ function industries(){
     '<label>Industry<select id="sectorFirst"><option value="">All industries</option>'+sectorOptions(sectorNames,sectorState.first)+'</select></label>'+
     '<label id="sectorPair" hidden>Compare with<select id="sectorSecond"></select></label>'+
     '<label class="aiOnly"><input type="checkbox" id="sectorAI"'+(sectorState.ai?' checked':'')+'> AI use only</label></section>'+
-    '<div class="sectorGuide"><span>Ranked by employer count in the tracker (at least two per tool).</span>'+
-    '<details><summary>How we rank tools</summary>'+rankNote()+'</details></div>'+
+    '<p class="sectorGuide">Ranked by employer count in the tracker (at least two per tool).</p>'+
     '<div id="sectorStatus" class="srOnly" role="status"></div><div id="sectorResults"></div>';
 }
 function rankNote(){
@@ -4976,14 +4975,6 @@ function reach(name){
 }
 function compareBody(){
   const cases=peers.map(n=>C.filter(c=>c.company===n));
-  const tasks=cases.map(a=>unique(a.filter(confirmedAI).map(c=>c.task).filter(Boolean)));
-  const shared=tasks[0].filter(t=>tasks[1].includes(t));
-  const differences=tasks.map((a,i)=>{
-    const other=a.filter(t=>!shared.includes(t));
-    return other.length?'<div><strong>'+H(displayName(peers[i]))+' only</strong> · '+H(other.join(', '))+'</div>':'';
-  });
-  $('#sharedTasks').innerHTML='<strong>AI tasks in both profiles</strong> · '+
-    (shared.length?H(shared.join(', ')):'None documented')+differences.join('');
   peers.forEach((n,i)=>{
     const a=cases[i],name=H(displayName(n));
     $('#comp'+i).innerHTML='<h2>'+name+'</h2><button class="link ten" data-company="'+H(n)+'">View employer profile<span class="srOnly"> for '+name+'</span></button><div class="meta space">'+H(a[0].industry)+'</div>'+reach(n)+
